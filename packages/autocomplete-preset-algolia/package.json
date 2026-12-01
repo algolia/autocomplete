@@ -34,7 +34,7 @@
     "@algolia/autocomplete-shared": "1.19.13"
   },
   "devDependencies": {
-    "algoliasearch": "4.16.0"
+    "algoliasearch": "4.27.0"
   },
   "peerDependencies": {
     "@algolia/client-search": ">= 4.9.1 < 6",

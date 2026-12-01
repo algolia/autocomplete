@@ -27,8 +27,8 @@
     "watch": "watch \"yarn on:change\" --ignoreDirectoryPattern \"/dist/\""
   },
   "devDependencies": {
-    "@algolia/client-search": "4.16.0",
-    "algoliasearch": "4.16.0"
+    "@algolia/client-search": "4.27.0",
+    "algoliasearch": "4.27.0"
   },
   "peerDependencies": {
     "@algolia/client-search": ">= 4.9.1 < 6",
