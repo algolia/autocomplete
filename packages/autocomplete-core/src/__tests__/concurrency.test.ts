@@ -187,6 +187,64 @@ describe('concurrency', () => {
         expect(getSources).toHaveBeenCalledTimes(2);
       });
 
+      test('keeps the panel closed on form submit', async () => {
+        const onStateChange = jest.fn();
+        const { timeout, delayedGetSources } = createDelayedGetSources({
+          sources: [100, 200],
+        });
+        const getSources = jest.fn(delayedGetSources);
+
+        const { inputElement, formProps } = createPlayground(
+          createAutocomplete,
+          {
+            onStateChange,
+            getSources,
+          }
+        );
+
+        userEvent.type(inputElement, 'a');
+
+        await runAllMicroTasks();
+
+        // The search request is triggered
+        expect(onStateChange).toHaveBeenLastCalledWith(
+          expect.objectContaining({
+            state: expect.objectContaining({
+              status: 'loading',
+              query: 'a',
+            }),
+          })
+        );
+
+        // The form is submitted without the Enter key (e.g., submit button)
+        formProps.onSubmit(new Event('submit'));
+
+        // The status is immediately set to "idle" and the panel is closed
+        expect(onStateChange).toHaveBeenLastCalledWith(
+          expect.objectContaining({
+            state: expect.objectContaining({
+              status: 'idle',
+              isOpen: false,
+              query: 'a',
+            }),
+          })
+        );
+
+        await defer(noop, timeout);
+
+        // Once the request is settled, the state remains unchanged
+        expect(onStateChange).toHaveBeenLastCalledWith(
+          expect.objectContaining({
+            state: expect.objectContaining({
+              status: 'idle',
+              isOpen: false,
+            }),
+          })
+        );
+
+        expect(getSources).toHaveBeenCalledTimes(1);
+      });
+
       test('keeps the panel closed on click outside', async () => {
         const onStateChange = jest.fn();
         const { timeout, delayedGetSources } = createDelayedGetSources({
