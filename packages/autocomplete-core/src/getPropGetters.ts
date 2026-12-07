@@ -128,6 +128,12 @@ export function getPropGetters<
     const { inputElement, ...rest } = providedProps;
 
     const handleSubmit = (event: TEvent) => {
+      // Like the Enter key, submitting the form (e.g., with the submit button)
+      // cancels pending requests so they don't reopen the panel.
+      if (!props.debug) {
+        store.pendingRequests.cancelAll();
+      }
+
       props.onSubmit({
         event,
         refresh,
