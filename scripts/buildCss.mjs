@@ -33,11 +33,29 @@ async function buildCss() {
     from: input,
     to: output,
   });
+
+  // A comment inside a rule used to stay glued to the declarations around it. The
+  // current Sass compiler lifts it out, which leaves behind a rule whose only
+  // content is that comment: fourteen in the theme, where the old one left two.
+  // Such a rule matches nothing and declares nothing, and the minified build
+  // already discards them, so both builds do: the comment goes with the rule, as
+  // these are stylelint directives that mean something only in the source.
+  result.root.walkRules((rule) => {
+    if (rule.some((node) => node.type !== 'comment')) {
+      return;
+    }
+    rule.remove();
+  });
+
   const banner = getBundleBanner(
     JSON.parse(await readFile(path.join(process.cwd(), 'package.json')))
   );
 
-  await writeFile(output, [banner, result.css].join('\n'), () => true);
+  await writeFile(
+    output,
+    [banner, result.root.toString()].join('\n'),
+    () => true
+  );
 }
 
 buildCss();
