@@ -1,4 +1,7 @@
-import { parseAlgoliaHitReverseSnippet } from '@algolia/autocomplete-preset-algolia';
+import {
+  SnippetedHit,
+  parseAlgoliaHitReverseSnippet,
+} from '@algolia/autocomplete-preset-algolia';
 
 import { AutocompleteRenderer, HighlightHitParams, VNode } from '../types';
 
@@ -14,8 +17,9 @@ export function createReverseSnippetComponent({
     return createElement(
       Fragment,
       {},
-      parseAlgoliaHitReverseSnippet<THit>({
-        hit,
+      // Type-only widening of the hit: see Highlight.ts.
+      parseAlgoliaHitReverseSnippet<THit & SnippetedHit<unknown>>({
+        hit: hit as THit & SnippetedHit<unknown>,
         attribute,
       }).map((x, index) =>
         x.isHighlighted

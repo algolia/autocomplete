@@ -69,7 +69,16 @@ export function createAutocomplete<
     }
   }
 
-  function refresh() {
+  // `AutocompleteApi.refresh` is documented as returning a `Promise`, while
+  // `onInput` hands back a `CancelablePromise`: thenable and cancellable, but a
+  // plain object literal (see `createCancelablePromise`), so it is not
+  // assignable to `Promise`, which declares `[Symbol.toStringTag]`. Nothing in
+  // the library cancels a `refresh()` result -- the only consumer outside core
+  // is `refresh().then(...)` in autocomplete-js -- so it is handed out as the
+  // contract it is documented by, and cancellation stays internal to the request
+  // pipeline `onInput` owns. `unknown` is required because the two shapes do not
+  // overlap structurally; this narrows the view, it does not convert the value.
+  function refresh(): Promise<void> {
     return onInput({
       event: new Event('input'),
       nextState: { isOpen: store.getState().isOpen },
@@ -79,7 +88,7 @@ export function createAutocomplete<
       refresh,
       store,
       ...setters,
-    });
+    }) as unknown as Promise<void>;
   }
 
   function subscribePlugins(plugins: typeof props.plugins) {

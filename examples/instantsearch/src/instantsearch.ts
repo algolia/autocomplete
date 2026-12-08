@@ -51,7 +51,6 @@ search.addWidgets([
         category: item.categories[0],
         comments: (item.popularity % 100).toLocaleString(),
         sale: item.free_shipping,
-        // eslint-disable-next-line @typescript-eslint/camelcase
         sale_price: item.free_shipping
           ? (item.price - item.price / 10).toFixed(2)
           : item.price.toString(),

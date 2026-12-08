@@ -83,7 +83,6 @@ autocomplete<ProductHit>({
                 ...hit,
                 comments: hit.popularity % 100,
                 sale: hit.free_shipping,
-                // eslint-disable-next-line @typescript-eslint/camelcase
                 sale_price: hit.free_shipping
                   ? (hit.price - hit.price / 10).toFixed(2)
                   : hit.price.toString(),

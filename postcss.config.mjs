@@ -2,8 +2,8 @@ import sass from '@csstools/postcss-sass';
 import autoprefixer from 'autoprefixer';
 import cssnano from 'cssnano';
 import color from 'postcss-color-rgb';
-import parser from 'postcss-scss';
 import presetEnv from 'postcss-preset-env';
+import parser from 'postcss-scss';
 
 const MINIFIED = process.env.MINIFIED;
 const plugins = [

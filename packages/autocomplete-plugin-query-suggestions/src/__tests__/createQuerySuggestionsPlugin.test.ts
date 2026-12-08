@@ -13,7 +13,6 @@ import {
 } from '../../../../test/utils';
 import { createQuerySuggestionsPlugin } from '../createQuerySuggestionsPlugin';
 
-/* eslint-disable @typescript-eslint/camelcase */
 const hits: Hit<any> = [
   {
     instant_search: {
@@ -59,7 +58,6 @@ const hits: Hit<any> = [
     },
   },
 ];
-/* eslint-enable @typescript-eslint/camelcase */
 
 const searchClient = createSearchClient({
   search: jest.fn(() => Promise.resolve(createMultiSearchResponse({ hits }))),

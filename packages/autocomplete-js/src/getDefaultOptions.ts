@@ -115,7 +115,15 @@ export function getDefaultOptions<TItem extends BaseItem>(
   warn(
     !renderer ||
       render ||
-      (renderer.Fragment && renderer.createElement && renderer.render),
+      // All three members are typed as required, but a hand-written `renderer` is
+      // a plain object that can omit any of them -- that is what this warning
+      // exists for, and what the `renderer?.` reads below already assume.
+      // TypeScript 5 refuses a condition on a member its own types call always
+      // present, so they are tested through an optional view. The cast erases:
+      // this condition evaluates exactly as it did before the bump.
+      ((renderer as Partial<AutocompleteRenderer>).Fragment &&
+        (renderer as Partial<AutocompleteRenderer>).createElement &&
+        (renderer as Partial<AutocompleteRenderer>).render),
     `You provided an incomplete \`renderer\` (missing: ${[
       !renderer?.createElement && '`renderer.createElement`',
       !renderer?.Fragment && '`renderer.Fragment`',

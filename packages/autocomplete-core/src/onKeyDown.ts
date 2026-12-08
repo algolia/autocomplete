@@ -27,7 +27,6 @@ export function onKeyDown<TItem extends BaseItem>({
   ...setters
 }: OnKeyDownOptions<TItem>): void {
   if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
-    // eslint-disable-next-line no-inner-declarations
     function triggerScrollIntoView() {
       const highlightedItem = getActiveItem(store.getState());
 
@@ -44,7 +43,6 @@ export function onKeyDown<TItem extends BaseItem>({
       }
     }
 
-    // eslint-disable-next-line no-inner-declarations
     function triggerOnActive() {
       const highlightedItem = getActiveItem(store.getState());
 
