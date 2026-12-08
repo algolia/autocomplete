@@ -3,14 +3,16 @@ module.exports = {
   // Jest 27 made `node` its default environment and moved the jsdom one out of
   // the core package; this suite always ran in a DOM, which used to be implicit.
   testEnvironment: 'jsdom',
-  // The jsdom environment adds the `browser` export condition, and Jest 30 reads
-  // `exports` maps at all (the version this used did not). Together they send a
-  // CommonJS `require` of preact, or of htm through the library, to the ESM build
-  // -- which this suite cannot load, because it runs as CommonJS. Dropping the
-  // condition lands those requires on the `require` entry, the same build the
-  // old resolver picked by `main`.
+  // The jsdom environment resolves `exports` maps with the `browser` condition, and
+  // Jest 30 reads those maps at all (the version this used did not). Together they
+  // send a CommonJS `require` of preact, or of htm through the library, to the ESM
+  // build -- which this suite cannot load, because it runs as CommonJS. Asking for
+  // `node` instead of `browser` puts those requires back on the `require` entry the
+  // old resolver reached through `main` (neither preact nor htm declare a `node`
+  // condition, so it does not disturb them), and it is what lets `algoliasearch` v5
+  // find its Node build rather than the browser UMD.
   testEnvironmentOptions: {
-    customExportConditions: [],
+    customExportConditions: ['node'],
   },
   setupFilesAfterEnv: [
     // The `/extend-expect` entry this used is gone: the package root now

@@ -13,12 +13,12 @@
   "dependencies": {
     "@algolia/autocomplete-js": "1.19.13",
     "@algolia/autocomplete-theme-classic": "1.19.13",
-    "algoliasearch": "4.16.0",
+    "algoliasearch": "4.27.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0"
   },
   "devDependencies": {
-    "@algolia/client-search": "4.16.0",
+    "@algolia/client-search": "4.27.0",
     "@types/react": "^19.0.7",
     "@types/react-dom": "^19.0.3",
     "@vitejs/plugin-react": "4.2.1",
