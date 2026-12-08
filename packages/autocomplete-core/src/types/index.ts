@@ -29,8 +29,6 @@ type InsightsOption = {
 };
 
 export interface AutocompleteOptions<TItem extends BaseItem>
-  extends _AutocompleteOptions<TItem>,
-    InsightsOption {}
+  extends _AutocompleteOptions<TItem>, InsightsOption {}
 export interface InternalAutocompleteOptions<TItem extends BaseItem>
-  extends _InternalAutocompleteOptions<TItem>,
-    InsightsOption {}
+  extends _InternalAutocompleteOptions<TItem>, InsightsOption {}

@@ -12,8 +12,9 @@ import {
   getAutocompleteElementId,
 } from './utils';
 
-interface OnKeyDownOptions<TItem extends BaseItem>
-  extends AutocompleteScopeApi<TItem> {
+interface OnKeyDownOptions<
+  TItem extends BaseItem,
+> extends AutocompleteScopeApi<TItem> {
   event: KeyboardEvent;
   props: InternalAutocompleteOptions<TItem>;
   store: AutocompleteStore<TItem>;

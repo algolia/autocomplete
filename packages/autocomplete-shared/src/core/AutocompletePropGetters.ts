@@ -6,7 +6,7 @@ export interface AutocompletePropGetters<
   TItem extends BaseItem,
   TEvent = Event,
   TMouseEvent = MouseEvent,
-  TKeyboardEvent = KeyboardEvent
+  TKeyboardEvent = KeyboardEvent,
 > {
   getEnvironmentProps: GetEnvironmentProps;
   getRootProps: GetRootProps;
@@ -108,7 +108,7 @@ export type GetListProps = (props?: {
 
 export type GetItemProps<
   TItem extends BaseItem,
-  TMouseEvent = MouseEvent
+  TMouseEvent = MouseEvent,
 > = (props: {
   [key: string]: unknown;
   item: TItem;

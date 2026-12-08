@@ -30,24 +30,4 @@ jobs:
 
       - name: Publish preview packages
         run: >
-          npx pkg-pr-new publish
-          --compact
-          --template './examples/github-repositories-custom-plugin'
-          --template './examples/instantsearch'
-          --template './examples/playground'
-          --template './examples/preview-panel-in-modal'
-          --template './examples/react-renderer'
-          --template './examples/starter-algolia'
-          --template './examples/starter'
-          --template './examples/reshape'
-          --template './examples/vue'
-          './packages/autocomplete-core'
-          './packages/autocomplete-js'
-          './packages/autocomplete-plugin-algolia-insights'
-          './packages/autocomplete-plugin-query-suggestions'
-          './packages/autocomplete-plugin-recent-searches'
-          './packages/autocomplete-plugin-redirect-url'
-          './packages/autocomplete-plugin-tags'
-          './packages/autocomplete-preset-algolia'
-          './packages/autocomplete-shared'
-          './packages/autocomplete-theme-classic'
+          npx pkg-pr-new publish --compact --template './examples/github-repositories-custom-plugin' --template './examples/instantsearch' --template './examples/playground' --template './examples/preview-panel-in-modal' --template './examples/react-renderer' --template './examples/starter-algolia' --template './examples/starter' --template './examples/reshape' --template './examples/vue' './packages/autocomplete-core' './packages/autocomplete-js' './packages/autocomplete-plugin-algolia-insights' './packages/autocomplete-plugin-query-suggestions' './packages/autocomplete-plugin-recent-searches' './packages/autocomplete-plugin-redirect-url' './packages/autocomplete-plugin-tags' './packages/autocomplete-preset-algolia' './packages/autocomplete-shared' './packages/autocomplete-theme-classic'

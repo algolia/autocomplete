@@ -31,7 +31,7 @@ let _hasWaitPromiseResolved = true;
 let _waitPromise: Promise<any>;
 
 export function createCancelablePromiseList<
-  TValue
+  TValue,
 >(): CancelablePromiseList<TValue> {
   let list: Array<CancelablePromise<TValue>> = [];
 

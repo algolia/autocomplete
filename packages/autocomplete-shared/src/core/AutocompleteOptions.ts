@@ -12,24 +12,20 @@ import {
 import { AutocompleteState } from './AutocompleteState';
 
 export type AutocompleteEnterKeyHint =
-  | 'enter'
-  | 'done'
-  | 'go'
-  | 'next'
-  | 'previous'
-  | 'search'
-  | 'send';
+  'enter' | 'done' | 'go' | 'next' | 'previous' | 'search' | 'send';
 
-export interface OnSubmitParams<TItem extends BaseItem>
-  extends AutocompleteScopeApi<TItem> {
+export interface OnSubmitParams<
+  TItem extends BaseItem,
+> extends AutocompleteScopeApi<TItem> {
   state: AutocompleteState<TItem>;
   event: any;
 }
 
 export type OnResetParams<TItem extends BaseItem> = OnSubmitParams<TItem>;
 
-export interface OnInputParams<TItem extends BaseItem>
-  extends AutocompleteScopeApi<TItem> {
+export interface OnInputParams<
+  TItem extends BaseItem,
+> extends AutocompleteScopeApi<TItem> {
   query: string;
   state: AutocompleteState<TItem>;
 }
@@ -43,8 +39,9 @@ export type InternalGetSources<TItem extends BaseItem> = (
   params: GetSourcesParams<TItem>
 ) => Promise<Array<InternalAutocompleteSource<TItem>>>;
 
-interface OnStateChangeProps<TItem extends BaseItem>
-  extends AutocompleteScopeApi<TItem> {
+interface OnStateChangeProps<
+  TItem extends BaseItem,
+> extends AutocompleteScopeApi<TItem> {
   /**
    * The current Autocomplete state.
    */
@@ -202,8 +199,9 @@ export interface AutocompleteOptions<TItem extends BaseItem> {
 }
 
 // Props manipulated internally with default values.
-export interface InternalAutocompleteOptions<TItem extends BaseItem>
-  extends AutocompleteOptions<TItem> {
+export interface InternalAutocompleteOptions<
+  TItem extends BaseItem,
+> extends AutocompleteOptions<TItem> {
   debug: boolean;
   id: string;
   onStateChange(props: OnStateChangeProps<TItem>): void;

@@ -34,5 +34,5 @@ npm start
 Open <http://localhost:1234> to see your app.
 
 ## Additional resources
-Learn more [how to get started with Autocomplete](https://www.algolia.com/doc/ui-libraries/autocomplete/introduction/getting-started/) in the Algolia documentation.
 
+Learn more [how to get started with Autocomplete](https://www.algolia.com/doc/ui-libraries/autocomplete/introduction/getting-started/) in the Algolia documentation.

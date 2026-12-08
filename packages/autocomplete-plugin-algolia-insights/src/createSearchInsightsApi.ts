@@ -35,7 +35,7 @@ function mapToInsightsParamsApi<
   TInsightsParamsType extends {
     items: AlgoliaInsightsHit[];
     objectIDs?: string[];
-  }
+  },
 >(params: TInsightsParamsType[]) {
   return params.map(({ items, ...param }) => ({
     ...param,

@@ -4,7 +4,7 @@ import {
 } from '@algolia/autocomplete-core';
 
 export type AutocompleteReshapeFunction<TParams = any> = <
-  TItem extends BaseItem
+  TItem extends BaseItem,
 >(
   ...params: TParams[]
 ) => (
