@@ -17,10 +17,14 @@ export function getDefaultProps<TItem extends BaseItem>(
   props: AutocompleteOptions<TItem>,
   pluginSubscribers: AutocompleteSubscribers<TItem>
 ): InternalAutocompleteOptions<TItem> {
+  // Resolved before the defaults below, because the default navigator closes
+  // over this binding: it has to name the environment the caller asked for,
+  // not only the one this module inferred from `typeof window`. The object
+  // below still spreads `...props` over it, which now writes the same value
+  // twice rather than a different one.
   /* eslint-disable no-restricted-globals */
-  const environment: AutocompleteEnvironment = (
-    typeof window !== 'undefined' ? window : {}
-  ) as typeof window;
+  const environment: AutocompleteEnvironment = (props.environment ??
+    (typeof window !== 'undefined' ? window : {})) as typeof window;
   /* eslint-enable no-restricted-globals */
   const plugins = props.plugins || [];
 
