@@ -13,7 +13,15 @@
     "resolveJsonModule": true,
     "skipLibCheck": true,
     "strict": true,
-    "target": "ESNEXT"
+    "target": "ESNEXT",
+    // Without this, TypeScript pulls in every package under node_modules/@types
+    // — 39 of them, including Babel's AST types that @rollup/plugin-babel drags
+    // in as a peer dependency. Those types use `infer T extends`, which needs
+    // TypeScript 4.8+, and a syntax error in a .d.ts file is still reported with
+    // skipLibCheck. The program only needs the Jest globals (scripts/jest) and
+    // the Node globals (test/umd.test.ts reads the built bundles), so they are
+    // declared explicitly instead of auto-included.
+    "types": ["jest", "node"]
   },
   "exclude": [
     ".storybook",
