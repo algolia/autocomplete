@@ -192,9 +192,21 @@ export function postResolve<TItem extends BaseItem>(
     // different shapes, and left to itself TypeScript widens the pair to `any[]`
     // in the declaration file. This is the union the code actually produces, and
     // everything downstream passes it through a cast anyway.
+    //
+    // The array arm lists both things a matched response can hold in `items`: the
+    // Algolia responses a requester description leaves there, and the plain item
+    // arrays a custom source returns. `results` infers as `any[]`, so nothing
+    // here is checked by the compiler — the declaration file is the contract, and
+    // leaving the item arrays out would understate it for every non-requester
+    // source.
     const items:
       | ReturnType<TransformResponse<TItem>>
-      | Array<SearchForFacetValuesResponse | SearchResponse<TItem>> = transform
+      | Array<
+          | SearchForFacetValuesResponse
+          | SearchResponse<TItem>
+          | TItem[]
+          | TItem[][]
+        > = transform
       ? transform(
           mapToAlgoliaResponse(
             results as Array<
