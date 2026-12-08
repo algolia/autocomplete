@@ -20,7 +20,6 @@ const searchClient = createSearchClient({
       createMultiSearchResponse({
         hits: [
           {
-            // eslint-disable-next-line @typescript-eslint/camelcase
             nb_words: 1,
             popularity: 1230,
             query: 'cooktop',

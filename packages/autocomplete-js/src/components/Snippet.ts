@@ -1,4 +1,7 @@
-import { parseAlgoliaHitSnippet } from '@algolia/autocomplete-preset-algolia';
+import {
+  SnippetedHit,
+  parseAlgoliaHitSnippet,
+} from '@algolia/autocomplete-preset-algolia';
 
 import { AutocompleteRenderer, HighlightHitParams, VNode } from '../types';
 
@@ -14,7 +17,11 @@ export function createSnippetComponent({
     return createElement(
       Fragment,
       {},
-      parseAlgoliaHitSnippet<THit>({ hit, attribute }).map((x, index) =>
+      // Type-only widening of the hit: see Highlight.ts.
+      parseAlgoliaHitSnippet<THit & SnippetedHit<unknown>>({
+        hit: hit as THit & SnippetedHit<unknown>,
+        attribute,
+      }).map((x, index) =>
         x.isHighlighted
           ? createElement(tagName, { key: index }, x.value)
           : x.value

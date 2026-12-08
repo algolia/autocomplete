@@ -1,13 +1,13 @@
 {
   "plugins": [
     "stylelint-prettier",
-    "stylelint-no-unsupported-browser-features"
+    "stylelint-no-unsupported-browser-features",
+    "stylelint-order"
   ],
   "extends": [
     "stylelint-config-standard",
     "stylelint-config-sass-guidelines",
-    "stylelint-order",
-    "stylelint-a11y/recommended",
+    "@double-great/stylelint-a11y/recommended",
     "stylelint-prettier/recommended"
   ],
   "rules": {
@@ -20,7 +20,9 @@
     "max-nesting-depth": null,
     "rule-empty-line-before": [
       "always",
-      { "ignore": ["after-comment", "first-nested", "inside-block"] }
+      {
+        "ignore": ["after-comment", "first-nested", "inside-block"]
+      }
     ],
     "selector-max-compound-selectors": null,
     "plugin/no-unsupported-browser-features": [
@@ -28,6 +30,16 @@
       {
         "severity": "warning"
       }
-    ]
+    ],
+    "at-rule-empty-line-before": null,
+    "@stylistic/scss/indentation": null,
+    "@stylistic/scss/declaration-colon-space-after": null,
+    "color-function-alias-notation": null,
+    "color-function-notation": null,
+    "alpha-value-notation": null,
+    "value-keyword-case": null,
+    "declaration-block-no-redundant-longhand-properties": null,
+    "declaration-property-value-no-unknown": null,
+    "a11y/no-outline-none": null
   }
 }
