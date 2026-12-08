@@ -1,3 +1,9 @@
+## [1.19.14](https://github.com/algolia/autocomplete/compare/v1.19.13...v1.19.14) (2026-12-08)
+
+
+### Bug Fixes
+
+* **core:** cancel pending requests on form submit ([#1394](https://github.com/algolia/autocomplete/issues/1394)) ([6322061](https://github.com/algolia/autocomplete/commit/6322061c6bf998939255dd5df61a60c3b3589e7e)), closes [#987](https://github.com/algolia/autocomplete/issues/987) [#806](https://github.com/algolia/autocomplete/issues/806) [#987](https://github.com/algolia/autocomplete/issues/987) [#1393](https://github.com/algolia/autocomplete/issues/1393)
 ## [1.19.13](https://github.com/algolia/autocomplete/compare/v1.19.12...v1.19.13) (2026-11-13)
 
 
