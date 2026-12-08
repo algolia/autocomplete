@@ -7,7 +7,18 @@ import { createPlayground, createSource, defer } from '../../../../test/utils';
 
 type Source = InternalAutocompleteSource<{ label: string }>;
 
-const delay = 10;
+// The debounce is a real timer, and user-event awaits a real task between
+// keystrokes, so the assertions that say "no query has gone out yet" hold only
+// while typing stays shorter than the window, and the ones that say "it has"
+// hold only once the wait outlasts it. At 10ms those two margins were thin
+// enough that a loaded CI runner lost the first race: a keystroke's debounce
+// fired before the assertion ran, and the count came out one too high. The
+// window is now wide compared to typing, and every wait outlasts it twice over.
+// What each assertion means is unchanged.
+const delay = 50;
+
+// Longer than the debounce window, so the timer has certainly fired.
+const settle = delay * 2;
 
 const debounced = debouncePromise<Source[][], Source[]>(
   (items) => Promise.resolve(items),
@@ -25,7 +36,7 @@ describe('debouncing', () => {
 
     await userEvent.type(inputElement, 'abc');
 
-    await defer(noop, delay);
+    await defer(noop, settle);
 
     expect(getItems).toHaveBeenCalledTimes(1);
     expect(onStateChange).toHaveBeenLastCalledWith(
@@ -54,7 +65,7 @@ describe('debouncing', () => {
 
     inputElement.focus();
     await userEvent.type(inputElement, 'ab');
-    await defer(noop, delay);
+    await defer(noop, settle);
 
     expect(onStateChange).toHaveBeenLastCalledWith(
       expect.objectContaining({
@@ -87,7 +98,7 @@ describe('debouncing', () => {
     await userEvent.type(inputElement, 'def');
     expect(inputElement).toHaveValue('abcdef');
 
-    await defer(noop, delay);
+    await defer(noop, settle);
 
     expect(onStateChange).toHaveBeenLastCalledWith(
       expect.objectContaining({
