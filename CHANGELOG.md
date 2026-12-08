@@ -1,414 +1,582 @@
 ## [1.19.13](https://github.com/algolia/autocomplete/compare/v1.19.12...v1.19.13) (2026-11-13)
 
+
 ### Bug Fixes
 
-- **core:** close panel immediately after item selection ([#1366](https://github.com/algolia/autocomplete/issues/1366)) ([16de344](https://github.com/algolia/autocomplete/commit/16de34447bab8fab121a8cef114144062cd056d3))
-- **js:** expose the detached modal as a dialog ([#1377](https://github.com/algolia/autocomplete/issues/1377)) ([23f3e69](https://github.com/algolia/autocomplete/commit/23f3e69a861e2d2ef243ad2a1715ebbc53a07c22))
-- **js:** remove duplicate label id on the detached search button ([#1379](https://github.com/algolia/autocomplete/issues/1379)) ([b1ab9e5](https://github.com/algolia/autocomplete/commit/b1ab9e5eeeacd752de1cef3f2ea3934149e19be5))
-- **js:** serialize aria-label attributes correctly ([#1380](https://github.com/algolia/autocomplete/issues/1380)) ([177148a](https://github.com/algolia/autocomplete/commit/177148acd7b3f17346cc5a61c89a921fc8db562b))
-- **js:** trap focus in detached mode ([#1374](https://github.com/algolia/autocomplete/issues/1374)) ([366c0c3](https://github.com/algolia/autocomplete/commit/366c0c31b60895f2ccd54c6e36c27f00354dcd07))
-- **release:** bump all packages on every release ([#1371](https://github.com/algolia/autocomplete/issues/1371)) ([4ca8999](https://github.com/algolia/autocomplete/commit/4ca89994535d66d9785d6c1a3104d9b0d052135c))
-
+* **core:** close panel immediately after item selection ([#1366](https://github.com/algolia/autocomplete/issues/1366)) ([16de344](https://github.com/algolia/autocomplete/commit/16de34447bab8fab121a8cef114144062cd056d3))
+* **js:** expose the detached modal as a dialog ([#1377](https://github.com/algolia/autocomplete/issues/1377)) ([23f3e69](https://github.com/algolia/autocomplete/commit/23f3e69a861e2d2ef243ad2a1715ebbc53a07c22))
+* **js:** remove duplicate label id on the detached search button ([#1379](https://github.com/algolia/autocomplete/issues/1379)) ([b1ab9e5](https://github.com/algolia/autocomplete/commit/b1ab9e5eeeacd752de1cef3f2ea3934149e19be5))
+* **js:** serialize aria-label attributes correctly ([#1380](https://github.com/algolia/autocomplete/issues/1380)) ([177148a](https://github.com/algolia/autocomplete/commit/177148acd7b3f17346cc5a61c89a921fc8db562b))
+* **js:** trap focus in detached mode ([#1374](https://github.com/algolia/autocomplete/issues/1374)) ([366c0c3](https://github.com/algolia/autocomplete/commit/366c0c31b60895f2ccd54c6e36c27f00354dcd07))
+* **release:** bump all packages on every release ([#1371](https://github.com/algolia/autocomplete/issues/1371)) ([4ca8999](https://github.com/algolia/autocomplete/commit/4ca89994535d66d9785d6c1a3104d9b0d052135c))
 ## [1.19.12](https://github.com/algolia/autocomplete/compare/v1.19.11...v1.19.12) (2026-09-28)
 
+
 ### Bug Fixes
 
-- **js:** ignore inherited keys in setProperties ([#1369](https://github.com/algolia/autocomplete/issues/1369)) ([d1dc186](https://github.com/algolia/autocomplete/commit/d1dc186942cad7e4744c7a9180d41cdd1a4dc436))
-- **js:** restore focus when closing detached search ([#1357](https://github.com/algolia/autocomplete/issues/1357)) ([f439730](https://github.com/algolia/autocomplete/commit/f43973063b943a555b6e109ab5fb28dc5384e345))
-
+* **js:** ignore inherited keys in setProperties ([#1369](https://github.com/algolia/autocomplete/issues/1369)) ([d1dc186](https://github.com/algolia/autocomplete/commit/d1dc186942cad7e4744c7a9180d41cdd1a4dc436))
+* **js:** restore focus when closing detached search ([#1357](https://github.com/algolia/autocomplete/issues/1357)) ([f439730](https://github.com/algolia/autocomplete/commit/f43973063b943a555b6e109ab5fb28dc5384e345))
 # [1.19.11](https://github.com/algolia/autocomplete/compare/v1.19.10...v1.19.11) (2026-09-22)
 
+
 ### Bug Fixes
 
-- **examples:** migrate playground and multiple-datasets-with-headers to algoliasearch v5 ([#1361](https://github.com/algolia/autocomplete/issues/1361)) ([a1c15c7](https://github.com/algolia/autocomplete/commit/a1c15c7380bc8c1cf05528c94b29db85e864fd27))
-- **recent-searches:** support algoliasearch v5 SearchParamsObject ([#1358](https://github.com/algolia/autocomplete/issues/1358)) ([eb47fa0](https://github.com/algolia/autocomplete/commit/eb47fa0f59f1753ece0c43d91672bfd187f9eee0)), closes [#1320](https://github.com/algolia/autocomplete/issues/1320)
-- **js:** warn when openOnFocus is false in detached mode ([#1360](https://github.com/algolia/autocomplete/issues/1360)) ([f2c1379](https://github.com/algolia/autocomplete/commit/f2c13793cbac4d2743e065288e7a339b759a6a18))
+* **examples:** migrate playground and multiple-datasets-with-headers to algoliasearch v5 ([#1361](https://github.com/algolia/autocomplete/issues/1361)) ([a1c15c7](https://github.com/algolia/autocomplete/commit/a1c15c7380bc8c1cf05528c94b29db85e864fd27))
+* **recent-searches:** support algoliasearch v5 SearchParamsObject ([#1358](https://github.com/algolia/autocomplete/issues/1358)) ([eb47fa0](https://github.com/algolia/autocomplete/commit/eb47fa0f59f1753ece0c43d91672bfd187f9eee0)), closes [#1320](https://github.com/algolia/autocomplete/issues/1320)
+* **js:** warn when openOnFocus is false in detached mode ([#1360](https://github.com/algolia/autocomplete/issues/1360)) ([f2c1379](https://github.com/algolia/autocomplete/commit/f2c13793cbac4d2743e065288e7a339b759a6a18))
+
 
 ## [1.19.10](https://github.com/algolia/autocomplete/compare/v1.19.9...v1.19.10) (2026-09-07)
 
+
 ### Bug Fixes
 
-- **js:** reposition panel above input when it overflows viewport ([#1351](https://github.com/algolia/autocomplete/issues/1351)) ([580df39](https://github.com/algolia/autocomplete/commit/580df395c8ddca5dc276bce56afb88d6d360563d)), closes [#1335](https://github.com/algolia/autocomplete/issues/1335)
-
+* **js:** reposition panel above input when it overflows viewport ([#1351](https://github.com/algolia/autocomplete/issues/1351)) ([580df39](https://github.com/algolia/autocomplete/commit/580df395c8ddca5dc276bce56afb88d6d360563d)), closes [#1335](https://github.com/algolia/autocomplete/issues/1335)
 ## [1.19.9](https://github.com/algolia/autocomplete/compare/v1.19.8...v1.19.9) (2026-06-23)
 
+
 ### Bug Fixes
 
-- **preset-algolia:** keep separator highlight when reverse-highlight siblings disagree ([#1348](https://github.com/algolia/autocomplete/issues/1348)) ([732869e](https://github.com/algolia/autocomplete/commit/732869e23d1922e2ca0dfd4b35a35b4300d1160a))
-
+* **preset-algolia:** keep separator highlight when reverse-highlight siblings disagree ([#1348](https://github.com/algolia/autocomplete/issues/1348)) ([732869e](https://github.com/algolia/autocomplete/commit/732869e23d1922e2ca0dfd4b35a35b4300d1160a))
 ## [1.19.8](https://github.com/algolia/autocomplete/compare/v1.19.7...v1.19.8) (2026-03-31)
 
+
 ### Bug Fixes
 
-- **styling:** revert 1.19.7 ([#1344](https://github.com/algolia/autocomplete/issues/1344)) ([22d6019](https://github.com/algolia/autocomplete/commit/22d601988884294539b5b8a994a61e2cfdba4cf9))
+* **styling:** revert 1.19.7 ([#1344](https://github.com/algolia/autocomplete/issues/1344)) ([22d6019](https://github.com/algolia/autocomplete/commit/22d601988884294539b5b8a994a61e2cfdba4cf9))
+
+
 
 ## [1.19.7](https://github.com/algolia/autocomplete/compare/v1.19.6...v1.19.7) (2026-03-10)
 
+
 ### Bug Fixes
 
-- panel position in positioned container ([#763](https://github.com/algolia/autocomplete/issues/763)) ([#1336](https://github.com/algolia/autocomplete/issues/1336)) ([8d4b512](https://github.com/algolia/autocomplete/commit/8d4b5121021b62e91331a6f5cc013cc30f36f166))
+* panel position in positioned container ([#763](https://github.com/algolia/autocomplete/issues/763)) ([#1336](https://github.com/algolia/autocomplete/issues/1336)) ([8d4b512](https://github.com/algolia/autocomplete/commit/8d4b5121021b62e91331a6f5cc013cc30f36f166))
+
+
 
 ## [1.19.6](https://github.com/algolia/autocomplete/compare/v1.19.5...v1.19.6) (2026-02-17)
 
+
 ### Bug Fixes
 
-- **core:** only use standard scrollIntoView function for auto-scroll ([#1333](https://github.com/algolia/autocomplete/issues/1333)) ([88dfc58](https://github.com/algolia/autocomplete/commit/88dfc580c66a93c0c3096d984b9d23ab9dceeb65))
+* **core:** only use standard scrollIntoView function for auto-scroll ([#1333](https://github.com/algolia/autocomplete/issues/1333)) ([88dfc58](https://github.com/algolia/autocomplete/commit/88dfc580c66a93c0c3096d984b9d23ab9dceeb65))
+
+
 
 ## [1.19.5](https://github.com/algolia/autocomplete/compare/v1.19.4...v1.19.5) (2026-02-03)
 
+
 ### Bug Fixes
 
-- **autocomplete-preset-algolia:** support Unicode in ReverseHighlight ([#1330](https://github.com/algolia/autocomplete/issues/1330)) ([#1331](https://github.com/algolia/autocomplete/issues/1331)) ([3a3d96a](https://github.com/algolia/autocomplete/commit/3a3d96aa528fd12df7422863f1bc249589f919e4)), closes [#1317](https://github.com/algolia/autocomplete/issues/1317)
+* **autocomplete-preset-algolia:** support Unicode in ReverseHighlight ([#1330](https://github.com/algolia/autocomplete/issues/1330)) ([#1331](https://github.com/algolia/autocomplete/issues/1331)) ([3a3d96a](https://github.com/algolia/autocomplete/commit/3a3d96aa528fd12df7422863f1bc249589f919e4)), closes [#1317](https://github.com/algolia/autocomplete/issues/1317)
+
+
 
 ## [1.19.4](https://github.com/algolia/autocomplete/compare/v1.19.3...v1.19.4) (2025-09-10)
 
+
 ### Bug Fixes
 
-- **perf:** pause loading icon animation on initial load ([#1325](https://github.com/algolia/autocomplete/issues/1325)) ([939db17](https://github.com/algolia/autocomplete/commit/939db17fbbc386b254664f62d9663ab8dfbeea4f))
+* **perf:** pause loading icon animation on initial load ([#1325](https://github.com/algolia/autocomplete/issues/1325)) ([939db17](https://github.com/algolia/autocomplete/commit/939db17fbbc386b254664f62d9663ab8dfbeea4f))
+
+
 
 ## [1.19.3](https://github.com/algolia/autocomplete/compare/v1.19.2...v1.19.3) (2025-09-02)
 
+
 ### Bug Fixes
 
-- **perf:** pause animations when not displayed ([#1323](https://github.com/algolia/autocomplete/issues/1323)) ([075ab98](https://github.com/algolia/autocomplete/commit/075ab98e55ad0ad2aadf75f0d671083ee2449dd3)), closes [#1322](https://github.com/algolia/autocomplete/issues/1322)
+* **perf:** pause animations when not displayed ([#1323](https://github.com/algolia/autocomplete/issues/1323)) ([075ab98](https://github.com/algolia/autocomplete/commit/075ab98e55ad0ad2aadf75f0d671083ee2449dd3)), closes [#1322](https://github.com/algolia/autocomplete/issues/1322)
+
+
 
 ## [1.19.2](https://github.com/algolia/autocomplete/compare/v1.19.1...v1.19.2) (2025-05-20)
 
+
 ### Bug Fixes
 
-- **a11y:** add aria-label to div (algolia[#963](https://github.com/algolia/autocomplete/issues/963)) ([#1313](https://github.com/algolia/autocomplete/issues/1313)) ([aab3d6b](https://github.com/algolia/autocomplete/commit/aab3d6b06310fdc1202e9ca8dbb63a38ba2d2fad))
+* **a11y:** add aria-label to div (algolia[#963](https://github.com/algolia/autocomplete/issues/963)) ([#1313](https://github.com/algolia/autocomplete/issues/1313)) ([aab3d6b](https://github.com/algolia/autocomplete/commit/aab3d6b06310fdc1202e9ca8dbb63a38ba2d2fad))
+
+
 
 ## [1.19.1](https://github.com/algolia/autocomplete/compare/v1.19.0...v1.19.1) (2025-04-29)
 
+
 ### Bug Fixes
 
-- **redirect:** race condition with mismatched query ([#1310](https://github.com/algolia/autocomplete/issues/1310)) ([531b078](https://github.com/algolia/autocomplete/commit/531b0783a2f29ceea7da670dc7b552dc90a53a81))
+* **redirect:** race condition with mismatched query ([#1310](https://github.com/algolia/autocomplete/issues/1310)) ([531b078](https://github.com/algolia/autocomplete/commit/531b0783a2f29ceea7da670dc7b552dc90a53a81))
+
+
 
 # [1.19.0](https://github.com/algolia/autocomplete/compare/v1.18.1...v1.19.0) (2025-04-22)
 
+
 ### Features
 
-- **redirect:** await submit for pending requests ([#1309](https://github.com/algolia/autocomplete/issues/1309)) ([bf03241](https://github.com/algolia/autocomplete/commit/bf032415ff5c87b6d728b6b017233f7d10052640))
+* **redirect:** await submit for pending requests ([#1309](https://github.com/algolia/autocomplete/issues/1309)) ([bf03241](https://github.com/algolia/autocomplete/commit/bf032415ff5c87b6d728b6b017233f7d10052640))
+
+
 
 ## [1.18.1](https://github.com/algolia/autocomplete/compare/v1.18.0...v1.18.1) (2025-02-11)
 
+
 ### Bug Fixes
 
-- **autocomplete:** filter out empty collections in aria-controls ([#1302](https://github.com/algolia/autocomplete/issues/1302)) ([d4cca8c](https://github.com/algolia/autocomplete/commit/d4cca8c0bab8cb666bae380b7f100ac86e4cb124))
+* **autocomplete:** filter out empty collections in aria-controls ([#1302](https://github.com/algolia/autocomplete/issues/1302)) ([d4cca8c](https://github.com/algolia/autocomplete/commit/d4cca8c0bab8cb666bae380b7f100ac86e4cb124))
+
+
 
 # [1.18.0](https://github.com/algolia/autocomplete/compare/v1.17.9...v1.18.0) (2025-01-28)
 
+
 ### Features
 
-- compatibility with React 19 types ([#1299](https://github.com/algolia/autocomplete/issues/1299)) ([77599c6](https://github.com/algolia/autocomplete/commit/77599c6ca0229d116ea59f36b99f25b058ac4f21))
+* compatibility with React 19 types ([#1299](https://github.com/algolia/autocomplete/issues/1299)) ([77599c6](https://github.com/algolia/autocomplete/commit/77599c6ca0229d116ea59f36b99f25b058ac4f21))
+
+
 
 ## [1.17.9](https://github.com/algolia/autocomplete/compare/v1.17.8...v1.17.9) (2025-01-07)
 
+
 ### Bug Fixes
 
-- **tags:** use proper type on default template remove button ([#1293](https://github.com/algolia/autocomplete/issues/1293)) ([c52c5d5](https://github.com/algolia/autocomplete/commit/c52c5d5ba3087c2f7ec835942d62a60c7b041353))
+* **tags:** use proper type on default template remove button ([#1293](https://github.com/algolia/autocomplete/issues/1293)) ([c52c5d5](https://github.com/algolia/autocomplete/commit/c52c5d5ba3087c2f7ec835942d62a60c7b041353))
+
+
 
 ## [1.17.8](https://github.com/algolia/autocomplete/compare/v1.17.7...v1.17.8) (2024-12-09)
 
+
 ### Bug Fixes
 
-- **insights-plugin:** prevent authenticated token being set as the userToken ([#1291](https://github.com/algolia/autocomplete/issues/1291)) ([08e9cd0](https://github.com/algolia/autocomplete/commit/08e9cd06e2669153cecbd0d800d5df1fbb431c53))
-- **plugins:** support translations in local storage recent searches plugins ([#1286](https://github.com/algolia/autocomplete/issues/1286)) ([893ad5f](https://github.com/algolia/autocomplete/commit/893ad5ffb9ca4b44b349cd9156d2775e5668d371)), closes [#1285](https://github.com/algolia/autocomplete/issues/1285)
+* **insights-plugin:** prevent authenticated token being set as the userToken  ([#1291](https://github.com/algolia/autocomplete/issues/1291)) ([08e9cd0](https://github.com/algolia/autocomplete/commit/08e9cd06e2669153cecbd0d800d5df1fbb431c53))
+* **plugins:** support translations in local storage recent searches plugins ([#1286](https://github.com/algolia/autocomplete/issues/1286)) ([893ad5f](https://github.com/algolia/autocomplete/commit/893ad5ffb9ca4b44b349cd9156d2775e5668d371)), closes [#1285](https://github.com/algolia/autocomplete/issues/1285)
+
+
 
 ## [1.17.7](https://github.com/algolia/autocomplete/compare/v1.17.6...v1.17.7) (2024-11-05)
 
+
 ### Bug Fixes
 
-- **plugins:** add translations for query suggestions and recent searches plugins ([#1283](https://github.com/algolia/autocomplete/issues/1283)) ([572cd3c](https://github.com/algolia/autocomplete/commit/572cd3cb269b9288cc48df13d945a600fc7f83e5)), closes [#1282](https://github.com/algolia/autocomplete/issues/1282)
+* **plugins:** add translations for query suggestions and recent searches plugins ([#1283](https://github.com/algolia/autocomplete/issues/1283)) ([572cd3c](https://github.com/algolia/autocomplete/commit/572cd3cb269b9288cc48df13d945a600fc7f83e5)), closes [#1282](https://github.com/algolia/autocomplete/issues/1282)
+
+
 
 ## [1.17.6](https://github.com/algolia/autocomplete/compare/v1.17.5...v1.17.6) (2024-10-16)
 
+
 ### Bug Fixes
 
-- **shared:** import adequate FacetHit types for v4 and v5 search client ([#1280](https://github.com/algolia/autocomplete/issues/1280)) ([7d14539](https://github.com/algolia/autocomplete/commit/7d14539b6e7fc4c6c01d3d7e5046f1ce28c4e1ff))
+* **shared:** import adequate FacetHit types for v4 and v5 search client ([#1280](https://github.com/algolia/autocomplete/issues/1280)) ([7d14539](https://github.com/algolia/autocomplete/commit/7d14539b6e7fc4c6c01d3d7e5046f1ce28c4e1ff))
+
+
 
 ## [1.17.5](https://github.com/algolia/autocomplete/compare/v1.17.4...v1.17.5) (2024-10-15)
 
+
 ### Bug Fixes
 
-- **core:** use updated aria control attribute for root element ([#1278](https://github.com/algolia/autocomplete/issues/1278)) ([f64497b](https://github.com/algolia/autocomplete/commit/f64497b2fab125910da6f71c4a50268bf0b70d27))
+* **core:** use updated aria control attribute for root element ([#1278](https://github.com/algolia/autocomplete/issues/1278)) ([f64497b](https://github.com/algolia/autocomplete/commit/f64497b2fab125910da6f71c4a50268bf0b70d27))
+
+
 
 ## [1.17.4](https://github.com/algolia/autocomplete/compare/v1.17.3...v1.17.4) (2024-07-11)
 
+
 ### Bug Fixes
 
-- **deps:** update search-insights and instantsearch dependencies ([#1268](https://github.com/algolia/autocomplete/issues/1268)) ([ebcc557](https://github.com/algolia/autocomplete/commit/ebcc557ac32c221e266030642768d91f26b11d86))
+* **deps:** update search-insights and instantsearch dependencies ([#1268](https://github.com/algolia/autocomplete/issues/1268)) ([ebcc557](https://github.com/algolia/autocomplete/commit/ebcc557ac32c221e266030642768d91f26b11d86))
+
+
 
 ## [1.17.3](https://github.com/algolia/autocomplete/compare/v1.17.2...v1.17.3) (2024-07-09)
 
+
 ### Bug Fixes
 
-- **algoliasearch:** correctly retrieve headers for v5 ([#1263](https://github.com/algolia/autocomplete/issues/1263)) ([148b677](https://github.com/algolia/autocomplete/commit/148b677c69dca4c00d6399a4d2bff296fec82f42))
-- **core:** allow number index for hit attribute [#1261](https://github.com/algolia/autocomplete/issues/1261) (by @aldenquimby in [#1262](https://github.com/algolia/autocomplete/issues/1262)) ([0ae0c5c](https://github.com/algolia/autocomplete/commit/0ae0c5c7afd9b7a8aa20d17578e070513bfe696a))
+* **algoliasearch:** correctly retrieve headers for v5 ([#1263](https://github.com/algolia/autocomplete/issues/1263)) ([148b677](https://github.com/algolia/autocomplete/commit/148b677c69dca4c00d6399a4d2bff296fec82f42))
+* **core:** allow number index for hit attribute [#1261](https://github.com/algolia/autocomplete/issues/1261) (by @aldenquimby in [#1262](https://github.com/algolia/autocomplete/issues/1262)) ([0ae0c5c](https://github.com/algolia/autocomplete/commit/0ae0c5c7afd9b7a8aa20d17578e070513bfe696a))
+
+
 
 ## [1.17.2](https://github.com/algolia/autocomplete/compare/v1.17.1...v1.17.2) (2024-05-28)
 
+
 ### Bug Fixes
 
-- **js:** better accessibility for submit button label ([#1254](https://github.com/algolia/autocomplete/issues/1254)) ([e0304ae](https://github.com/algolia/autocomplete/commit/e0304ae671ea61821968867d50aab9e3e23c728b))
+* **js:** better accessibility for submit button label ([#1254](https://github.com/algolia/autocomplete/issues/1254)) ([e0304ae](https://github.com/algolia/autocomplete/commit/e0304ae671ea61821968867d50aab9e3e23c728b))
+
+
 
 ## [1.17.1](https://github.com/algolia/autocomplete/compare/v1.17.0...v1.17.1) (2024-05-14)
 
+
 ### Bug Fixes
 
-- **js:** allow body scroll when detached mode responsively disabled ([#1251](https://github.com/algolia/autocomplete/issues/1251)) ([710f86b](https://github.com/algolia/autocomplete/commit/710f86bcce3998cbcb0942ff9321e73428244589)), closes [#1250](https://github.com/algolia/autocomplete/issues/1250)
+* **js:** allow body scroll when detached mode responsively disabled ([#1251](https://github.com/algolia/autocomplete/issues/1251)) ([710f86b](https://github.com/algolia/autocomplete/commit/710f86bcce3998cbcb0942ff9321e73428244589)), closes [#1250](https://github.com/algolia/autocomplete/issues/1250)
+
+
 
 # [1.17.0](https://github.com/algolia/autocomplete/compare/v1.16.0...v1.17.0) (2024-02-13)
 
+
 ### Features
 
-- **dom:** Add labels to buttons ([#1234](https://github.com/algolia/autocomplete/issues/1234)) ([12d1596](https://github.com/algolia/autocomplete/commit/12d15960e395e80f945284f9e7d41d6dc8dac5a5))
+* **dom:** Add labels to buttons ([#1234](https://github.com/algolia/autocomplete/issues/1234)) ([12d1596](https://github.com/algolia/autocomplete/commit/12d15960e395e80f945284f9e7d41d6dc8dac5a5))
+
+
 
 # [1.16.0](https://github.com/algolia/autocomplete/compare/v1.15.1...v1.16.0) (2024-02-06)
 
+
 ### Features
 
-- **recent-searches:** expose createLocalStorage ([#1240](https://github.com/algolia/autocomplete/issues/1240)) ([c813b3e](https://github.com/algolia/autocomplete/commit/c813b3ebe9640b36cd3fda5921d969dd115c0028))
+* **recent-searches:** expose createLocalStorage ([#1240](https://github.com/algolia/autocomplete/issues/1240)) ([c813b3e](https://github.com/algolia/autocomplete/commit/c813b3ebe9640b36cd3fda5921d969dd115c0028))
+
+
 
 ## [1.15.1](https://github.com/algolia/autocomplete/compare/v1.15.0...v1.15.1) (2024-01-30)
 
+
 ### Bug Fixes
 
-- ignore composition events with option ([#1238](https://github.com/algolia/autocomplete/issues/1238)) ([fba16e5](https://github.com/algolia/autocomplete/commit/fba16e56bce6daa1982b947f1c74072a4b4800c2))
-- **insights:** guard against user token override while auth token is set ([#1237](https://github.com/algolia/autocomplete/issues/1237)) ([190e562](https://github.com/algolia/autocomplete/commit/190e562973aa25d7e37e6e508eb2b96e66e4ccba))
+* ignore composition events with option ([#1238](https://github.com/algolia/autocomplete/issues/1238)) ([fba16e5](https://github.com/algolia/autocomplete/commit/fba16e56bce6daa1982b947f1c74072a4b4800c2))
+* **insights:** guard against user token override while auth token is set ([#1237](https://github.com/algolia/autocomplete/issues/1237)) ([190e562](https://github.com/algolia/autocomplete/commit/190e562973aa25d7e37e6e508eb2b96e66e4ccba))
+
+
 
 # [1.15.0](https://github.com/algolia/autocomplete/compare/v1.14.0...v1.15.0) (2024-01-17)
 
+
 ### Features
 
-- **insights:** support `authenticatedUserToken` ([#1233](https://github.com/algolia/autocomplete/issues/1233)) ([bd398ee](https://github.com/algolia/autocomplete/commit/bd398eea8755b88fc7e288acd10b616dd252cef5))
+* **insights:** support `authenticatedUserToken` ([#1233](https://github.com/algolia/autocomplete/issues/1233)) ([bd398ee](https://github.com/algolia/autocomplete/commit/bd398eea8755b88fc7e288acd10b616dd252cef5))
+
+
 
 # [1.14.0](https://github.com/algolia/autocomplete/compare/v1.13.0...v1.14.0) (2024-01-16)
 
+
 ### Bug Fixes
 
-- focus detached input on iOS (#653) ([#1231](https://github.com/algolia/autocomplete/issues/1231)) ([3b569b6](https://github.com/algolia/autocomplete/commit/3b569b665454591ac818bb087a679acddc32d05b))
+* focus detached input on iOS (#653) ([#1231](https://github.com/algolia/autocomplete/issues/1231)) ([3b569b6](https://github.com/algolia/autocomplete/commit/3b569b665454591ac818bb087a679acddc32d05b))
+
 
 ### Features
 
-- **insights:** allow to pass init params ([#1230](https://github.com/algolia/autocomplete/issues/1230)) ([186ff9b](https://github.com/algolia/autocomplete/commit/186ff9b5e04b0f6db178a000c33452b5fdf5c7ec))
+* **insights:** allow to pass init params ([#1230](https://github.com/algolia/autocomplete/issues/1230)) ([186ff9b](https://github.com/algolia/autocomplete/commit/186ff9b5e04b0f6db178a000c33452b5fdf5c7ec))
+
+
 
 # [1.13.0](https://github.com/algolia/autocomplete/compare/v1.12.2...v1.13.0) (2023-12-26)
 
+
 ### Features
 
-- **insights:** update default version to support `authenticatedUserToken` ([#1225](https://github.com/algolia/autocomplete/issues/1225)) ([3e4c180](https://github.com/algolia/autocomplete/commit/3e4c1802a5d013a0d0aaa17e5c560d2a2bd31cd9))
+* **insights:** update default version to support `authenticatedUserToken` ([#1225](https://github.com/algolia/autocomplete/issues/1225)) ([3e4c180](https://github.com/algolia/autocomplete/commit/3e4c1802a5d013a0d0aaa17e5c560d2a2bd31cd9))
+
+
 
 ## [1.12.2](https://github.com/algolia/autocomplete/compare/v1.12.1...v1.12.2) (2023-11-28)
 
+
 ### Bug Fixes
 
-- **insights:** do not throw if insightsClient is undefined in server environments ([#1220](https://github.com/algolia/autocomplete/issues/1220)) ([0692375](https://github.com/algolia/autocomplete/commit/069237576d3a1e8b61341c06640543b1aadf568a))
+* **insights:** do not throw if insightsClient is undefined in server environments ([#1220](https://github.com/algolia/autocomplete/issues/1220)) ([0692375](https://github.com/algolia/autocomplete/commit/069237576d3a1e8b61341c06640543b1aadf568a))
+
+
 
 ## [1.12.1](https://github.com/algolia/autocomplete/compare/v1.12.0...v1.12.1) (2023-10-31)
 
+
 ### Bug Fixes
 
-- **behaviour:** clear completion on "reset" ([#1215](https://github.com/algolia/autocomplete/issues/1215)) ([caa3ef8](https://github.com/algolia/autocomplete/commit/caa3ef8d2fa650f52997c7b661a74a9d5cbca9cd))
+* **behaviour:** clear completion on "reset" ([#1215](https://github.com/algolia/autocomplete/issues/1215)) ([caa3ef8](https://github.com/algolia/autocomplete/commit/caa3ef8d2fa650f52997c7b661a74a9d5cbca9cd))
+
+
 
 # [1.12.0](https://github.com/algolia/autocomplete/compare/v1.11.1...v1.12.0) (2023-10-24)
 
+
 ### Features
 
-- allow extra arguments in `sendEvent` signature ([#1210](https://github.com/algolia/autocomplete/issues/1210)) ([20d20a2](https://github.com/algolia/autocomplete/commit/20d20a296c87f8bc0aa6f776e5a7d384308a3312))
-- pass `insights` option default to `undefined` ([#1198](https://github.com/algolia/autocomplete/issues/1198)) ([2f5c683](https://github.com/algolia/autocomplete/commit/2f5c683cccca681345e855a2c28c3606919c73e4))
-- support Insights opt-in from the Dashboard ([#1205](https://github.com/algolia/autocomplete/issues/1205)) ([77c2aff](https://github.com/algolia/autocomplete/commit/77c2afff75f1603c5a58ebb1c46ca68d5e0a162b))
+* allow extra arguments in `sendEvent` signature ([#1210](https://github.com/algolia/autocomplete/issues/1210)) ([20d20a2](https://github.com/algolia/autocomplete/commit/20d20a296c87f8bc0aa6f776e5a7d384308a3312))
+* pass `insights` option default to `undefined` ([#1198](https://github.com/algolia/autocomplete/issues/1198)) ([2f5c683](https://github.com/algolia/autocomplete/commit/2f5c683cccca681345e855a2c28c3606919c73e4))
+* support Insights opt-in from the Dashboard ([#1205](https://github.com/algolia/autocomplete/issues/1205)) ([77c2aff](https://github.com/algolia/autocomplete/commit/77c2afff75f1603c5a58ebb1c46ca68d5e0a162b))
+
+
 
 ## [1.11.1](https://github.com/algolia/autocomplete/compare/v1.11.0...v1.11.1) (2023-10-02)
 
+
 ### Bug Fixes
 
-- **css:** hide empty panel layout in detached mode ([#1192](https://github.com/algolia/autocomplete/issues/1192)) ([973feaf](https://github.com/algolia/autocomplete/commit/973feafbcca1abb2ded4e3ec5a9b9c491f0a848e))
-- generate elements ids in a consistent manner ([#1194](https://github.com/algolia/autocomplete/issues/1194)) ([a76b914](https://github.com/algolia/autocomplete/commit/a76b914a3b7a28825a4af67edca51098698742f3))
-- **types:** correct type for SearchClient ([#1195](https://github.com/algolia/autocomplete/issues/1195)) ([a0228e4](https://github.com/algolia/autocomplete/commit/a0228e48d326b7cef2d3f70377f860426aea34dc))
+* **css:** hide empty panel layout in detached mode ([#1192](https://github.com/algolia/autocomplete/issues/1192)) ([973feaf](https://github.com/algolia/autocomplete/commit/973feafbcca1abb2ded4e3ec5a9b9c491f0a848e))
+* generate elements ids in a consistent manner ([#1194](https://github.com/algolia/autocomplete/issues/1194)) ([a76b914](https://github.com/algolia/autocomplete/commit/a76b914a3b7a28825a4af67edca51098698742f3))
+* **types:** correct type for SearchClient ([#1195](https://github.com/algolia/autocomplete/issues/1195)) ([a0228e4](https://github.com/algolia/autocomplete/commit/a0228e48d326b7cef2d3f70377f860426aea34dc))
+
+
 
 # [1.11.0](https://github.com/algolia/autocomplete/compare/v1.10.0...v1.11.0) (2023-08-11)
 
+
 ### Features
 
-- **insights:** forward insights usertoken to algolia api calls ([#1179](https://github.com/algolia/autocomplete/issues/1179)) ([7a71eb4](https://github.com/algolia/autocomplete/commit/7a71eb41a71efa9aff17d38f34cada582917bb24))
+* **insights:** forward insights usertoken to algolia api calls ([#1179](https://github.com/algolia/autocomplete/issues/1179)) ([7a71eb4](https://github.com/algolia/autocomplete/commit/7a71eb41a71efa9aff17d38f34cada582917bb24))
+
+
 
 # [1.10.0](https://github.com/algolia/autocomplete/compare/v1.9.4...v1.10.0) (2023-07-10)
 
+
 ### Features
 
-- **autocomplete-core:** add `enterKeyHint` option to manually set hint on virtual keyboards ([#1164](https://github.com/algolia/autocomplete/issues/1164)) ([e5aeea8](https://github.com/algolia/autocomplete/commit/e5aeea84e10f27a426d0a68dbc3c3cf3284e362d))
+* **autocomplete-core:** add `enterKeyHint` option to manually set hint on virtual keyboards ([#1164](https://github.com/algolia/autocomplete/issues/1164)) ([e5aeea8](https://github.com/algolia/autocomplete/commit/e5aeea84e10f27a426d0a68dbc3c3cf3284e362d))
+
+
 
 ## [1.9.4](https://github.com/algolia/autocomplete/compare/v1.9.3...v1.9.4) (2023-06-20)
 
+
 ### Bug Fixes
 
-- **insights:** position gets computed per source ([#1159](https://github.com/algolia/autocomplete/issues/1159)) ([d053024](https://github.com/algolia/autocomplete/commit/d053024db03e956b15521e467f442d72cb5faa8a))
+* **insights:** position gets computed per source  ([#1159](https://github.com/algolia/autocomplete/issues/1159)) ([d053024](https://github.com/algolia/autocomplete/commit/d053024db03e956b15521e467f442d72cb5faa8a))
+
+
 
 ## [1.9.3](https://github.com/algolia/autocomplete/compare/v1.9.2...v1.9.3) (2023-06-07)
 
+
 ### Bug Fixes
 
-- **autocomplete-core:** don't update `enterKeyHint` on Samsung Browser ([#1153](https://github.com/algolia/autocomplete/issues/1153)) ([2971076](https://github.com/algolia/autocomplete/commit/2971076ea47a9c7d78ecb0ace0f1d16bb0155f98))
-- **fetchAlgoliaResults:** safely access searchClient credentials ([#1133](https://github.com/algolia/autocomplete/issues/1133)) ([f0f7a62](https://github.com/algolia/autocomplete/commit/f0f7a626f6b6caacc32051b8d3c198821d8c736a))
-- **insights:** retrieve index name from query if not returned by response ([#1138](https://github.com/algolia/autocomplete/issues/1138)) ([8406eb2](https://github.com/algolia/autocomplete/commit/8406eb234124651e81d09bf4985876c790215f2a))
+* **autocomplete-core:** don't update `enterKeyHint` on Samsung Browser ([#1153](https://github.com/algolia/autocomplete/issues/1153)) ([2971076](https://github.com/algolia/autocomplete/commit/2971076ea47a9c7d78ecb0ace0f1d16bb0155f98))
+* **fetchAlgoliaResults:** safely access searchClient credentials ([#1133](https://github.com/algolia/autocomplete/issues/1133)) ([f0f7a62](https://github.com/algolia/autocomplete/commit/f0f7a626f6b6caacc32051b8d3c198821d8c736a))
+* **insights:** retrieve index name from query if not returned by response ([#1138](https://github.com/algolia/autocomplete/issues/1138)) ([8406eb2](https://github.com/algolia/autocomplete/commit/8406eb234124651e81d09bf4985876c790215f2a))
+
+
 
 ## [1.9.2](https://github.com/algolia/autocomplete/compare/v1.9.1...v1.9.2) (2023-04-24)
 
 **Note:** Version bump only
 
+
+
 ## [1.9.1](https://github.com/algolia/autocomplete/compare/v1.9.0...v1.9.1) (2023-04-24)
+
 
 ### Bug Fixes
 
-- **insights:** bump embedded search-insights version ([#1128](https://github.com/algolia/autocomplete/issues/1128)) ([984d9c5](https://github.com/algolia/autocomplete/commit/984d9c55de218da625d983e843e55d98f2c2c91a))
+* **insights:** bump embedded search-insights version ([#1128](https://github.com/algolia/autocomplete/issues/1128)) ([984d9c5](https://github.com/algolia/autocomplete/commit/984d9c55de218da625d983e843e55d98f2c2c91a))
+
+
 
 # [1.9.0](https://github.com/algolia/autocomplete/compare/v1.8.3...v1.9.0) (2023-04-24)
 
+
 ### Bug Fixes
 
-- **algolia:** throw error if searchClient is missing ([#1122](https://github.com/algolia/autocomplete/issues/1122)) ([8144cf3](https://github.com/algolia/autocomplete/commit/8144cf3bf37222e07f1e0b068596483e994d5ed8))
-- **autocomplete-js:** display warning when there are more than one instances of autocomplete ([#1108](https://github.com/algolia/autocomplete/issues/1108)) ([2926feb](https://github.com/algolia/autocomplete/commit/2926febdd787ed5fe47950cfe0ffb5b24225f883))
+* **algolia:** throw error if searchClient is missing ([#1122](https://github.com/algolia/autocomplete/issues/1122)) ([8144cf3](https://github.com/algolia/autocomplete/commit/8144cf3bf37222e07f1e0b068596483e994d5ed8))
+* **autocomplete-js:** display warning when there are more than one instances of autocomplete ([#1108](https://github.com/algolia/autocomplete/issues/1108)) ([2926feb](https://github.com/algolia/autocomplete/commit/2926febdd787ed5fe47950cfe0ffb5b24225f883))
+
 
 ### Features
 
-- **autocomplete-core:** add `insights` option to enable the Insights plugin ([#1121](https://github.com/algolia/autocomplete/issues/1121)) ([c9d06fd](https://github.com/algolia/autocomplete/commit/c9d06fd500531bcab67dbddee28221b1279ac285))
-- **createAlgoliaInsightsPlugin:** automatically load Insights when not passed ([#1106](https://github.com/algolia/autocomplete/issues/1106)) ([a02c2c1](https://github.com/algolia/autocomplete/commit/a02c2c1d272644ab539222e46bb98545f8d2c72b))
-- **createAlgoliaInsightsPlugin:** use `search-insights@2.6.0` ([#1109](https://github.com/algolia/autocomplete/issues/1109)) ([63dd995](https://github.com/algolia/autocomplete/commit/63dd99504760183759e75019d328b09edbd0cc10))
-- **insights:** annotate events with algoliaSource ([#1119](https://github.com/algolia/autocomplete/issues/1119)) ([43c5312](https://github.com/algolia/autocomplete/commit/43c5312a6b268e2efe7e4db317e73de8044f456f))
-- **insights:** re-export insights types from main packages ([#1124](https://github.com/algolia/autocomplete/issues/1124)) ([d61b385](https://github.com/algolia/autocomplete/commit/d61b385e69ade1930e773e7d2fef9579ebf5a875))
-- **insights:** set algolia credentials per event when supported ([#1120](https://github.com/algolia/autocomplete/issues/1120)) ([efb27ce](https://github.com/algolia/autocomplete/commit/efb27cee76ad3b8623f035ede38933312be1a926))
-- **preset-algolia:** attach algolia credentials on hits ([#1117](https://github.com/algolia/autocomplete/issues/1117)) ([8bcd680](https://github.com/algolia/autocomplete/commit/8bcd6806901fdb2a86382b59f3ee23ec3292ef63))
+* **autocomplete-core:** add `insights` option to enable the Insights plugin ([#1121](https://github.com/algolia/autocomplete/issues/1121)) ([c9d06fd](https://github.com/algolia/autocomplete/commit/c9d06fd500531bcab67dbddee28221b1279ac285))
+* **createAlgoliaInsightsPlugin:** automatically load Insights when not passed ([#1106](https://github.com/algolia/autocomplete/issues/1106)) ([a02c2c1](https://github.com/algolia/autocomplete/commit/a02c2c1d272644ab539222e46bb98545f8d2c72b))
+* **createAlgoliaInsightsPlugin:** use `search-insights@2.6.0` ([#1109](https://github.com/algolia/autocomplete/issues/1109)) ([63dd995](https://github.com/algolia/autocomplete/commit/63dd99504760183759e75019d328b09edbd0cc10))
+* **insights:** annotate events with algoliaSource ([#1119](https://github.com/algolia/autocomplete/issues/1119)) ([43c5312](https://github.com/algolia/autocomplete/commit/43c5312a6b268e2efe7e4db317e73de8044f456f))
+* **insights:** re-export insights types from main packages ([#1124](https://github.com/algolia/autocomplete/issues/1124)) ([d61b385](https://github.com/algolia/autocomplete/commit/d61b385e69ade1930e773e7d2fef9579ebf5a875))
+* **insights:** set algolia credentials per event when supported ([#1120](https://github.com/algolia/autocomplete/issues/1120)) ([efb27ce](https://github.com/algolia/autocomplete/commit/efb27cee76ad3b8623f035ede38933312be1a926))
+* **preset-algolia:** attach algolia credentials on hits ([#1117](https://github.com/algolia/autocomplete/issues/1117)) ([8bcd680](https://github.com/algolia/autocomplete/commit/8bcd6806901fdb2a86382b59f3ee23ec3292ef63))
+
+
 
 ## [1.8.3](https://github.com/algolia/autocomplete/compare/v1.8.2...v1.8.3) (2023-03-02)
 
+
 ### Bug Fixes
 
-- **autocomplete-js:** `query` is reflected in the detached search `button` ([#1100](https://github.com/algolia/autocomplete/issues/1100)) ([a41ccc6](https://github.com/algolia/autocomplete/commit/a41ccc6fe6755f4b4cc7d6421ce830858a3f4616))
+* **autocomplete-js:** `query` is reflected in the detached search `button` ([#1100](https://github.com/algolia/autocomplete/issues/1100)) ([a41ccc6](https://github.com/algolia/autocomplete/commit/a41ccc6fe6755f4b4cc7d6421ce830858a3f4616))
+
+
 
 ## [1.8.2](https://github.com/algolia/autocomplete/compare/v1.8.1...v1.8.2) (2023-02-21)
 
+
 ### Bug Fixes
 
-- **autocomplete-js:** correct peer dependency ([#1095](https://github.com/algolia/autocomplete/issues/1095)) ([c3824a9](https://github.com/algolia/autocomplete/commit/c3824a9e005a7cfbc8a8ea88816d4e9f79c7d4f0)), closes [#1094](https://github.com/algolia/autocomplete/issues/1094)
-- duplicated IDs in panel ([#1078](https://github.com/algolia/autocomplete/issues/1078)) ([a732fc5](https://github.com/algolia/autocomplete/commit/a732fc5ae76ce7c8cbc5fd08aa33de5112d67d15))
+* **autocomplete-js:** correct peer dependency ([#1095](https://github.com/algolia/autocomplete/issues/1095)) ([c3824a9](https://github.com/algolia/autocomplete/commit/c3824a9e005a7cfbc8a8ea88816d4e9f79c7d4f0)), closes [#1094](https://github.com/algolia/autocomplete/issues/1094)
+* duplicated IDs in panel ([#1078](https://github.com/algolia/autocomplete/issues/1078)) ([a732fc5](https://github.com/algolia/autocomplete/commit/a732fc5ae76ce7c8cbc5fd08aa33de5112d67d15))
+
+
 
 ## [1.8.1](https://github.com/algolia/autocomplete/compare/v1.8.0...v1.8.1) (2023-02-14)
 
+
 ### Bug Fixes
 
-- **insights:** split large view event payloads into multiple chunks ([#1087](https://github.com/algolia/autocomplete/issues/1087)) ([df58096](https://github.com/algolia/autocomplete/commit/df580968d1a479487905350c853ac89a0c86c4ff))
-- **querySuggestions:** allow categoryAttribute to be optional in hit ([#1086](https://github.com/algolia/autocomplete/issues/1086)) ([2dcbcd8](https://github.com/algolia/autocomplete/commit/2dcbcd8212c4a2852b0513767a0708c3da6e0092))
-- **redirect:** reopen menu when redirect detected ([#1091](https://github.com/algolia/autocomplete/issues/1091)) ([53b9ce5](https://github.com/algolia/autocomplete/commit/53b9ce5c88a16bd6b74dd991eeabb7917d79b542))
+* **insights:** split large view event payloads into multiple chunks ([#1087](https://github.com/algolia/autocomplete/issues/1087)) ([df58096](https://github.com/algolia/autocomplete/commit/df580968d1a479487905350c853ac89a0c86c4ff))
+* **querySuggestions:** allow categoryAttribute to be optional in hit ([#1086](https://github.com/algolia/autocomplete/issues/1086)) ([2dcbcd8](https://github.com/algolia/autocomplete/commit/2dcbcd8212c4a2852b0513767a0708c3da6e0092))
+* **redirect:** reopen menu when redirect detected ([#1091](https://github.com/algolia/autocomplete/issues/1091)) ([53b9ce5](https://github.com/algolia/autocomplete/commit/53b9ce5c88a16bd6b74dd991eeabb7917d79b542))
+
+
 
 # [1.8.0](https://github.com/algolia/autocomplete/compare/v1.7.4...v1.8.0) (2023-02-09)
 
+
 ### Bug Fixes
 
-- **insights:** pass clickAnalytics automatically ([#1080](https://github.com/algolia/autocomplete/issues/1080)) ([8048442](https://github.com/algolia/autocomplete/commit/8048442b949b4230dea9aaafdfcd310a69cfa939))
+* **insights:** pass clickAnalytics automatically ([#1080](https://github.com/algolia/autocomplete/issues/1080)) ([8048442](https://github.com/algolia/autocomplete/commit/8048442b949b4230dea9aaafdfcd310a69cfa939))
+
 
 ### Features
 
-- add redirect url plugin ([#1082](https://github.com/algolia/autocomplete/issues/1082)) ([a4f112d](https://github.com/algolia/autocomplete/commit/a4f112d274c433a96f68fbfc7dd219d0a994b6c5))
+* add redirect url plugin ([#1082](https://github.com/algolia/autocomplete/issues/1082)) ([a4f112d](https://github.com/algolia/autocomplete/commit/a4f112d274c433a96f68fbfc7dd219d0a994b6c5))
+
+
 
 ## [1.7.4](https://github.com/algolia/autocomplete/compare/v1.7.3...v1.7.4) (2022-12-20)
 
+
 ### Bug Fixes
 
-- **insights:** add Algolia agent on `subscribe` ([#1058](https://github.com/algolia/autocomplete/issues/1058)) ([60f8ae4](https://github.com/algolia/autocomplete/commit/60f8ae46ae230c40be832b52da3e44dcdd204c58))
+* **insights:** add Algolia agent on `subscribe` ([#1058](https://github.com/algolia/autocomplete/issues/1058)) ([60f8ae4](https://github.com/algolia/autocomplete/commit/60f8ae46ae230c40be832b52da3e44dcdd204c58))
+
 
 ## [1.7.3](https://github.com/algolia/autocomplete.js/compare/v1.7.2...v1.7.3) (2022-11-02)
 
+
 ### Bug Fixes
 
-- **preset-algolia:** ensure "ts-ignore" is present in the output ([#1035](https://github.com/algolia/autocomplete.js/issues/1035)) ([c8a0f68](https://github.com/algolia/autocomplete.js/commit/c8a0f68e505c72a5088d1adca8e7ca0775f2a448))
+* **preset-algolia:** ensure "ts-ignore" is present in the output ([#1035](https://github.com/algolia/autocomplete.js/issues/1035)) ([c8a0f68](https://github.com/algolia/autocomplete.js/commit/c8a0f68e505c72a5088d1adca8e7ca0775f2a448))
+
+
 
 ## [1.7.2](https://github.com/algolia/autocomplete/compare/v1.7.1...v1.7.2) (2022-10-18)
 
+
 ### Bug Fixes
 
-- **algoliasearch:** support v5 via peerDependencies ([#1018](https://github.com/algolia/autocomplete/issues/1018)) ([5ba25f6](https://github.com/algolia/autocomplete/commit/5ba25f62213b2721218fb34ecc9472286cb9f926))
-- **preset-algolia:** support algoliasearch v5 ([#1002](https://github.com/algolia/autocomplete/issues/1002)) ([b1d93df](https://github.com/algolia/autocomplete/commit/b1d93dffad124e8bbef21b760d52e338c623cdfa))
+* **algoliasearch:** support v5 via peerDependencies ([#1018](https://github.com/algolia/autocomplete/issues/1018)) ([5ba25f6](https://github.com/algolia/autocomplete/commit/5ba25f62213b2721218fb34ecc9472286cb9f926))
+* **preset-algolia:** support algoliasearch v5 ([#1002](https://github.com/algolia/autocomplete/issues/1002)) ([b1d93df](https://github.com/algolia/autocomplete/commit/b1d93dffad124e8bbef21b760d52e338c623cdfa))
+
+
 
 ## [1.7.1](https://github.com/algolia/autocomplete/compare/v1.7.0...v1.7.1) (2022-06-27)
 
+
 ### Bug Fixes
 
-- **metadata:** ensure safe user agent detection ([#993](https://github.com/algolia/autocomplete/issues/993)) ([fdf2b34](https://github.com/algolia/autocomplete/commit/fdf2b34673d4a9d7f56683eb3fa8e50d9fe5bc34))
+* **metadata:** ensure safe user agent detection ([#993](https://github.com/algolia/autocomplete/issues/993)) ([fdf2b34](https://github.com/algolia/autocomplete/commit/fdf2b34673d4a9d7f56683eb3fa8e50d9fe5bc34))
+
+
 
 # [1.7.0](https://github.com/algolia/autocomplete/compare/v1.6.3...v1.7.0) (2022-06-21)
 
+
 ### Bug Fixes
 
-- **autocomplete-js:** leave the modal open on reset on pointer devices ([#987](https://github.com/algolia/autocomplete/issues/987)) ([3e387e6](https://github.com/algolia/autocomplete/commit/3e387e6e7dea7de46acbaf4e220bbd1e568f4ea2))
+* **autocomplete-js:** leave the modal open on reset on pointer devices ([#987](https://github.com/algolia/autocomplete/issues/987)) ([3e387e6](https://github.com/algolia/autocomplete/commit/3e387e6e7dea7de46acbaf4e220bbd1e568f4ea2))
+
+
 
 ## [1.6.3](https://github.com/algolia/autocomplete/compare/v1.6.2...v1.6.3) (2022-05-10)
 
+
 ### Bug Fixes
 
-- **react:** fix compatibility issues with React 18 ([#969](https://github.com/algolia/autocomplete/issues/969)) ([fb46298](https://github.com/algolia/autocomplete/commit/fb4629882a0b86468bae536fcdf4fc2159fcaa38))
+* **react:** fix compatibility issues with React 18 ([#969](https://github.com/algolia/autocomplete/issues/969)) ([fb46298](https://github.com/algolia/autocomplete/commit/fb4629882a0b86468bae536fcdf4fc2159fcaa38))
+
+
 
 ## [1.6.2](https://github.com/algolia/autocomplete/compare/v1.6.1...v1.6.2) (2022-04-12)
 
+
 ### Bug Fixes
 
-- **autocomplete-js:** avoid warning when renderer is not specified at all ([#947](https://github.com/algolia/autocomplete/issues/947)) ([5fbae0d](https://github.com/algolia/autocomplete/commit/5fbae0d178e3a413df870630a017d530db30f1e7))
-- **autocomplete-js:** update components with new renderer ([#946](https://github.com/algolia/autocomplete/issues/946)) ([8fa038b](https://github.com/algolia/autocomplete/commit/8fa038b914a1b76270a106f5fe2b223aa657d6ae))
+* **autocomplete-js:** avoid warning when renderer is not specified at all ([#947](https://github.com/algolia/autocomplete/issues/947)) ([5fbae0d](https://github.com/algolia/autocomplete/commit/5fbae0d178e3a413df870630a017d530db30f1e7))
+* **autocomplete-js:** update components with new renderer ([#946](https://github.com/algolia/autocomplete/issues/946)) ([8fa038b](https://github.com/algolia/autocomplete/commit/8fa038b914a1b76270a106f5fe2b223aa657d6ae))
+
+
 
 ## [1.6.1](https://github.com/algolia/autocomplete/compare/v1.6.0...v1.6.1) (2022-04-08)
 
+
 ### Bug Fixes
 
-- **render:** pass `renderer.render` to default `render` function ([#940](https://github.com/algolia/autocomplete/issues/940)) ([55f53d1](https://github.com/algolia/autocomplete/commit/55f53d1c00bab3bbec8bc42f6ab12bbe8a407ff7))
+* **render:** pass `renderer.render` to default `render` function ([#940](https://github.com/algolia/autocomplete/issues/940)) ([55f53d1](https://github.com/algolia/autocomplete/commit/55f53d1c00bab3bbec8bc42f6ab12bbe8a407ff7))
+
+
 
 # [1.6.0](https://github.com/algolia/autocomplete/compare/v1.5.7...v1.6.0) (2022-04-07)
 
+
 ### Features
 
-- **autocomplete-js:** enable HTML templating ([#920](https://github.com/algolia/autocomplete/issues/920)) ([f5bbf34](https://github.com/algolia/autocomplete/commit/f5bbf34f477a0d367d367f4f97db9768c4eb4781))
+* **autocomplete-js:** enable HTML templating ([#920](https://github.com/algolia/autocomplete/issues/920)) ([f5bbf34](https://github.com/algolia/autocomplete/commit/f5bbf34f477a0d367d367f4f97db9768c4eb4781))
+
+
 
 ## [1.5.7](https://github.com/algolia/autocomplete/compare/v1.5.6...v1.5.7) (2022-04-05)
 
+
 ### Bug Fixes
 
-- **enterKeyHint:** remove check on only Chrome browser ([#933](https://github.com/algolia/autocomplete/issues/933)) ([93a1fc2](https://github.com/algolia/autocomplete/commit/93a1fc25c720eb3f4fb3900c8f71e0423bd9a0d5))
-- **plugin-insights:** allow search-insights v2 ([#930](https://github.com/algolia/autocomplete/issues/930)) ([c08189d](https://github.com/algolia/autocomplete/commit/c08189de96c35244617654815705ae008e0d1ec7)), closes [#929](https://github.com/algolia/autocomplete/issues/929)
+* **enterKeyHint:** remove check on only Chrome browser ([#933](https://github.com/algolia/autocomplete/issues/933)) ([93a1fc2](https://github.com/algolia/autocomplete/commit/93a1fc25c720eb3f4fb3900c8f71e0423bd9a0d5))
+* **plugin-insights:** allow search-insights v2 ([#930](https://github.com/algolia/autocomplete/issues/930)) ([c08189d](https://github.com/algolia/autocomplete/commit/c08189de96c35244617654815705ae008e0d1ec7)), closes [#929](https://github.com/algolia/autocomplete/issues/929)
+
+
 
 ## [1.5.6](https://github.com/algolia/autocomplete/compare/v1.5.5...v1.5.6) (2022-03-31)
 
+
 ### Bug Fixes
 
-- **js:** stop touchstart event propagation if coming from cancel button in detached mode ([#924](https://github.com/algolia/autocomplete/issues/924)) ([24cf9d6](https://github.com/algolia/autocomplete/commit/24cf9d67c906378088bdf736bc0b70be49f270b4))
+* **js:** stop touchstart event propagation if coming from cancel button in detached mode ([#924](https://github.com/algolia/autocomplete/issues/924)) ([24cf9d6](https://github.com/algolia/autocomplete/commit/24cf9d67c906378088bdf736bc0b70be49f270b4))
+
+
 
 ## [1.5.5](https://github.com/algolia/autocomplete/compare/v1.5.4...v1.5.5) (2022-03-30)
 
+
 ### Bug Fixes
 
-- **enterKeyHint:** use a fixed `enterKeyHint` value on Samsung devices ([#916](https://github.com/algolia/autocomplete/issues/916)) ([b4aa087](https://github.com/algolia/autocomplete/commit/b4aa08797236c0ff8cbdbbca88099c7be579711c))
+* **enterKeyHint:** use a fixed `enterKeyHint` value on Samsung devices ([#916](https://github.com/algolia/autocomplete/issues/916)) ([b4aa087](https://github.com/algolia/autocomplete/commit/b4aa08797236c0ff8cbdbbca88099c7be579711c))
+
+
 
 ## [1.5.4](https://github.com/algolia/autocomplete/compare/v1.5.3...v1.5.4) (2022-03-23)
 
+
 ### Bug Fixes
 
-- **js:** prevent event bubbling on cancel button click ([#922](https://github.com/algolia/autocomplete/issues/922)) ([ba17ccd](https://github.com/algolia/autocomplete/commit/ba17ccd578717c780d597733fa3d6dfd4b10dcf3))
+* **js:** prevent event bubbling on cancel button click ([#922](https://github.com/algolia/autocomplete/issues/922)) ([ba17ccd](https://github.com/algolia/autocomplete/commit/ba17ccd578717c780d597733fa3d6dfd4b10dcf3))
+
+
 
 ## [1.5.3](https://github.com/algolia/autocomplete/compare/v1.5.2...v1.5.3) (2022-02-23)
 
+
 ### Bug Fixes
 
-- **umd:** batch requests when using plugins via UMD ([#902](https://github.com/algolia/autocomplete/issues/902)) ([1aa3dde](https://github.com/algolia/autocomplete/commit/1aa3ddee25b1df94de17b55c52e6fd06a7e1c5d3))
+* **umd:** batch requests when using plugins via UMD ([#902](https://github.com/algolia/autocomplete/issues/902)) ([1aa3dde](https://github.com/algolia/autocomplete/commit/1aa3ddee25b1df94de17b55c52e6fd06a7e1c5d3))
+
+
 
 ## [1.5.2](https://github.com/algolia/autocomplete/compare/v1.5.1...v1.5.2) (2022-01-26)
 
 ### Bug Fixes
 
-- handle late resolving promises with promise cancelation ([#864](https://github.com/algolia/autocomplete/issues/864)) ([9640c2d](https://github.com/algolia/autocomplete/commit/9640c2d927301e88a4fa77b25d2dfeb7d25b8039))
+* handle late resolving promises with promise cancelation ([#864](https://github.com/algolia/autocomplete/issues/864)) ([9640c2d](https://github.com/algolia/autocomplete/commit/9640c2d927301e88a4fa77b25d2dfeb7d25b8039))
 
 # [1.5.1](https://github.com/algolia/autocomplete/compare/v1.5.0...v1.5.1) (2021-12-09)
 
 ### Bug Fixes
 
-- **concurrency:** ensure panel stays closed after blur ([#829](https://github.com/algolia/autocomplete/issues/829)) ([2dd34e0](https://github.com/algolia/autocomplete/commit/2dd34e0ac1eae19d87105668bd13155b543ca336))
+* **concurrency:** ensure panel stays closed after blur ([#829](https://github.com/algolia/autocomplete/issues/829)) ([2dd34e0](https://github.com/algolia/autocomplete/commit/2dd34e0ac1eae19d87105668bd13155b543ca336))
 
 # [1.5.0](https://github.com/algolia/autocomplete/compare/v1.4.1...v1.5.0) (2021-11-02)
 
