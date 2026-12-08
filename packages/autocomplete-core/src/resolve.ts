@@ -188,7 +188,13 @@ export function postResolve<TItem extends BaseItem>(
     );
     const results = matches.map(({ items }) => items);
     const transform = matches[0].transformResponse;
-    const items = transform
+    // Named rather than inferred: `transform` and the raw response items are two
+    // different shapes, and left to itself TypeScript widens the pair to `any[]`
+    // in the declaration file. This is the union the code actually produces, and
+    // everything downstream passes it through a cast anyway.
+    const items:
+      | ReturnType<TransformResponse<TItem>>
+      | Array<SearchForFacetValuesResponse | SearchResponse<TItem>> = transform
       ? transform(
           mapToAlgoliaResponse(
             results as Array<
