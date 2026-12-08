@@ -264,8 +264,8 @@ describe('requester', () => {
           .getAllByRole('option')
           .map((node) => node.textContent)
       ).toMatchInlineSnapshot(`
-        Array [
-          "{\\"objectID\\":\\"1\\",\\"label\\":\\"Hit 1\\",\\"__autocomplete_indexName\\":\\"indexName\\",\\"__autocomplete_algoliaCredentials\\":{\\"appId\\":\\"algoliaAppId\\",\\"apiKey\\":\\"algoliaApiKey\\"},\\"__autocomplete_id\\":0}",
+        [
+          "{"objectID":"1","label":"Hit 1","__autocomplete_indexName":"indexName","__autocomplete_algoliaCredentials":{"appId":"algoliaAppId","apiKey":"algoliaApiKey"},"__autocomplete_id":0}",
         ]
       `);
 
@@ -276,8 +276,8 @@ describe('requester', () => {
           .getAllByRole('option')
           .map((node) => node.textContent)
       ).toMatchInlineSnapshot(`
-        Array [
-          "{\\"label\\":\\"Hit 2\\",\\"count\\":2,\\"_highlightResult\\":{\\"label\\":{}},\\"__autocomplete_id\\":1}",
+        [
+          "{"label":"Hit 2","count":2,"_highlightResult":{"label":{}},"__autocomplete_id":1}",
         ]
       `);
 
@@ -288,9 +288,9 @@ describe('requester', () => {
           .getAllByRole('option')
           .map((node) => node.textContent)
       ).toMatchInlineSnapshot(`
-        Array [
-          "{\\"label\\":\\"Label 1\\",\\"__autocomplete_id\\":2}",
-          "{\\"label\\":\\"Label 2\\",\\"__autocomplete_id\\":3}",
+        [
+          "{"label":"Label 1","__autocomplete_id":2}",
+          "{"label":"Label 2","__autocomplete_id":3}",
         ]
       `);
 
@@ -303,8 +303,8 @@ describe('requester', () => {
           .getAllByRole('option')
           .map((node) => node.textContent)
       ).toMatchInlineSnapshot(`
-        Array [
-          "{\\"objectID\\":\\"7\\",\\"label\\":\\"Hit 7\\",\\"__autocomplete_indexName\\":\\"indexName\\",\\"__autocomplete_algoliaCredentials\\":{\\"appId\\":\\"algoliaAppId\\",\\"apiKey\\":\\"algoliaApiKey\\"},\\"__autocomplete_id\\":4}",
+        [
+          "{"objectID":"7","label":"Hit 7","__autocomplete_indexName":"indexName","__autocomplete_algoliaCredentials":{"appId":"algoliaAppId","apiKey":"algoliaApiKey"},"__autocomplete_id":4}",
         ]
       `);
 
@@ -315,9 +315,9 @@ describe('requester', () => {
           .getAllByRole('option')
           .map((node) => node.textContent)
       ).toMatchInlineSnapshot(`
-        Array [
-          "{\\"objectID\\":\\"3\\",\\"label\\":\\"Hit 3\\",\\"__autocomplete_indexName\\":\\"indexName\\",\\"__autocomplete_algoliaCredentials\\":{\\"appId\\":\\"algoliaAppId\\",\\"apiKey\\":\\"algoliaApiKey\\"},\\"__autocomplete_id\\":5}",
-          "{\\"objectID\\":\\"4\\",\\"label\\":\\"Hit 4\\",\\"__autocomplete_indexName\\":\\"indexName2\\",\\"__autocomplete_algoliaCredentials\\":{\\"appId\\":\\"algoliaAppId\\",\\"apiKey\\":\\"algoliaApiKey\\"},\\"__autocomplete_id\\":6}",
+        [
+          "{"objectID":"3","label":"Hit 3","__autocomplete_indexName":"indexName","__autocomplete_algoliaCredentials":{"appId":"algoliaAppId","apiKey":"algoliaApiKey"},"__autocomplete_id":5}",
+          "{"objectID":"4","label":"Hit 4","__autocomplete_indexName":"indexName2","__autocomplete_algoliaCredentials":{"appId":"algoliaAppId","apiKey":"algoliaApiKey"},"__autocomplete_id":6}",
         ]
       `);
 
@@ -330,8 +330,8 @@ describe('requester', () => {
           .getAllByRole('option')
           .map((node) => node.textContent)
       ).toMatchInlineSnapshot(`
-        Array [
-          "{\\"objectID\\":\\"5\\",\\"label\\":\\"Hit 5\\",\\"__autocomplete_indexName\\":\\"indexName\\",\\"__autocomplete_algoliaCredentials\\":{\\"appId\\":\\"algoliaAppId\\",\\"apiKey\\":\\"algoliaApiKey\\"},\\"__autocomplete_id\\":7}",
+        [
+          "{"objectID":"5","label":"Hit 5","__autocomplete_indexName":"indexName","__autocomplete_algoliaCredentials":{"appId":"algoliaAppId","apiKey":"algoliaApiKey"},"__autocomplete_id":7}",
         ]
       `);
 
@@ -342,9 +342,9 @@ describe('requester', () => {
           .getAllByRole('option')
           .map((node) => node.textContent)
       ).toMatchInlineSnapshot(`
-        Array [
-          "{\\"label\\":\\"Static label 1\\",\\"__autocomplete_id\\":8}",
-          "{\\"label\\":\\"Static label 2\\",\\"__autocomplete_id\\":9}",
+        [
+          "{"label":"Static label 1","__autocomplete_id":8}",
+          "{"label":"Static label 2","__autocomplete_id":9}",
         ]
       `);
     });
@@ -560,8 +560,8 @@ describe('requester', () => {
           .getAllByRole('option')
           .map((node) => node.textContent)
       ).toMatchInlineSnapshot(`
-        Array [
-          "{\\"0\\":{\\"objectID\\":\\"1\\",\\"label\\":\\"Hit 1\\",\\"__autocomplete_indexName\\":\\"indexName\\",\\"__autocomplete_algoliaCredentials\\":{\\"appId\\":\\"algoliaAppId\\",\\"apiKey\\":\\"algoliaApiKey\\"}},\\"hitsPerPage\\":20,\\"__autocomplete_id\\":0}",
+        [
+          "{"0":{"objectID":"1","label":"Hit 1","__autocomplete_indexName":"indexName","__autocomplete_algoliaCredentials":{"appId":"algoliaAppId","apiKey":"algoliaApiKey"}},"hitsPerPage":20,"__autocomplete_id":0}",
         ]
       `);
 
@@ -572,8 +572,8 @@ describe('requester', () => {
           .getAllByRole('option')
           .map((node) => node.textContent)
       ).toMatchInlineSnapshot(`
-        Array [
-          "{\\"0\\":{\\"label\\":\\"Hit 2\\",\\"count\\":2,\\"_highlightResult\\":{\\"label\\":{}}},\\"hitsPerPage\\":20,\\"__autocomplete_id\\":1}",
+        [
+          "{"0":{"label":"Hit 2","count":2,"_highlightResult":{"label":{}}},"hitsPerPage":20,"__autocomplete_id":1}",
         ]
       `);
     });
@@ -674,8 +674,8 @@ describe('requester', () => {
           .getAllByRole('option')
           .map((node) => node.textContent)
       ).toMatchInlineSnapshot(`
-        Array [
-          "{\\"0\\":{\\"objectID\\":\\"1\\",\\"label\\":\\"Hit 1\\",\\"__autocomplete_indexName\\":\\"indexName\\",\\"__autocomplete_algoliaCredentials\\":{\\"appId\\":\\"algoliaAppId\\",\\"apiKey\\":\\"algoliaApiKey\\"}},\\"results\\":[{\\"page\\":0,\\"hitsPerPage\\":20,\\"nbHits\\":1,\\"nbPages\\":1,\\"processingTimeMS\\":0,\\"hits\\":[{\\"objectID\\":\\"1\\",\\"label\\":\\"Hit 1\\",\\"__autocomplete_indexName\\":\\"indexName\\",\\"__autocomplete_algoliaCredentials\\":{\\"appId\\":\\"algoliaAppId\\",\\"apiKey\\":\\"algoliaApiKey\\"}}],\\"query\\":\\"\\",\\"params\\":\\"\\",\\"exhaustiveNbHits\\":true,\\"exhaustiveFacetsCount\\":true}],\\"facetHits\\":[],\\"__autocomplete_id\\":0}",
+        [
+          "{"0":{"objectID":"1","label":"Hit 1","__autocomplete_indexName":"indexName","__autocomplete_algoliaCredentials":{"appId":"algoliaAppId","apiKey":"algoliaApiKey"}},"results":[{"page":0,"hitsPerPage":20,"nbHits":1,"nbPages":1,"processingTimeMS":0,"hits":[{"objectID":"1","label":"Hit 1","__autocomplete_indexName":"indexName","__autocomplete_algoliaCredentials":{"appId":"algoliaAppId","apiKey":"algoliaApiKey"}}],"query":"","params":"","exhaustiveNbHits":true,"exhaustiveFacetsCount":true}],"facetHits":[],"__autocomplete_id":0}",
         ]
       `);
 
@@ -686,8 +686,8 @@ describe('requester', () => {
           .getAllByRole('option')
           .map((node) => node.textContent)
       ).toMatchInlineSnapshot(`
-        Array [
-          "{\\"0\\":{\\"label\\":\\"Hit 2\\",\\"count\\":2,\\"_highlightResult\\":{\\"label\\":{}}},\\"results\\":[{\\"page\\":0,\\"hitsPerPage\\":20,\\"nbHits\\":0,\\"nbPages\\":0,\\"processingTimeMS\\":0,\\"hits\\":[],\\"query\\":\\"\\",\\"params\\":\\"\\",\\"exhaustiveNbHits\\":true,\\"exhaustiveFacetsCount\\":true,\\"facetHits\\":[{\\"count\\":2,\\"value\\":\\"Hit 2\\"}]}],\\"facetHits\\":[[{\\"label\\":\\"Hit 2\\",\\"count\\":2,\\"_highlightResult\\":{\\"label\\":{}}}]],\\"__autocomplete_id\\":1}",
+        [
+          "{"0":{"label":"Hit 2","count":2,"_highlightResult":{"label":{}}},"results":[{"page":0,"hitsPerPage":20,"nbHits":0,"nbPages":0,"processingTimeMS":0,"hits":[],"query":"","params":"","exhaustiveNbHits":true,"exhaustiveFacetsCount":true,"facetHits":[{"count":2,"value":"Hit 2"}]}],"facetHits":[[{"label":"Hit 2","count":2,"_highlightResult":{"label":{}}}]],"__autocomplete_id":1}",
         ]
       `);
     });

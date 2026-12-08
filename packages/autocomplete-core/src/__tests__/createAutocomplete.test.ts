@@ -6,7 +6,7 @@ import {
   createMultiSearchResponse,
   createPlayground,
   createSearchClient,
-  runAllMicroTasks,
+  runAllMicroTasksOnFakeClock,
 } from '../../../../test/utils';
 import { createAutocomplete } from '../createAutocomplete';
 
@@ -177,10 +177,24 @@ describe('createAutocomplete', () => {
 
     describe('from the response', () => {
       let insightsClient: ReturnType<typeof jest.spyOn> = undefined;
+      // user-event 14 made every API a promise, and waits a `setTimeout` of at least
+      // `delay` (zero here) between the events it dispatches -- "to move the next
+      // changes at least to the next macro task", per its own option docs. With the
+      // clock stopped below, that wait never ends and neither does the `await` on it.
+      // `advanceTimers` is the hook the package offers for fake timers, with
+      // `jest.advanceTimersByTime` as its documented example: it gives the interaction
+      // back the clock it is waiting on. The 12.5 version this used dispatched the
+      // whole string without waiting on a timer, so these calls were fire-and-forget.
+      let user: ReturnType<typeof userEvent.setup> = undefined;
 
       beforeEach(() => {
         insightsClient = jest.spyOn(window, 'aa');
         jest.useFakeTimers();
+        user = userEvent.setup({
+          advanceTimers(ms) {
+            jest.advanceTimersByTime(ms);
+          },
+        });
       });
 
       afterEach(() => {
@@ -249,7 +263,7 @@ describe('createAutocomplete', () => {
         });
 
         inputElement.focus();
-        await runAllMicroTasks();
+        await runAllMicroTasksOnFakeClock();
         jest.runAllTimers();
 
         // The Insights plugin was properly added
@@ -277,8 +291,8 @@ describe('createAutocomplete', () => {
         );
 
         // Typing to change hits and trigger `view` events
-        userEvent.type(inputElement, 'a');
-        await runAllMicroTasks();
+        await user.type(inputElement, 'a');
+        await runAllMicroTasksOnFakeClock();
         jest.runAllTimers();
 
         // Subsequent requests don't send `clickAnalytics`
@@ -406,7 +420,7 @@ describe('createAutocomplete', () => {
         });
 
         inputElement.focus();
-        await runAllMicroTasks();
+        await runAllMicroTasksOnFakeClock();
         jest.runAllTimers();
 
         // The Insights plugin was properly added
@@ -434,8 +448,8 @@ describe('createAutocomplete', () => {
         );
 
         // Typing to change hits and trigger `view` events
-        userEvent.type(inputElement, 'a');
-        await runAllMicroTasks();
+        await user.type(inputElement, 'a');
+        await runAllMicroTasksOnFakeClock();
         jest.runAllTimers();
 
         // Subsequent requests don't send `clickAnalytics`
@@ -545,7 +559,7 @@ describe('createAutocomplete', () => {
         });
 
         inputElement.focus();
-        await runAllMicroTasks();
+        await runAllMicroTasksOnFakeClock();
         jest.runAllTimers();
 
         // The Insights plugin was not added
@@ -573,8 +587,8 @@ describe('createAutocomplete', () => {
         );
 
         // Typing to change hits and trigger `view` events
-        userEvent.type(inputElement, 'a');
-        await runAllMicroTasks();
+        await user.type(inputElement, 'a');
+        await runAllMicroTasksOnFakeClock();
 
         // No default events are sent
         expect(insightsClient).not.toHaveBeenCalled();
@@ -642,7 +656,7 @@ describe('createAutocomplete', () => {
         });
 
         inputElement.focus();
-        await runAllMicroTasks();
+        await runAllMicroTasksOnFakeClock();
         jest.runAllTimers();
 
         // The Insights plugin was not added
@@ -670,8 +684,8 @@ describe('createAutocomplete', () => {
         );
 
         // Typing to change hits and trigger `view` events
-        userEvent.type(inputElement, 'a');
-        await runAllMicroTasks();
+        await user.type(inputElement, 'a');
+        await runAllMicroTasksOnFakeClock();
 
         // No default events are sent
         expect(insightsClient).not.toHaveBeenCalled();
@@ -739,7 +753,7 @@ describe('createAutocomplete', () => {
         });
 
         inputElement.focus();
-        await runAllMicroTasks();
+        await runAllMicroTasksOnFakeClock();
         jest.runAllTimers();
 
         // The Insights plugin was added
@@ -751,8 +765,8 @@ describe('createAutocomplete', () => {
         insightsClient.mockClear();
 
         // Typing to change hits and trigger `view` events
-        userEvent.type(inputElement, 'a');
-        await runAllMicroTasks();
+        await user.type(inputElement, 'a');
+        await runAllMicroTasksOnFakeClock();
 
         // The Insights plugin was not added a second time
         expect(insightsClient).not.toHaveBeenCalledWith(

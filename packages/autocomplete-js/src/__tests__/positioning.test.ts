@@ -119,7 +119,7 @@ describe('Panel positioning', () => {
     form.getBoundingClientRect = jest.fn().mockReturnValue(formPosition);
 
     const input = document.querySelector<HTMLInputElement>('.aa-Input');
-    userEvent.type(input, 'a');
+    await userEvent.type(input, 'a');
 
     await waitFor(() => getByTestId(panelContainer, 'panel'));
 
@@ -148,7 +148,10 @@ describe('Panel positioning', () => {
     form.getBoundingClientRect = jest.fn().mockReturnValue(formPosition);
 
     const input = document.querySelector<HTMLInputElement>('.aa-Input');
-    userEvent.type(input, 'a');
+    // The `input` event stands in for typing here: user-event 14 blurs the field
+    // when `type` finishes, which closes the panel and stops the position from
+    // being recomputed, and these tests are about the position.
+    fireEvent.input(input, { target: { value: 'a' } });
 
     fireEvent.scroll(document.body, { target: { scrollTop: 100 } });
 
@@ -183,7 +186,10 @@ describe('Panel positioning', () => {
     const form = document.querySelector<HTMLFormElement>('.aa-Form');
     form.getBoundingClientRect = jest.fn().mockReturnValue(formPosition);
     const input = document.querySelector<HTMLInputElement>('.aa-Input');
-    userEvent.type(input, 'a');
+    // The `input` event stands in for typing here: user-event 14 blurs the field
+    // when `type` finishes, which closes the panel and stops the position from
+    // being recomputed, and these tests are about the position.
+    fireEvent.input(input, { target: { value: 'a' } });
 
     const panel = await waitFor(() => getByTestId(panelContainer, 'panel'));
     Object.defineProperty(panel, 'offsetHeight', {
@@ -243,7 +249,10 @@ describe('Panel positioning', () => {
     const form = document.querySelector<HTMLFormElement>('.aa-Form')!;
     form.getBoundingClientRect = jest.fn().mockReturnValue(formPosition);
     const input = document.querySelector<HTMLInputElement>('.aa-Input')!;
-    userEvent.type(input, 'a');
+    // The `input` event stands in for typing here: user-event 14 blurs the field
+    // when `type` finishes, which closes the panel and stops the position from
+    // being recomputed, and these tests are about the position.
+    fireEvent.input(input, { target: { value: 'a' } });
 
     const panel = await waitFor(() => getByTestId(panelContainer, 'panel'));
     Object.defineProperty(panel, 'offsetHeight', {
@@ -298,7 +307,7 @@ describe('Panel positioning', () => {
     form.getBoundingClientRect = jest.fn().mockReturnValue(formPosition);
 
     const input = document.querySelector<HTMLInputElement>('.aa-Input');
-    userEvent.type(input, 'a');
+    fireEvent.input(input, { target: { value: 'a' } });
 
     await waitFor(() => getByTestId(panelContainer, 'panel'));
 
@@ -308,7 +317,7 @@ describe('Panel positioning', () => {
       right: '1020px',
     });
 
-    userEvent.click(document.body);
+    await userEvent.click(document.body);
 
     // Move the root vertically
     root.getBoundingClientRect = jest
@@ -317,10 +326,14 @@ describe('Panel positioning', () => {
 
     input.focus();
 
-    expect(getByTestId(panelContainer, 'panel')).toHaveStyle({
-      top: '110px',
-      left: '300px',
-      right: '1020px',
+    // Focusing an input that already holds a query runs a new source, so the
+    // panel comes back and gets its position one after the promises settle.
+    await waitFor(() => {
+      expect(getByTestId(panelContainer, 'panel')).toHaveStyle({
+        top: '110px',
+        left: '300px',
+        right: '1020px',
+      });
     });
   });
 });

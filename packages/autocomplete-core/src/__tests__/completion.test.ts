@@ -1,4 +1,4 @@
-import userEvent from '@testing-library/user-event';
+import { fireEvent } from '@testing-library/dom';
 
 import {
   createCollection,
@@ -28,7 +28,7 @@ describe('completion', () => {
     });
 
     inputElement.focus();
-    userEvent.type(inputElement, '{arrowdown}');
+    fireEvent.keyDown(inputElement, { key: 'ArrowDown' });
 
     expect(onStateChange).toHaveBeenLastCalledWith(
       expect.objectContaining({
@@ -38,7 +38,7 @@ describe('completion', () => {
       })
     );
 
-    userEvent.type(inputElement, '{arrowdown}');
+    fireEvent.keyDown(inputElement, { key: 'ArrowDown' });
 
     expect(onStateChange).toHaveBeenLastCalledWith(
       expect.objectContaining({
@@ -48,7 +48,7 @@ describe('completion', () => {
       })
     );
 
-    userEvent.type(inputElement, '{arrowdown}');
+    fireEvent.keyDown(inputElement, { key: 'ArrowDown' });
 
     expect(onStateChange).toHaveBeenLastCalledWith(
       expect.objectContaining({
@@ -75,7 +75,7 @@ describe('completion', () => {
     inputElement.focus();
     await runAllMicroTasks();
 
-    userEvent.type(inputElement, '{arrowup}');
+    fireEvent.keyDown(inputElement, { key: 'ArrowUp' });
     await runAllMicroTasks();
     expect(onStateChange).toHaveBeenLastCalledWith(
       expect.objectContaining({
@@ -106,7 +106,8 @@ describe('completion', () => {
     });
 
     inputElement.focus();
-    userEvent.type(inputElement, '{esc}{arrowdown}');
+    fireEvent.keyDown(inputElement, { key: 'Escape' });
+    fireEvent.keyDown(inputElement, { key: 'ArrowDown' });
 
     expect(onStateChange).toHaveBeenLastCalledWith(
       expect.objectContaining({
@@ -125,7 +126,7 @@ describe('completion', () => {
     });
 
     inputElement.focus();
-    userEvent.type(inputElement, '{arrowdown}');
+    fireEvent.keyDown(inputElement, { key: 'ArrowDown' });
 
     expect(onStateChange).toHaveBeenLastCalledWith(
       expect.objectContaining({
@@ -151,7 +152,7 @@ describe('completion', () => {
     });
 
     inputElement.focus();
-    userEvent.type(inputElement, '{arrowdown}');
+    fireEvent.keyDown(inputElement, { key: 'ArrowDown' });
 
     expect(onStateChange).toHaveBeenLastCalledWith(
       expect.objectContaining({
@@ -183,10 +184,15 @@ describe('completion', () => {
     );
     inputElement.focus();
 
-    userEvent.type(inputElement, 'Some text to make sure reset shows');
+    // An `input` event carries the text here: `userEvent.type` awaits each
+    // character, which lets the request the focus started resolve and take the
+    // items away before ArrowDown gets to complete one of them.
+    fireEvent.input(inputElement, {
+      target: { value: 'Some text to make sure reset shows' },
+    });
     expect(inputElement).toHaveValue('Some text to make sure reset shows');
 
-    userEvent.type(inputElement, '{arrowdown}');
+    fireEvent.keyDown(inputElement, { key: 'ArrowDown' });
     expect(inputElement).toHaveValue('1');
 
     resetElement.click();

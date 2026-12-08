@@ -78,7 +78,7 @@ describe('getEnvironmentProps', () => {
       window.addEventListener('mousedown', onMouseDown);
 
       // Click input (focuses it, which opens the panel)
-      userEvent.click(inputElement);
+      await userEvent.click(inputElement);
 
       await runAllMicroTasks();
 
@@ -128,7 +128,7 @@ describe('getEnvironmentProps', () => {
       window.addEventListener('mousedown', onMouseDown);
 
       // Click input (focuses it, which opens the panel)
-      userEvent.click(inputElement);
+      await userEvent.click(inputElement);
 
       await runAllMicroTasks();
 
@@ -184,7 +184,7 @@ describe('getEnvironmentProps', () => {
       window.addEventListener('mousedown', onMouseDown);
 
       // Click input (focuses it, which opens the panel)
-      userEvent.click(inputElement);
+      await userEvent.click(inputElement);
 
       await runAllMicroTasks();
 

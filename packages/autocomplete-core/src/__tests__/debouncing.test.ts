@@ -1,4 +1,5 @@
 import { noop } from '@algolia/autocomplete-shared';
+import { fireEvent } from '@testing-library/dom';
 import userEvent from '@testing-library/user-event';
 
 import { createAutocomplete, InternalAutocompleteSource } from '..';
@@ -22,7 +23,7 @@ describe('debouncing', () => {
       getSources: () => debounced([createSource({ getItems })]),
     });
 
-    userEvent.type(inputElement, 'abc');
+    await userEvent.type(inputElement, 'abc');
 
     await defer(noop, delay);
 
@@ -52,7 +53,7 @@ describe('debouncing', () => {
     });
 
     inputElement.focus();
-    userEvent.type(inputElement, 'ab');
+    await userEvent.type(inputElement, 'ab');
     await defer(noop, delay);
 
     expect(onStateChange).toHaveBeenLastCalledWith(
@@ -66,7 +67,11 @@ describe('debouncing', () => {
     expect(getItems).toHaveBeenCalledTimes(1);
     expect(inputElement).toHaveValue('ab');
 
-    userEvent.type(inputElement, 'c{esc}');
+    // The Escape goes through `fireEvent`: typed as part of the string, it lands
+    // at a different point of the request lifecycle than it used to, because
+    // user-event 14 awaits between characters.
+    await userEvent.type(inputElement, 'c');
+    fireEvent.keyDown(inputElement, { key: 'Escape' });
 
     expect(onStateChange).toHaveBeenLastCalledWith(
       expect.objectContaining({
@@ -79,7 +84,7 @@ describe('debouncing', () => {
     expect(getItems).toHaveBeenCalledTimes(1);
     expect(inputElement).toHaveValue('abc');
 
-    userEvent.type(inputElement, 'def');
+    await userEvent.type(inputElement, 'def');
     expect(inputElement).toHaveValue('abcdef');
 
     await defer(noop, delay);
