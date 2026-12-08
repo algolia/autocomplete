@@ -4,3 +4,8 @@ build
 coverage
 dist
 node_modules
+
+# Written by conventional-changelog on every release, with its own idea of what
+# the file should look like. Formatted here, it re-appears as a large diff in the
+# next release pull request, so it is left as the generator emits it.
+CHANGELOG.md
