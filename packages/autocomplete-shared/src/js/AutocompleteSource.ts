@@ -77,8 +77,9 @@ type WithTemplates<TType, TItem extends BaseItem> = TType & {
   templates: SourceTemplates<TItem>;
 };
 
-export interface AutocompleteCoreSourceWithDocs<TItem extends BaseItem>
-  extends AutocompleteCoreSource<TItem> {
+export interface AutocompleteCoreSourceWithDocs<
+  TItem extends BaseItem,
+> extends AutocompleteCoreSource<TItem> {
   /**
    * Unique identifier for the source.
    *

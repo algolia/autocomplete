@@ -12,7 +12,7 @@ type UniqByPredicate<TItem extends BaseItem> = (params: {
 }) => TItem;
 
 export const uniqBy: AutocompleteReshapeFunction<UniqByPredicate<any>> = <
-  TItem extends BaseItem
+  TItem extends BaseItem,
 >(
   predicate
 ) => {

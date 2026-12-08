@@ -94,7 +94,7 @@ See: https://www.algolia.com/doc/ui-libraries/autocomplete/api-reference/autocom
 
           const hasNoResultsTemplate = Boolean(
             hasNoResultsSourceTemplateRef.current ||
-              props.value.renderer.renderNoResults
+            props.value.renderer.renderNoResults
           );
 
           return (!hasItems && hasNoResultsTemplate) || hasItems;

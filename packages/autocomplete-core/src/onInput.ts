@@ -19,8 +19,9 @@ import {
 
 let lastStalledId: number | null = null;
 
-interface OnInputParams<TItem extends BaseItem>
-  extends AutocompleteScopeApi<TItem> {
+interface OnInputParams<
+  TItem extends BaseItem,
+> extends AutocompleteScopeApi<TItem> {
   event: any;
   /**
    * The next partial state to apply after the function is called.
@@ -197,10 +198,7 @@ export function onInput<TItem extends BaseItem>({
 
 function isSearchResponseWithAutomaticInsightsFlag<TItem>(
   items:
-    | TItem[]
-    | TItem[][]
-    | SearchForFacetValuesResponse
-    | SearchResponse<TItem>
+    TItem[] | TItem[][] | SearchForFacetValuesResponse | SearchResponse<TItem>
 ): items is SearchResponse<TItem> {
   return (
     !Array.isArray(items) &&

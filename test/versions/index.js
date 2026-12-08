@@ -17,10 +17,9 @@ const packages = fs.readdirSync(path.join(__dirname, '../../packages'));
 // `package` is a reserved word in an ES module, so it cannot name this
 // parameter; the reported object keeps the `package` key.
 const results = packages.map((pkg) => {
-  const version = require(path.join(
-    __dirname,
-    `../../packages/${pkg}/package.json`
-  )).version;
+  const version = require(
+    path.join(__dirname, `../../packages/${pkg}/package.json`)
+  ).version;
   return { isValid: version === expectedVersion, package: pkg, version };
 });
 

@@ -9,8 +9,9 @@ import {
 
 type PluginSubscriber<TParams> = (params: TParams) => void;
 
-export interface PluginSubscribeParams<TItem extends BaseItem>
-  extends AutocompleteScopeApi<TItem> {
+export interface PluginSubscribeParams<
+  TItem extends BaseItem,
+> extends AutocompleteScopeApi<TItem> {
   onSelect(fn: PluginSubscriber<OnSelectParams<TItem>>): void;
   onActive(fn: PluginSubscriber<OnActiveParams<TItem>>): void;
   onResolve(fn: PluginSubscriber<OnResolveParams<TItem>>): void;
@@ -18,7 +19,7 @@ export interface PluginSubscribeParams<TItem extends BaseItem>
 
 export type AutocompletePlugin<
   TItem extends BaseItem,
-  TData = unknown
+  TData = unknown,
 > = Partial<
   Pick<AutocompleteOptions<any>, 'onStateChange' | 'onSubmit' | 'onReset'> &
     Pick<AutocompleteOptions<TItem>, 'getSources'>

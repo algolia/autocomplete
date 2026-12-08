@@ -12,8 +12,9 @@ import { AutocompleteScopeApi, BaseItem } from './AutocompleteApi';
 import { GetSourcesParams } from './AutocompleteOptions';
 import { AutocompleteState } from './AutocompleteState';
 
-export interface OnSelectParams<TItem extends BaseItem>
-  extends AutocompleteScopeApi<TItem> {
+export interface OnSelectParams<
+  TItem extends BaseItem,
+> extends AutocompleteScopeApi<TItem> {
   state: AutocompleteState<TItem>;
   event: any;
   item: TItem;
@@ -29,10 +30,7 @@ export type OnActiveParams<TItem extends BaseItem> = OnSelectParams<TItem>;
 export type OnResolveParams<TItem extends BaseItem> = {
   source: AutocompleteSource<TItem>;
   results:
-    | SearchForFacetValuesResponse
-    | SearchResponse<TItem>
-    | TItem[]
-    | TItem[][];
+    SearchForFacetValuesResponse | SearchResponse<TItem> | TItem[] | TItem[][];
   items:
     | FacetHit[][]
     | FacetHit[]
@@ -109,5 +107,7 @@ export interface AutocompleteSource<TItem extends BaseItem> {
 }
 
 export type InternalAutocompleteSource<TItem extends BaseItem> = {
-  [KParam in keyof AutocompleteSource<TItem>]-?: AutocompleteSource<TItem>[KParam];
+  [
+    KParam in keyof AutocompleteSource<TItem>
+  ]-?: AutocompleteSource<TItem>[KParam];
 };

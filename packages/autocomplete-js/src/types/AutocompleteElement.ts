@@ -5,5 +5,5 @@ type WithElementProps<TProps> = TProps &
 
 export type AutocompleteElement<
   TProps = {},
-  TElement extends HTMLOrSVGElement = HTMLOrSVGElement
+  TElement extends HTMLOrSVGElement = HTMLOrSVGElement,
 > = (props: WithElementProps<TProps>) => TElement;

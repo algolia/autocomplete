@@ -15,8 +15,9 @@ import {
   AutocompleteSubscribers,
 } from './types';
 
-export interface AutocompleteOptionsWithMetadata<TItem extends BaseItem>
-  extends AutocompleteCoreOptions<TItem> {
+export interface AutocompleteOptionsWithMetadata<
+  TItem extends BaseItem,
+> extends AutocompleteCoreOptions<TItem> {
   /**
    * @internal
    */
@@ -27,7 +28,7 @@ export function createAutocomplete<
   TItem extends BaseItem,
   TEvent = Event,
   TMouseEvent = MouseEvent,
-  TKeyboardEvent = KeyboardEvent
+  TKeyboardEvent = KeyboardEvent,
 >(
   options: AutocompleteOptionsWithMetadata<TItem>
 ): AutocompleteApi<TItem, TEvent, TMouseEvent, TKeyboardEvent> {

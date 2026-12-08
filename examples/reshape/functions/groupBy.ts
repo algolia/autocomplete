@@ -7,14 +7,14 @@ import { normalizeReshapeSources } from './normalizeReshapeSources';
 
 export type GroupByOptions<
   TItem extends BaseItem,
-  TSource extends AutocompleteSource<TItem>
+  TSource extends AutocompleteSource<TItem>,
 > = {
   getSource(params: { name: string; items: TItem[] }): Partial<TSource>;
 };
 
 export const groupBy: AutocompleteReshapeFunction = <
   TItem extends BaseItem,
-  TSource extends AutocompleteSource<TItem> = AutocompleteSource<TItem>
+  TSource extends AutocompleteSource<TItem> = AutocompleteSource<TItem>,
 >(
   predicate: (value: TItem) => string,
   options: GroupByOptions<TItem, TSource>

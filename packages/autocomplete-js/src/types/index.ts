@@ -13,7 +13,8 @@ export type {
   AlgoliaInsightsHit,
 } from '@algolia/autocomplete-core';
 
-export interface AutocompleteOptions<TItem extends BaseItem>
-  extends AutocompleteJsOptions<TItem> {
+export interface AutocompleteOptions<
+  TItem extends BaseItem,
+> extends AutocompleteJsOptions<TItem> {
   insights?: AutocompleteCoreOptions<TItem>['insights'];
 }
