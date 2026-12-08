@@ -84,18 +84,21 @@ describe('createLocalStorageRecentSearchesPlugin', () => {
     });
   });
 
-  test('saves the query on select', () => {
+  test('saves the query on select', async () => {
     const recentSearchesPlugin = createLocalStorageRecentSearchesPlugin({
       key: 'autocomplete',
     });
 
-    const { inputElement } = createPlayground(createAutocomplete, {
+    const { inputElement, formElement } = createPlayground(createAutocomplete, {
       plugins: [recentSearchesPlugin],
     });
 
     inputElement.focus();
-    userEvent.type(inputElement, 'a');
-    userEvent.type(inputElement, '{enter}');
+    await userEvent.type(inputElement, 'a');
+    // Enter with nothing selected is left to the browser, which submits the form,
+    // and the plugin writes the query from its `onSubmit`. jsdom runs that step
+    // through `requestSubmit` only.
+    formElement.requestSubmit();
 
     expect(
       JSON.parse(
@@ -224,7 +227,7 @@ describe('createLocalStorageRecentSearchesPlugin', () => {
           .getAllByRole('option')
           .map((option) => option.querySelector('.aa-ItemContentTitle'))
       ).toMatchInlineSnapshot(`
-        Array [
+        [
           <div
             class="aa-ItemContentTitle"
           >
@@ -332,7 +335,7 @@ describe('createLocalStorageRecentSearchesPlugin', () => {
           .getAllByRole('option')
           .map((option) => option.children)
       ).toMatchInlineSnapshot(`
-        Array [
+        [
           HTMLCollection [
             <span>
               apple tv

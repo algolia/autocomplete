@@ -1,3 +1,4 @@
+import { fireEvent } from '@testing-library/dom';
 import userEvent from '@testing-library/user-event';
 
 import {
@@ -27,7 +28,7 @@ describe('plugins', () => {
       },
     });
 
-    userEvent.type(inputElement, 'a');
+    await userEvent.type(inputElement, 'a');
 
     await runAllMicroTasks();
     expect(onActive).toHaveBeenCalledTimes(1);
@@ -52,7 +53,7 @@ describe('plugins', () => {
     });
 
     inputElement.focus();
-    userEvent.type(inputElement, '{enter}');
+    fireEvent.keyDown(inputElement, { key: 'Enter' });
 
     await runAllMicroTasks();
     expect(onSelect).toHaveBeenCalledTimes(1);
@@ -81,7 +82,10 @@ describe('plugins', () => {
       plugins: [plugin],
     });
 
-    formElement.submit();
+    // `HTMLFormElement.submit()` never fires a submit event per spec, and jsdom 26
+    // stopped deviating from that; `requestSubmit()` is the API that does, and the
+    // library's own handler prevents its default the way a page's would.
+    formElement.requestSubmit();
 
     expect(onSubmit).toHaveBeenCalledTimes(1);
     expect(plugin.onSubmit).toHaveBeenCalledTimes(1);

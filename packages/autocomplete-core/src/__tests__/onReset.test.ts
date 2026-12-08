@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { createAutocomplete } from '../createAutocomplete';
 
 describe('onReset', () => {
-  test('calls the user provided onReset function', () => {
+  test('calls the user provided onReset function', async () => {
     const onResetProp = jest.fn();
     const { getFormProps } = createAutocomplete({ onReset: onResetProp });
 
@@ -16,7 +16,7 @@ describe('onReset', () => {
     document.body.appendChild(form);
     form.appendChild(resetButton);
 
-    userEvent.click(resetButton);
+    await userEvent.click(resetButton);
 
     expect(onResetProp).toHaveBeenCalledTimes(1);
     expect(onResetProp).toHaveBeenCalledWith({

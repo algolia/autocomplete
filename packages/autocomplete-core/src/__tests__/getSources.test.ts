@@ -1,3 +1,4 @@
+import { fireEvent } from '@testing-library/dom';
 import userEvent from '@testing-library/user-event';
 
 import {
@@ -13,7 +14,7 @@ beforeEach(() => {
 });
 
 describe('getSources', () => {
-  test('gets calls on input', () => {
+  test('gets calls on input', async () => {
     const getSources = jest.fn((..._args: any[]) => {
       return [createSource()];
     });
@@ -22,7 +23,7 @@ describe('getSources', () => {
     });
 
     inputElement.focus();
-    userEvent.type(inputElement, 'a');
+    await userEvent.type(inputElement, 'a');
 
     expect(getSources).toHaveBeenCalledTimes(1);
     expect(getSources).toHaveBeenCalledWith({
@@ -67,7 +68,7 @@ describe('getSources', () => {
     });
 
     inputElement.focus();
-    userEvent.type(inputElement, 'a');
+    await userEvent.type(inputElement, 'a');
 
     await runAllMicroTasks();
 
@@ -111,14 +112,15 @@ describe('getSources', () => {
     });
 
     inputElement.focus();
-    userEvent.type(inputElement, 'a');
+    await userEvent.type(inputElement, 'a');
 
     await runAllMicroTasks();
 
     expect(onStateChange.mock.calls.pop()[0].state.collections).toHaveLength(2);
   });
 
-  test('with circular references returned from getItems does not throw', () => {
+  test('with circular references returned from getItems does not throw', async () => {
+    const spy = jest.spyOn(handlers, 'onInput');
     const { inputElement } = createPlayground(createAutocomplete, {
       getSources() {
         return [
@@ -135,10 +137,18 @@ describe('getSources', () => {
       },
     });
 
-    expect(() => {
-      inputElement.focus();
-      userEvent.type(inputElement, 'a');
-    }).not.toThrow();
+    inputElement.focus();
+    fireEvent.input(inputElement, { target: { value: 'a' } });
+
+    // The promise is taken off the spy, and the spy comes off the module, before
+    // anything is awaited: a spy left installed leaks into the next test, which
+    // then spies the spy.
+    const request = requestOf(spy);
+    spy.mockRestore();
+
+    // The point is that the request settles: an item list is only ever described
+    // by stringifying it when it is not an array, and a cycle would throw there.
+    await expect(request).resolves.toBeUndefined();
   });
 
   test('with nothing returned from getItems throws', async () => {
@@ -156,15 +166,24 @@ describe('getSources', () => {
       },
     });
 
-    await expect(() => {
-      inputElement.focus();
-      userEvent.type(inputElement, 'a');
+    // The keystroke is dispatched rather than typed, and the promise is picked up
+    // in the same task: the library's chain rejects while user-event 14 is still
+    // working through an interaction, and a rejection nothing is watching yet
+    // fails the run on its own.
+    inputElement.focus();
+    fireEvent.input(inputElement, { target: { value: 'a' } });
 
-      return spy.mock.results[0].value;
-    }).rejects.toThrow(
+    const request = requestOf(spy);
+    spy.mockRestore();
+
+    await expect(request).rejects.toThrow(
       '[Autocomplete] The `getItems` function from source "source1" must return an array of items but returned undefined.\n\nDid you forget to return items?\n\nSee: https://www.algolia.com/doc/ui-libraries/autocomplete/core-concepts/sources/#param-getitems'
     );
-
-    spy.mockRestore();
   });
 });
+
+// The promise the first `onInput` call started. The tests above hand it to
+// `expect` so that the rejection has somewhere to go.
+function requestOf(spy: jest.SpyInstance): Promise<unknown> {
+  return spy.mock.results[0].value as Promise<unknown>;
+}

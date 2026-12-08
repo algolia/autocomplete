@@ -345,13 +345,13 @@ describe('getInputProps', () => {
   });
 
   describe('onChange', () => {
-    test('sets the query', () => {
+    test('sets the query', async () => {
       const onStateChange = jest.fn();
       const { inputElement } = createPlayground(createAutocomplete, {
         onStateChange,
       });
 
-      userEvent.type(inputElement, 'a');
+      await userEvent.type(inputElement, 'a');
 
       expect(onStateChange).toHaveBeenLastCalledWith(
         expect.objectContaining({
@@ -362,14 +362,14 @@ describe('getInputProps', () => {
       );
     });
 
-    test('sets activeItemId to defaultActiveItemId', () => {
+    test('sets activeItemId to defaultActiveItemId', async () => {
       const onStateChange = jest.fn();
       const { inputElement } = createPlayground(createAutocomplete, {
         onStateChange,
         defaultActiveItemId: 0,
       });
 
-      userEvent.type(inputElement, 'a');
+      await userEvent.type(inputElement, 'a');
 
       expect(onStateChange).toHaveBeenLastCalledWith(
         expect.objectContaining({
@@ -386,7 +386,11 @@ describe('getInputProps', () => {
         onStateChange,
       });
 
-      userEvent.type(inputElement, '');
+      // user-event 14 refuses an empty string, and nothing was ever typed here:
+      // focusing and leaving the field is what produced the state change this
+      // asserts on.
+      inputElement.focus();
+      inputElement.blur();
 
       expect(onStateChange).not.toHaveBeenCalledWith(
         expect.objectContaining({
@@ -406,15 +410,18 @@ describe('getInputProps', () => {
       );
     });
 
-    test('sets the status to loading before fetching sources', () => {
+    test('sets the status to loading before fetching sources', async () => {
       const onStateChange = jest.fn();
       const { inputElement } = createPlayground(createAutocomplete, {
         onStateChange,
       });
 
-      userEvent.type(inputElement, 'a');
+      await userEvent.type(inputElement, 'a');
 
-      expect(onStateChange).toHaveBeenLastCalledWith(
+      // user-event 14 awaits the interaction, so the fetch has settled by the
+      // time the assertion runs and `loading` is an earlier call, not the last
+      // one. The test is about that call having happened at all.
+      expect(onStateChange).toHaveBeenCalledWith(
         expect.objectContaining({
           state: expect.objectContaining({
             status: 'loading',
@@ -423,7 +430,7 @@ describe('getInputProps', () => {
       );
     });
 
-    test('calls getSources', () => {
+    test('calls getSources', async () => {
       const onStateChange = jest.fn();
       const getSources = jest.fn((..._args: any[]) => {
         return [
@@ -449,7 +456,7 @@ describe('getInputProps', () => {
         getSources,
       });
 
-      userEvent.type(inputElement, 'a');
+      await userEvent.type(inputElement, 'a');
 
       expect(getSources).toHaveBeenCalledWith({
         query: 'a',
@@ -489,7 +496,7 @@ describe('getInputProps', () => {
         getSources,
       });
 
-      userEvent.type(inputElement, 'a');
+      await userEvent.type(inputElement, 'a');
 
       await runAllMicroTasks();
 
@@ -528,7 +535,7 @@ describe('getInputProps', () => {
         getSources,
       });
 
-      userEvent.type(inputElement, 'a');
+      await userEvent.type(inputElement, 'a');
 
       await runAllMicroTasks();
 
@@ -577,7 +584,7 @@ describe('getInputProps', () => {
         getSources,
       });
 
-      userEvent.type(inputElement, 'a');
+      await userEvent.type(inputElement, 'a');
 
       await runAllMicroTasks();
 
@@ -637,7 +644,7 @@ describe('getInputProps', () => {
         }),
       });
 
-      userEvent.type(inputElement, 'a');
+      await userEvent.type(inputElement, 'a');
 
       await runAllMicroTasks();
 
@@ -656,7 +663,7 @@ describe('getInputProps', () => {
         environment,
       });
 
-      userEvent.type(inputElement, 'a');
+      await userEvent.type(inputElement, 'a');
 
       await runAllMicroTasks();
 
@@ -777,7 +784,7 @@ describe('getInputProps', () => {
         item.scrollIntoView = jest.fn();
 
         inputElement.focus();
-        userEvent.type(inputElement, '{arrowdown}');
+        fireEvent.keyDown(inputElement, { key: 'ArrowDown' });
 
         expect(item.scrollIntoView).toHaveBeenCalledTimes(1);
         expect(item.scrollIntoView).toHaveBeenCalledWith({
@@ -792,7 +799,7 @@ describe('getInputProps', () => {
         item.scrollIntoView = jest.fn();
 
         inputElement.focus();
-        userEvent.type(inputElement, '{arrowup}');
+        fireEvent.keyDown(inputElement, { key: 'ArrowUp' });
 
         expect(item.scrollIntoView).toHaveBeenCalledTimes(1);
         expect(item.scrollIntoView).toHaveBeenCalledWith({
@@ -828,7 +835,12 @@ describe('getInputProps', () => {
         });
 
         inputElement.focus();
-        userEvent.type(inputElement, 'a{arrowdown}');
+        // The query is set with an `input` event and the keystroke is dispatched
+        // outright: `userEvent.type` awaits between characters, which lets the
+        // request started by the focus resolve and take the items away before
+        // ArrowDown is handled.
+        fireEvent.input(inputElement, { target: { value: 'a' } });
+        fireEvent.keyDown(inputElement, { key: 'ArrowDown' });
 
         expect(onActive).toHaveBeenCalledTimes(1);
         expect(onActive).toHaveBeenCalledWith({
@@ -881,10 +893,10 @@ describe('getInputProps', () => {
         inputElement.focus();
         expect(onActive).toHaveBeenCalledTimes(0);
 
-        userEvent.type(inputElement, '{arrowdown}');
+        fireEvent.keyDown(inputElement, { key: 'ArrowDown' });
         expect(onActive).toHaveBeenCalledTimes(1);
 
-        userEvent.type(inputElement, '{arrowup}');
+        fireEvent.keyDown(inputElement, { key: 'ArrowUp' });
         expect(onActive).toHaveBeenCalledTimes(1);
       });
 
@@ -907,7 +919,8 @@ describe('getInputProps', () => {
         inputElement.focus();
         await runAllMicroTasks();
 
-        userEvent.type(inputElement, '{esc}{arrowdown}');
+        fireEvent.keyDown(inputElement, { key: 'Escape' });
+        fireEvent.keyDown(inputElement, { key: 'ArrowDown' });
         await runAllMicroTasks();
 
         await waitFor(() => {
@@ -943,7 +956,8 @@ describe('getInputProps', () => {
         inputElement.focus();
         await runAllMicroTasks();
 
-        userEvent.type(inputElement, '{esc}{arrowdown}');
+        fireEvent.keyDown(inputElement, { key: 'Escape' });
+        fireEvent.keyDown(inputElement, { key: 'ArrowDown' });
         await runAllMicroTasks();
 
         await waitFor(() => {
@@ -978,7 +992,8 @@ describe('getInputProps', () => {
         inputElement.focus();
         await runAllMicroTasks();
 
-        userEvent.type(inputElement, '{esc}{arrowdown}');
+        fireEvent.keyDown(inputElement, { key: 'Escape' });
+        fireEvent.keyDown(inputElement, { key: 'ArrowDown' });
         await runAllMicroTasks();
 
         await waitFor(() => {
@@ -1018,7 +1033,8 @@ describe('getInputProps', () => {
         inputElement.focus();
         await runAllMicroTasks();
 
-        userEvent.type(inputElement, '{esc}{arrowup}');
+        fireEvent.keyDown(inputElement, { key: 'Escape' });
+        fireEvent.keyDown(inputElement, { key: 'ArrowUp' });
         await runAllMicroTasks();
 
         await waitFor(() => {
@@ -1054,7 +1070,8 @@ describe('getInputProps', () => {
         inputElement.focus();
         await runAllMicroTasks();
 
-        userEvent.type(inputElement, '{esc}{arrowup}');
+        fireEvent.keyDown(inputElement, { key: 'Escape' });
+        fireEvent.keyDown(inputElement, { key: 'ArrowUp' });
         await runAllMicroTasks();
 
         await waitFor(() => {
@@ -1088,7 +1105,8 @@ describe('getInputProps', () => {
         inputElement.focus();
         await runAllMicroTasks();
 
-        userEvent.type(inputElement, '{esc}{arrowup}');
+        fireEvent.keyDown(inputElement, { key: 'Escape' });
+        fireEvent.keyDown(inputElement, { key: 'ArrowUp' });
         await runAllMicroTasks();
 
         await waitFor(() => {
@@ -1150,7 +1168,7 @@ describe('getInputProps', () => {
           },
         });
 
-        userEvent.type(inputElement, '{esc}');
+        fireEvent.keyDown(inputElement, { key: 'Escape' });
 
         expect(onStateChange).toHaveBeenLastCalledWith(
           expect.objectContaining({
@@ -1176,7 +1194,12 @@ describe('getInputProps', () => {
           },
         });
 
-        userEvent.type(inputElement, '{esc}');
+        // The Escape that resets is the one that lands on a closed panel, and this
+        // setup starts with it open. user-event 12 used to emit a `change` event
+        // after typing the key, and that -- not the keystroke -- is what produced
+        // the closed state this used to assert on.
+        fireEvent.keyDown(inputElement, { key: 'Escape' });
+        fireEvent.keyDown(inputElement, { key: 'Escape' });
 
         expect(onStateChange).toHaveBeenLastCalledWith(
           expect.objectContaining({
@@ -1293,19 +1316,26 @@ describe('getInputProps', () => {
 
       test('closes the panel when no item was selected', async () => {
         const onStateChange = jest.fn();
-        const { inputElement } = createPlayground(createAutocomplete, {
-          onStateChange,
-          initialState: {
-            isOpen: true,
-            collections: [
-              createCollection({
-                items: [{ label: '1' }, { label: '2' }],
-              }),
-            ],
-          },
-        });
+        const { inputElement, formElement } = createPlayground(
+          createAutocomplete,
+          {
+            onStateChange,
+            initialState: {
+              isOpen: true,
+              collections: [
+                createCollection({
+                  items: [{ label: '1' }, { label: '2' }],
+                }),
+              ],
+            },
+          }
+        );
 
-        userEvent.type(inputElement, '{enter}');
+        // With no item selected, the library leaves Enter to the browser, which
+        // submits the form; that submission -- which jsdom only runs through
+        // `requestSubmit` -- is what closes the panel.
+        fireEvent.keyDown(inputElement, { key: 'Enter' });
+        formElement.requestSubmit();
 
         await runAllMicroTasks();
 
@@ -1396,7 +1426,7 @@ describe('getInputProps', () => {
           });
 
           inputElement.focus();
-          userEvent.type(inputElement, '{enter}');
+          fireEvent.keyDown(inputElement, { key: 'Enter' });
 
           expect(onSelect).toHaveBeenCalledTimes(1);
           expect(onSelect).toHaveBeenCalledWith({
@@ -1463,7 +1493,7 @@ describe('getInputProps', () => {
           });
 
           inputElement.focus();
-          userEvent.type(inputElement, '{enter}');
+          fireEvent.keyDown(inputElement, { key: 'Enter' });
 
           expect(navigator.navigate).toHaveBeenCalledTimes(1);
           expect(navigator.navigate).toHaveBeenCalledWith({
@@ -1522,12 +1552,12 @@ describe('getInputProps', () => {
           });
 
           inputElement.focus();
-          userEvent.type(inputElement, 'a');
+          await userEvent.type(inputElement, 'a');
           await runAllMicroTasks();
 
           expect(getSources).toHaveBeenCalledTimes(1);
 
-          userEvent.type(inputElement, '{enter}');
+          fireEvent.keyDown(inputElement, { key: 'Enter' });
           await runAllMicroTasks();
 
           expect(getSources).toHaveBeenCalledTimes(2);
@@ -1589,7 +1619,7 @@ describe('getInputProps', () => {
           });
 
           inputElement.focus();
-          userEvent.type(inputElement, '{ctrl}{enter}');
+          fireEvent.keyDown(inputElement, { key: 'Enter', ctrlKey: true });
 
           expect(onSelect).toHaveBeenCalledTimes(0);
         });
@@ -1615,7 +1645,7 @@ describe('getInputProps', () => {
           });
 
           inputElement.focus();
-          userEvent.type(inputElement, '{ctrl}{enter}');
+          fireEvent.keyDown(inputElement, { key: 'Enter', ctrlKey: true });
 
           expect(navigator.navigateNewTab).toHaveBeenCalledTimes(0);
         });
@@ -1650,7 +1680,7 @@ describe('getInputProps', () => {
           });
 
           inputElement.focus();
-          userEvent.type(inputElement, '{ctrl}{enter}');
+          fireEvent.keyDown(inputElement, { key: 'Enter', ctrlKey: true });
 
           expect(onSelect).toHaveBeenCalledTimes(1);
           expect(onSelect).toHaveBeenCalledWith({
@@ -1695,7 +1725,7 @@ describe('getInputProps', () => {
           });
 
           inputElement.focus();
-          userEvent.type(inputElement, '{ctrl}{enter}');
+          fireEvent.keyDown(inputElement, { key: 'Enter', ctrlKey: true });
 
           expect(navigator.navigateNewTab).toHaveBeenCalledTimes(1);
           expect(navigator.navigateNewTab).toHaveBeenCalledWith({
@@ -1731,7 +1761,7 @@ describe('getInputProps', () => {
           });
 
           inputElement.focus();
-          userEvent.type(inputElement, '{shift}{enter}');
+          fireEvent.keyDown(inputElement, { key: 'Enter', shiftKey: true });
 
           expect(onSelect).toHaveBeenCalledTimes(0);
         });
@@ -1757,7 +1787,7 @@ describe('getInputProps', () => {
           });
 
           inputElement.focus();
-          userEvent.type(inputElement, '{shift}{enter}');
+          fireEvent.keyDown(inputElement, { key: 'Enter', shiftKey: true });
 
           expect(navigator.navigateNewWindow).toHaveBeenCalledTimes(0);
         });
@@ -1792,7 +1822,7 @@ describe('getInputProps', () => {
           });
 
           inputElement.focus();
-          userEvent.type(inputElement, '{shift}{enter}');
+          fireEvent.keyDown(inputElement, { key: 'Enter', shiftKey: true });
 
           expect(onSelect).toHaveBeenCalledTimes(1);
           expect(onSelect).toHaveBeenCalledWith({
@@ -1837,7 +1867,7 @@ describe('getInputProps', () => {
           });
 
           inputElement.focus();
-          userEvent.type(inputElement, '{shift}{enter}');
+          fireEvent.keyDown(inputElement, { key: 'Enter', shiftKey: true });
 
           expect(navigator.navigateNewWindow).toHaveBeenCalledTimes(1);
           expect(navigator.navigateNewWindow).toHaveBeenCalledWith({
@@ -1852,7 +1882,7 @@ describe('getInputProps', () => {
       });
 
       describe('Alt+Enter', () => {
-        test('triggers default browser behavior', () => {
+        test('triggers default browser behavior', async () => {
           const onSelect = jest.fn();
           const navigator = createNavigator();
           const { inputElement } = createPlayground(createAutocomplete, {
@@ -1870,7 +1900,7 @@ describe('getInputProps', () => {
           });
 
           inputElement.focus();
-          userEvent.type(inputElement, '{alt}+{enter}');
+          await userEvent.type(inputElement, '{alt}+{enter}');
 
           expect(onSelect).toHaveBeenCalledTimes(0);
           expect(navigator.navigate).toHaveBeenCalledTimes(0);
@@ -1896,7 +1926,7 @@ describe('getInputProps', () => {
           },
         });
 
-        userEvent.click(inputElement);
+        await userEvent.click(inputElement);
 
         await runAllMicroTasks();
 
@@ -1909,7 +1939,7 @@ describe('getInputProps', () => {
           })
         );
 
-        userEvent.tab();
+        await userEvent.tab();
 
         await runAllMicroTasks();
 
@@ -1939,7 +1969,7 @@ describe('getInputProps', () => {
           },
         });
 
-        userEvent.click(inputElement);
+        await userEvent.click(inputElement);
 
         await runAllMicroTasks();
 
@@ -1952,7 +1982,7 @@ describe('getInputProps', () => {
           })
         );
 
-        userEvent.tab();
+        await userEvent.tab();
 
         await runAllMicroTasks();
 
@@ -1983,7 +2013,7 @@ describe('getInputProps', () => {
           },
         });
 
-        userEvent.click(inputElement);
+        await userEvent.click(inputElement);
 
         await runAllMicroTasks();
 
@@ -1996,7 +2026,7 @@ describe('getInputProps', () => {
           })
         );
 
-        userEvent.tab({ shift: true });
+        await userEvent.tab({ shift: true });
 
         await runAllMicroTasks();
 
@@ -2026,7 +2056,7 @@ describe('getInputProps', () => {
           },
         });
 
-        userEvent.click(inputElement);
+        await userEvent.click(inputElement);
 
         await runAllMicroTasks();
 
@@ -2039,7 +2069,7 @@ describe('getInputProps', () => {
           })
         );
 
-        userEvent.tab({ shift: true });
+        await userEvent.tab({ shift: true });
 
         await runAllMicroTasks();
 
@@ -2405,7 +2435,7 @@ describe('getInputProps', () => {
           inputElement.focus();
 
           // Closes the panel while keeping the input focused
-          userEvent.type(inputElement, '{esc}');
+          fireEvent.keyDown(inputElement, { key: 'Escape' });
 
           inputElement.click();
 
@@ -2428,7 +2458,7 @@ describe('getInputProps', () => {
           inputElement.focus();
 
           // Closes the panel while keeping the input focused
-          userEvent.type(inputElement, '{esc}');
+          fireEvent.keyDown(inputElement, { key: 'Escape' });
 
           inputElement.click();
 
@@ -2452,7 +2482,7 @@ describe('getInputProps', () => {
           inputElement.focus();
 
           // Closes the panel while keeping the input focused
-          userEvent.type(inputElement, '{esc}');
+          fireEvent.keyDown(inputElement, { key: 'Escape' });
 
           inputElement.click();
 
@@ -2478,7 +2508,7 @@ describe('getInputProps', () => {
           inputElement.focus();
 
           // Closes the panel while keeping the input focused
-          userEvent.type(inputElement, '{esc}');
+          fireEvent.keyDown(inputElement, { key: 'Escape' });
 
           inputElement.click();
 
@@ -2502,7 +2532,7 @@ describe('getInputProps', () => {
           inputElement.focus();
 
           // Closes the panel while keeping the input focused
-          userEvent.type(inputElement, '{esc}');
+          fireEvent.keyDown(inputElement, { key: 'Escape' });
 
           inputElement.click();
 
@@ -2527,7 +2557,7 @@ describe('getInputProps', () => {
         inputElement.focus();
 
         // Closes the panel while keeping the input focused
-        userEvent.type(inputElement, '{esc}');
+        fireEvent.keyDown(inputElement, { key: 'Escape' });
 
         inputElement.click();
 

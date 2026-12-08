@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { createAutocomplete } from '../createAutocomplete';
 
 describe('onSubmit', () => {
-  test('calls the user provided onSubmit function', () => {
+  test('calls the user provided onSubmit function', async () => {
     const onSubmitProp = jest.fn();
     const { getFormProps } = createAutocomplete({ onSubmit: onSubmitProp });
 
@@ -16,7 +16,7 @@ describe('onSubmit', () => {
     document.body.appendChild(form);
     form.appendChild(submitButton);
 
-    userEvent.click(submitButton);
+    await userEvent.click(submitButton);
 
     expect(onSubmitProp).toHaveBeenCalledTimes(1);
     expect(onSubmitProp).toHaveBeenCalledWith({

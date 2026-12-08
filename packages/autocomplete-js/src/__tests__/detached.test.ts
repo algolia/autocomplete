@@ -309,13 +309,13 @@ describe('detached', () => {
     api.destroy();
   });
 
-  test('returns focus after cancel and allows reopening', () => {
+  test('returns focus after cancel and allows reopening', async () => {
     const container = document.createElement('div');
     document.body.appendChild(container);
     autocomplete({ container, detachedMediaQuery: '' });
     const opener = container.querySelector<HTMLButtonElement>('button')!;
     opener.click();
-    userEvent.click(
+    await userEvent.click(
       document.querySelector<HTMLButtonElement>('.aa-DetachedCancelButton')!
     );
     expect(opener).toHaveFocus();
@@ -548,7 +548,7 @@ describe('detached', () => {
     });
 
     // Clear the query
-    userEvent.click(
+    await userEvent.click(
       document.querySelector<HTMLButtonElement>('.aa-ClearButton')!
     );
 
@@ -604,7 +604,7 @@ describe('detached', () => {
     });
 
     // Clear the query
-    userEvent.click(
+    await userEvent.click(
       document.querySelector<HTMLButtonElement>('.aa-ClearButton')!
     );
 
@@ -655,7 +655,7 @@ describe('detached', () => {
       ).toBeInTheDocument();
     });
 
-    userEvent.tab();
+    await userEvent.tab();
 
     // Ensures the overlay never disappears
     await waitForElementToBeRemoved(
@@ -710,7 +710,7 @@ describe('detached', () => {
       ).toBeInTheDocument();
     });
 
-    userEvent.tab({ shift: true });
+    await userEvent.tab({ shift: true });
 
     // Ensures the overlay never disappears
     await waitForElementToBeRemoved(

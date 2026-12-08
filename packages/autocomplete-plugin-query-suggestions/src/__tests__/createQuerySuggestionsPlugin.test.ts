@@ -122,7 +122,7 @@ describe('createQuerySuggestionsPlugin', () => {
           .getAllByRole('option')
           .map((option) => option.children)
       ).toMatchInlineSnapshot(`
-        Array [
+        [
           HTMLCollection [
             <div
               class="aa-ItemWrapper"
@@ -157,7 +157,7 @@ describe('createQuerySuggestionsPlugin', () => {
               >
                 <button
                   class="aa-ItemActionButton"
-                  title="Fill query with \\"cooktop\\""
+                  title="Fill query with "cooktop""
                   type="button"
                 >
                   <svg
@@ -206,7 +206,7 @@ describe('createQuerySuggestionsPlugin', () => {
               >
                 <button
                   class="aa-ItemActionButton"
-                  title="Fill query with \\"range\\""
+                  title="Fill query with "range""
                   type="button"
                 >
                   <svg
@@ -326,7 +326,7 @@ describe('createQuerySuggestionsPlugin', () => {
             >
               <button
                 class="aa-ItemActionButton"
-                title="Fill query with \\"range\\""
+                title="Fill query with "range""
                 type="button"
               >
                 <svg
@@ -540,7 +540,7 @@ describe('createQuerySuggestionsPlugin', () => {
       ).toBeInTheDocument();
     });
 
-    userEvent.click(
+    await userEvent.click(
       within(panelContainer).getByRole('button', {
         name: 'Fill query with "cooktop"',
       })
@@ -599,7 +599,7 @@ describe('createQuerySuggestionsPlugin', () => {
           .getAllByRole('option')
           .map((option) => option.children)
       ).toMatchInlineSnapshot(`
-        Array [
+        [
           HTMLCollection [
             <span>
               cooktop
@@ -632,7 +632,7 @@ describe('createQuerySuggestionsPlugin', () => {
       plugins: [querySuggestionsPlugin],
     });
 
-    userEvent.type(inputElement, 'a');
+    await userEvent.type(inputElement, 'a');
 
     await runAllMicroTasks();
 
@@ -681,7 +681,7 @@ describe('createQuerySuggestionsPlugin', () => {
           .getAllByRole('option')
           .map((option) => option.children)
       ).toMatchInlineSnapshot(`
-        Array [
+        [
           HTMLCollection [
             <div
               class="aa-ItemWrapper"
@@ -716,7 +716,7 @@ describe('createQuerySuggestionsPlugin', () => {
               >
                 <button
                   class="aa-ItemActionButton"
-                  title="TEST FILL \\"cooktop\\""
+                  title="TEST FILL "cooktop""
                   type="button"
                 >
                   <svg
@@ -765,7 +765,7 @@ describe('createQuerySuggestionsPlugin', () => {
               >
                 <button
                   class="aa-ItemActionButton"
-                  title="TEST FILL \\"range\\""
+                  title="TEST FILL "range""
                   type="button"
                 >
                   <svg
