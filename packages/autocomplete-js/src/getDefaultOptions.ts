@@ -151,6 +151,20 @@ export function getDefaultOptions<TItem extends BaseItem>(
     submitButtonTitle: 'Submit',
   };
 
+  // Left to infer, TypeScript 5.9 emits the rest-destructured `core` in the
+  // published declaration through alias type parameters it renames without
+  // declaring (e.g. `AutocompleteOptions<TItem_1>["insights"]`), and the
+  // declaration no longer compiles. Annotating the assembled object pins
+  // `TItem`. `id` and `environment` are resolved here, so they are present.
+  const coreOptions: Omit<AutocompleteOptions<TItem>, 'container'> & {
+    id: string;
+    environment: Window;
+  } = {
+    ...core,
+    id: core.id ?? generateAutocompleteId(),
+    environment,
+  };
+
   return {
     renderer: {
       classNames: mergeClassNames(
@@ -190,15 +204,6 @@ export function getDefaultOptions<TItem extends BaseItem>(
         ...translations,
       },
     },
-    core: {
-      ...core,
-      id: core.id ?? generateAutocompleteId(),
-      environment,
-      // Named explicitly: left to infer, TypeScript 5.9 emits the rest
-      // property's type as `AutocompleteOptions<TItem_1>["insights"]`, renaming
-      // the type parameter without declaring it, and the published declaration
-      // no longer compiles. Pinning the indexed access keeps `TItem`.
-      insights: core.insights as AutocompleteOptions<TItem>['insights'],
-    },
+    core: coreOptions,
   };
 }
