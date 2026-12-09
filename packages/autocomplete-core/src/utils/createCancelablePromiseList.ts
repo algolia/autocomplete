@@ -1,5 +1,3 @@
-import { noop } from '@algolia/autocomplete-shared';
-
 import { CancelablePromise } from '.';
 
 export type CancelablePromiseList<TValue> = {
@@ -33,6 +31,7 @@ export function createCancelablePromiseList<
 >(): CancelablePromiseList<TValue> {
   let list: Array<CancelablePromise<TValue>> = [];
   let latest: CancelablePromise<TValue> | undefined;
+  let waiters: Array<() => void> = [];
 
   return {
     add(cancelablePromise) {
@@ -41,6 +40,11 @@ export function createCancelablePromiseList<
 
       return cancelablePromise.finally(() => {
         list = list.filter((item) => item !== cancelablePromise);
+
+        if (cancelablePromise === latest) {
+          waiters.forEach((resolve) => resolve());
+          waiters = [];
+        }
       });
     },
     cancelAll() {
@@ -51,11 +55,12 @@ export function createCancelablePromiseList<
     },
     wait(timeout) {
       // Older promises are superseded by the latest one and may never settle
-      // (e.g., debounced sources). `finally` also runs when the promise rejects
-      // or is canceled, so this always settles.
+      // (e.g., debounced sources), so waiters are settled by the latest promise,
+      // including one added after the wait started. `finally` also runs when the
+      // promise rejects or is canceled, so this always settles.
       const settled = new Promise<void>((resolve) => {
         if (latest && list.includes(latest)) {
-          latest.finally(resolve).catch(noop);
+          waiters.push(resolve);
         } else {
           resolve();
         }

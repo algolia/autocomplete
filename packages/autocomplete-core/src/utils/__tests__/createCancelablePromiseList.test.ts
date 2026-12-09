@@ -1,6 +1,7 @@
 import { noop } from '@algolia/autocomplete-shared';
 
 import { createCancelablePromise, createCancelablePromiseList } from '..';
+import { runAllMicroTasks } from '../../../../../test/utils';
 
 describe('createCancelablePromiseList', () => {
   test('adds cancelable promises to the list', () => {
@@ -108,6 +109,37 @@ describe('createCancelablePromiseList', () => {
     cancelablePromiseList.add(createCancelablePromise.resolve());
 
     await expect(cancelablePromiseList.wait()).resolves.toBeUndefined();
+  });
+
+  test('waits for the latest promise added after the wait started', async () => {
+    const cancelablePromiseList = createCancelablePromiseList();
+    const onWaitSettled = jest.fn();
+    let resolveOlder: () => void;
+    let resolveLatest: () => void;
+
+    // A superseded promise that never settles (e.g., a debounced source).
+    cancelablePromiseList.add(createCancelablePromise(noop));
+    cancelablePromiseList.wait().then(onWaitSettled);
+    cancelablePromiseList.add(
+      createCancelablePromise<void>((resolve) => {
+        resolveOlder = resolve;
+      })
+    );
+    cancelablePromiseList.add(
+      createCancelablePromise<void>((resolve) => {
+        resolveLatest = resolve;
+      })
+    );
+
+    resolveOlder!();
+    await runAllMicroTasks();
+
+    expect(onWaitSettled).not.toHaveBeenCalled();
+
+    resolveLatest!();
+    await runAllMicroTasks();
+
+    expect(onWaitSettled).toHaveBeenCalledTimes(1);
   });
 
   test('waits for a timeout before all promises to resolve', async () => {
