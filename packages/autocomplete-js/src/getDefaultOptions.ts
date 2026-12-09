@@ -194,6 +194,11 @@ export function getDefaultOptions<TItem extends BaseItem>(
       ...core,
       id: core.id ?? generateAutocompleteId(),
       environment,
+      // Named explicitly: left to infer, TypeScript 5.9 emits the rest
+      // property's type as `AutocompleteOptions<TItem_1>["insights"]`, renaming
+      // the type parameter without declaring it, and the published declaration
+      // no longer compiles. Pinning the indexed access keeps `TItem`.
+      insights: core.insights as AutocompleteOptions<TItem>['insights'],
     },
   };
 }

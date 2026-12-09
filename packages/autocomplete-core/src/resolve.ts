@@ -109,7 +109,9 @@ export function resolve<TItem extends BaseItem>(
     | RequestDescriptionPreResolved<TItem>
     | RequestDescriptionPreResolvedCustom<TItem>
   >
-) {
+): Promise<
+  Array<RequestDescriptionPreResolvedCustom<TItem> | ExecuteResponse<TItem>[0]>
+> {
   const packed = items.reduce<
     Array<RequestDescriptionPreResolvedCustom<TItem> | PackedDescription<TItem>>
   >((acc, current) => {
