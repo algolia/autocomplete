@@ -250,9 +250,11 @@ body {
           color: rgba(var(--aa-muted-color-rgb), var(--aa-muted-color-alpha));
           opacity: 1;
         }
-        // Focus is set and styled on the parent, it isn't necessary here
+        // Focus is set and styled on the parent, it isn't necessary here.
+        // This rule used to also say `border-color: none`, which no browser
+        // applies: `none` is not a colour, so the declaration was dropped at
+        // parse time. `border: 0` above already leaves nothing to colour.
         &:focus {
-          border-color: none;
           box-shadow: none;
           outline: none;
         }
