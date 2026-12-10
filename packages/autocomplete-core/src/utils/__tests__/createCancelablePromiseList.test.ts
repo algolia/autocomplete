@@ -1,6 +1,7 @@
 import { noop } from '@algolia/autocomplete-shared';
 
 import { createCancelablePromise, createCancelablePromiseList } from '..';
+import { runAllMicroTasks } from '../../../../../test/utils';
 
 describe('createCancelablePromiseList', () => {
   test('adds cancelable promises to the list', () => {
@@ -88,6 +89,57 @@ describe('createCancelablePromiseList', () => {
     await cancelablePromiseList.wait();
 
     expect(cancelablePromiseList.isEmpty()).toBe(true);
+  });
+
+  test('waits for the latest promise to settle even if it rejects, is canceled or older promises never settle', async () => {
+    const cancelablePromiseList = createCancelablePromiseList();
+
+    cancelablePromiseList.add(createCancelablePromise.reject()).catch(noop);
+
+    await expect(cancelablePromiseList.wait()).resolves.toBeUndefined();
+
+    cancelablePromiseList.add(createCancelablePromise(noop));
+    const waitPromise = cancelablePromiseList.wait();
+    cancelablePromiseList.cancelAll();
+
+    await expect(waitPromise).resolves.toBeUndefined();
+
+    // A superseded promise that never settles (e.g., a debounced source).
+    cancelablePromiseList.add(createCancelablePromise(noop));
+    cancelablePromiseList.add(createCancelablePromise.resolve());
+
+    await expect(cancelablePromiseList.wait()).resolves.toBeUndefined();
+  });
+
+  test('waits for the latest promise added after the wait started', async () => {
+    const cancelablePromiseList = createCancelablePromiseList();
+    const onWaitSettled = jest.fn();
+    let resolveOlder: () => void;
+    let resolveLatest: () => void;
+
+    // A superseded promise that never settles (e.g., a debounced source).
+    cancelablePromiseList.add(createCancelablePromise(noop));
+    cancelablePromiseList.wait().then(onWaitSettled);
+    cancelablePromiseList.add(
+      createCancelablePromise<void>((resolve) => {
+        resolveOlder = resolve;
+      })
+    );
+    cancelablePromiseList.add(
+      createCancelablePromise<void>((resolve) => {
+        resolveLatest = resolve;
+      })
+    );
+
+    resolveOlder!();
+    await runAllMicroTasks();
+
+    expect(onWaitSettled).not.toHaveBeenCalled();
+
+    resolveLatest!();
+    await runAllMicroTasks();
+
+    expect(onWaitSettled).toHaveBeenCalledTimes(1);
   });
 
   test('waits for a timeout before all promises to resolve', async () => {
