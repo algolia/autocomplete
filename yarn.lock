@@ -13461,19 +13461,19 @@ shellwords@^0.1.1:
   resolved "https://registry.yarnpkg.com/shellwords/-/shellwords-0.1.1.tgz#d6b9181c1a48d397324c84871efbcfc73fc0654b"
   integrity sha512-vFwSUfQvqybiICwZY5+DAWIPLKsWO31Q91JSKl3UYv+K5c2QRPzn0qzec6QPu1Qc9eHYItiP3NdJqNVqetYAww==
 
-shipjs-lib@0.28.2:
-  version "0.28.2"
-  resolved "https://registry.yarnpkg.com/shipjs-lib/-/shipjs-lib-0.28.2.tgz#073fb2d6e40e993dcb05c2237a3736b0ba564a2b"
-  integrity sha512-7jBXk7QgqNw1TUGynoHQVWETG8Uo6Jq17SOUsQa2Z7rTFPzkPoVHUojyhyjvR3NKLbtEugnw4d0e8SJivUOXJg==
+shipjs-lib@0.28.4:
+  version "0.28.4"
+  resolved "https://registry.yarnpkg.com/shipjs-lib/-/shipjs-lib-0.28.4.tgz#3d7d79cdc09facc27f9c433e72abd26e8c3e6841"
+  integrity sha512-qUjNejKmBonxPUd4mu4tvcbqE0NSPeQyIkLLgqIyB2ExJX0LxX4rOTqEOu23HP48q8n31r+4LAym1KGzCFn3wQ==
   dependencies:
     deepmerge "^4.2.2"
     execa "^9.6.1"
     semver "7.7.1"
 
-shipjs@0.28.2:
-  version "0.28.2"
-  resolved "https://registry.yarnpkg.com/shipjs/-/shipjs-0.28.2.tgz#bbb2f18cd3fd020bcfd39cbaecb0cf618331577b"
-  integrity sha512-OiPMfOfPFF43kuciBCsH6GoF5TVRc0OFN8I0EUz/zUt3eiMz8pPIHa7l5dG9ueBmSaSNP4gTE/DYg56LP6JYyw==
+shipjs@0.28.4:
+  version "0.28.4"
+  resolved "https://registry.yarnpkg.com/shipjs/-/shipjs-0.28.4.tgz#cb402363b5c3d945e413930123ff8247c44e7efb"
+  integrity sha512-DV6N+J3KgtRbTM6qHgweZz1ne73wcGhRZQGCrDDxgNE2UB8vxjqEQ3MyYY8axExkZN9YC9Vut+g2+EGINggZyA==
   dependencies:
     "@octokit/rest" "^21.1.1"
     "@slack/webhook" "^7.0.4"
@@ -13493,7 +13493,7 @@ shipjs@0.28.2:
     prettier "^3.5.3"
     serialize-javascript "^6.0.2"
     shell-quote "^1.8.2"
-    shipjs-lib "0.28.2"
+    shipjs-lib "0.28.4"
     temp-write "^6.0.0"
     tempfile "^5.0.0"
 
