@@ -11,7 +11,7 @@ import { search as defaultSearch, SearchParams } from './search';
 import { Highlighted, RecentSearchesItem } from './types';
 
 export type CreateRecentSearchesLocalStorageOptions<
-  TItem extends RecentSearchesItem
+  TItem extends RecentSearchesItem,
 > = {
   /**
    * A local storage key to identify where to save and retrieve the recent searches.
@@ -54,7 +54,7 @@ type LocalStorageRecentSearchesPluginOptions<TItem extends RecentSearchesItem> =
     CreateRecentSearchesLocalStorageOptions<TItem>;
 
 export function createLocalStorageRecentSearchesPlugin<
-  TItem extends RecentSearchesItem
+  TItem extends RecentSearchesItem,
 >(
   options: LocalStorageRecentSearchesPluginOptions<TItem>
 ): AutocompletePlugin<TItem, RecentSearchesPluginData<TItem>> {

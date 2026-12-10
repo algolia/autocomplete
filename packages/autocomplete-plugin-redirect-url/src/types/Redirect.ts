@@ -25,8 +25,7 @@ export type OnRedirectOptions<TItem extends RedirectUrlItem> = {
 };
 
 export type TransformResponseParams<TItem> =
-  | SearchResponse<TItem>
-  | SearchForFacetValuesResponse;
+  SearchResponse<TItem> | SearchForFacetValuesResponse;
 
 export type CreateRedirectUrlPluginParams<TItem extends BaseItem> = {
   /**

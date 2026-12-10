@@ -1,4 +1,7 @@
-import { parseAlgoliaHitReverseHighlight } from '@algolia/autocomplete-preset-algolia';
+import {
+  HighlightedHit,
+  parseAlgoliaHitReverseHighlight,
+} from '@algolia/autocomplete-preset-algolia';
 
 import { AutocompleteRenderer, HighlightHitParams, VNode } from '../types';
 
@@ -14,8 +17,9 @@ export function createReverseHighlightComponent({
     return createElement(
       Fragment,
       {},
-      parseAlgoliaHitReverseHighlight<THit>({
-        hit,
+      // Type-only widening of the hit: see Highlight.ts.
+      parseAlgoliaHitReverseHighlight<THit & HighlightedHit<unknown>>({
+        hit: hit as THit & HighlightedHit<unknown>,
         attribute,
       }).map((x, index) =>
         x.isHighlighted

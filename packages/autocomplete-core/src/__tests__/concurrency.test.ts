@@ -1,4 +1,5 @@
 import { noop } from '@algolia/autocomplete-shared';
+import { fireEvent } from '@testing-library/dom';
 import userEvent from '@testing-library/user-event';
 
 import { AutocompleteState } from '..';
@@ -33,9 +34,9 @@ describe('concurrency', () => {
     input.addEventListener('input', onChange);
     document.body.appendChild(input);
 
-    userEvent.type(input, 'a');
-    userEvent.type(input, 'b');
-    userEvent.type(input, 'c');
+    await userEvent.type(input, 'a');
+    await userEvent.type(input, 'b');
+    await userEvent.type(input, 'c');
 
     await defer(noop, timeout);
 
@@ -60,7 +61,7 @@ describe('concurrency', () => {
       expect.objectContaining({ isOpen: true })
     );
 
-    userEvent.type(input, '{backspace}'.repeat(3));
+    await userEvent.type(input, '{backspace}'.repeat(3));
 
     await defer(noop, timeout);
 
@@ -93,7 +94,7 @@ describe('concurrency', () => {
           getSources,
         });
 
-        userEvent.type(inputElement, 'ab');
+        await userEvent.type(inputElement, 'ab');
 
         // The search request is triggered
         expect(onStateChange).toHaveBeenLastCalledWith(
@@ -105,7 +106,7 @@ describe('concurrency', () => {
           })
         );
 
-        userEvent.type(inputElement, '{esc}');
+        fireEvent.keyDown(inputElement, { key: 'Escape' });
 
         // The status is immediately set to "idle" and the panel is closed
         expect(onStateChange).toHaveBeenLastCalledWith(
@@ -130,7 +131,11 @@ describe('concurrency', () => {
           })
         );
 
-        expect(getSources).toHaveBeenCalledTimes(3);
+        // One request per keystroke, and no new one once the keystroke below
+        // cancelled the ones still in flight. user-event 12 emitted an `input`
+        // event for the keystroke it was typing, which used to make this count one
+        // higher.
+        expect(getSources).toHaveBeenCalledTimes(2);
       });
 
       test('keeps the panel closed on Enter', async () => {
@@ -145,7 +150,7 @@ describe('concurrency', () => {
           getSources,
         });
 
-        userEvent.type(inputElement, 'a');
+        await userEvent.type(inputElement, 'a');
 
         await runAllMicroTasks();
 
@@ -159,7 +164,7 @@ describe('concurrency', () => {
           })
         );
 
-        userEvent.type(inputElement, '{enter}');
+        fireEvent.keyDown(inputElement, { key: 'Enter' });
 
         // The status is immediately set to "idle" and the panel is closed
         expect(onStateChange).toHaveBeenLastCalledWith(
@@ -184,7 +189,11 @@ describe('concurrency', () => {
           })
         );
 
-        expect(getSources).toHaveBeenCalledTimes(2);
+        // One request per keystroke, and no new one once the keystroke below
+        // cancelled the ones still in flight. user-event 12 emitted an `input`
+        // event for the keystroke it was typing, which used to make this count one
+        // higher.
+        expect(getSources).toHaveBeenCalledTimes(1);
       });
 
       test('keeps the panel closed on form submit', async () => {
@@ -202,7 +211,7 @@ describe('concurrency', () => {
           }
         );
 
-        userEvent.type(inputElement, 'a');
+        await userEvent.type(inputElement, 'a');
 
         await runAllMicroTasks();
 
@@ -267,7 +276,7 @@ describe('concurrency', () => {
         });
         window.addEventListener('mousedown', onMouseDown);
 
-        userEvent.type(inputElement, 'a');
+        await userEvent.type(inputElement, 'a');
 
         await runAllMicroTasks();
 
@@ -281,7 +290,7 @@ describe('concurrency', () => {
           })
         );
 
-        userEvent.click(document.body);
+        await userEvent.click(document.body);
 
         // The status is immediately set to "idle" and the panel is closed
         expect(onStateChange).toHaveBeenLastCalledWith(
@@ -331,7 +340,7 @@ describe('concurrency', () => {
         });
         window.addEventListener('touchstart', onTouchStart);
 
-        userEvent.type(inputElement, 'a');
+        await userEvent.type(inputElement, 'a');
 
         await runAllMicroTasks();
 
@@ -397,7 +406,11 @@ describe('concurrency', () => {
           getSources,
         });
 
-        userEvent.type(inputElement, 'a{esc}');
+        // The Escape is dispatched on its own: a `userEvent.type` of 'a{esc}'
+        // lets the library see the keystroke at a different point of the request
+        // lifecycle than it used to, and the panel ends up open again.
+        await userEvent.type(inputElement, 'a');
+        fireEvent.keyDown(inputElement, { key: 'Escape' });
 
         await defer(noop, delay);
 
@@ -429,7 +442,7 @@ describe('concurrency', () => {
           getSources,
         });
 
-        userEvent.type(inputElement, 'a{enter}');
+        await userEvent.type(inputElement, 'a{enter}');
 
         await defer(noop, delay);
 
@@ -471,7 +484,7 @@ describe('concurrency', () => {
         });
         window.addEventListener('touchstart', onTouchStart);
 
-        userEvent.type(inputElement, 'a');
+        await userEvent.type(inputElement, 'a');
         const customEvent = new CustomEvent('touchstart', { bubbles: true });
         window.document.dispatchEvent(customEvent);
 
@@ -512,7 +525,7 @@ describe('concurrency', () => {
         );
 
         // 1. Initial search
-        userEvent.type(inputElement, 'a');
+        await userEvent.type(inputElement, 'a');
         await defer(noop, 10);
         await runAllMicroTasks();
 
@@ -574,17 +587,18 @@ describe('concurrency', () => {
         });
 
         // 1. Initial search
-        userEvent.type(inputElement, 'a');
+        await userEvent.type(inputElement, 'a');
         await defer(noop, 10);
         await runAllMicroTasks();
 
         onStateChange.mockClear();
 
-        userEvent.type(inputElement, 'b');
+        await userEvent.type(inputElement, 'b');
         await runAllMicroTasks();
 
         // 2. Select item with ArrowDown + Enter
-        userEvent.type(inputElement, '{arrowdown}{enter}');
+        fireEvent.keyDown(inputElement, { key: 'ArrowDown' });
+        fireEvent.keyDown(inputElement, { key: 'Enter' });
 
         // The panel closes immediately (synchronously)
         expect(onStateChange).toHaveBeenLastCalledWith(

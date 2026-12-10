@@ -5,8 +5,9 @@ import {
 
 import { AutocompleteOptions } from './';
 
-export interface AutocompleteApi<TItem extends BaseItem>
-  extends AutocompleteCoreScopeApi<TItem> {
+export interface AutocompleteApi<
+  TItem extends BaseItem,
+> extends AutocompleteCoreScopeApi<TItem> {
   /**
    * Updates the Autocomplete experience.
    */

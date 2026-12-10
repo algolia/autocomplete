@@ -13,8 +13,8 @@
     "@algolia/autocomplete-js": "1.19.14",
     "@algolia/autocomplete-plugin-tags": "1.19.14",
     "@algolia/autocomplete-theme-classic": "1.19.14",
-    "@algolia/client-search": "4.16.0",
-    "algoliasearch": "4.16.0",
+    "@algolia/client-search": "4.27.0",
+    "algoliasearch": "4.27.0",
     "preact": "10.13.2",
     "ramda": "0.27.1",
     "search-insights": "^2.15.0"

@@ -1,9 +1,5 @@
 export type VoiceSearchStatus =
-  | 'INITIAL'
-  | 'REQUESTING_PERMISSION'
-  | 'LISTENING'
-  | 'RECOGNIZING'
-  | 'ERROR';
+  'INITIAL' | 'REQUESTING_PERMISSION' | 'LISTENING' | 'RECOGNIZING' | 'ERROR';
 
 type VoiceSearchState = {
   status: VoiceSearchStatus;

@@ -1,8 +1,14 @@
 /** @jsxRuntime classic */
 /** @jsx createElement */
 
+import type { JSX } from 'preact';
+
+// The return type is spelled out because `createElement` here is a parameter, not
+// an import: this file asks for the classic JSX runtime per pragma, so TypeScript
+// cannot see which factory builds the element and infers `any`. Without the
+// annotation, that `any` is what ships in `dist/esm/templates.d.ts`.
 export const defaultTemplates = {
-  item({ createElement, item, state }) {
+  item({ createElement, item, state }): JSX.Element {
     return (
       <div className="aa-ItemWrapper">
         <div className="aa-ItemContent">

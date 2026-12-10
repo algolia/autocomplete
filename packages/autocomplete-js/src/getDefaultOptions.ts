@@ -115,7 +115,15 @@ export function getDefaultOptions<TItem extends BaseItem>(
   warn(
     !renderer ||
       render ||
-      (renderer.Fragment && renderer.createElement && renderer.render),
+      // All three members are typed as required, but a hand-written `renderer` is
+      // a plain object that can omit any of them -- that is what this warning
+      // exists for, and what the `renderer?.` reads below already assume.
+      // TypeScript 5 refuses a condition on a member its own types call always
+      // present, so they are tested through an optional view. The cast erases:
+      // this condition evaluates exactly as it did before the bump.
+      ((renderer as Partial<AutocompleteRenderer>).Fragment &&
+        (renderer as Partial<AutocompleteRenderer>).createElement &&
+        (renderer as Partial<AutocompleteRenderer>).render),
     `You provided an incomplete \`renderer\` (missing: ${[
       !renderer?.createElement && '`renderer.createElement`',
       !renderer?.Fragment && '`renderer.Fragment`',
@@ -141,6 +149,20 @@ export function getDefaultOptions<TItem extends BaseItem>(
     detachedSearchButtonTitle: 'Search',
     detachedModalLabel: 'Search',
     submitButtonTitle: 'Submit',
+  };
+
+  // Left to infer, TypeScript 5.9 emits the rest-destructured `core` in the
+  // published declaration through alias type parameters it renames without
+  // declaring (e.g. `AutocompleteOptions<TItem_1>["insights"]`), and the
+  // declaration no longer compiles. Annotating the assembled object pins
+  // `TItem`. `id` and `environment` are resolved here, so they are present.
+  const coreOptions: Omit<AutocompleteOptions<TItem>, 'container'> & {
+    id: string;
+    environment: Window;
+  } = {
+    ...core,
+    id: core.id ?? generateAutocompleteId(),
+    environment,
   };
 
   return {
@@ -182,10 +204,6 @@ export function getDefaultOptions<TItem extends BaseItem>(
         ...translations,
       },
     },
-    core: {
-      ...core,
-      id: core.id ?? generateAutocompleteId(),
-      environment,
-    },
+    core: coreOptions,
   };
 }

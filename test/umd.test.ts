@@ -1,3 +1,9 @@
+/**
+ * @jest-environment node
+ */
+// This suite builds its own jsdom instance per bundle, so it has no use for the
+// ambient DOM environment -- and needs the Node one for what jsdom itself imports
+// at require time (`TextEncoder`, which jsdom's environment does not provide).
 import { readFileSync } from 'fs';
 import { resolve } from 'path';
 

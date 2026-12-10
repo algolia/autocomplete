@@ -1,9 +1,9 @@
+import { babel } from '@rollup/plugin-babel';
 import json from '@rollup/plugin-json';
 import resolve from '@rollup/plugin-node-resolve';
 import replace from '@rollup/plugin-replace';
-import babel from 'rollup-plugin-babel';
+import terser from '@rollup/plugin-terser';
 import filesize from 'rollup-plugin-filesize';
-import { terser } from 'rollup-plugin-terser';
 
 import { getBundleBanner } from '../getBundleBanner.mjs';
 
@@ -30,13 +30,21 @@ function createRollupConfig({ mode, pkg, config }) {
     },
     plugins: [
       replace({
-        'process.env.NODE_ENV': JSON.stringify(mode),
+        // `preventAssignment` has been the default since v5, but naming it keeps
+        // the intent explicit now that the positional form is gone.
+        preventAssignment: true,
+        values: {
+          'process.env.NODE_ENV': JSON.stringify(mode),
+        },
       }),
       json(),
       resolve({
         extensions,
       }),
       babel({
+        // Required since @rollup/plugin-babel v6; `bundled` is what
+        // rollup-plugin-babel did implicitly.
+        babelHelpers: 'bundled',
         exclude: 'node_modules/**',
         extensions,
         rootMode: 'upward',

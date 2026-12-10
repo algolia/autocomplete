@@ -26,7 +26,7 @@
     "build:clean": "rm -rf ./dist",
     "build:esm": "babel src --root-mode upward --extensions '.ts,.tsx' --out-dir dist/esm --ignore '**/*/__tests__/'",
     "build:types": "tsc -p ./tsconfig.declaration.json --outDir ./dist/esm",
-    "build:umd": "rollup --config",
+    "build:umd": "rollup --config rollup.config.mjs",
     "build:css": "yarn build:css:minified && yarn build:css:unminified",
     "build:css:minified": "MINIFIED=TRUE node ../../scripts/buildCss.mjs src/theme.scss dist/theme.min.css",
     "build:css:unminified": "node ../../scripts/buildCss.mjs src/theme.scss dist/theme.css",

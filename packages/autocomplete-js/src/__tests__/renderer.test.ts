@@ -211,7 +211,7 @@ describe('renderer', () => {
           <div
             class="aa-Panel"
             data-testid="panel"
-            style="top: 0px; left: 0px; right: 0px; max-width: unset;"
+            style="top: 0px; left: 0px; right: 0px; width: unset; max-width: unset;"
           >
             <div
               class="aa-PanelLayout aa-Panel--scrollable"

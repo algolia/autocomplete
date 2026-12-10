@@ -141,9 +141,11 @@ body {
   max-height: 14rem;
   display: grid;
   position: absolute;
-  box-shadow: 0 20px 25px -5px rgba(255, 255, 255, 0.1),
+  box-shadow:
+    0 20px 25px -5px rgba(255, 255, 255, 0.1),
     0 10px 10px -5px rgba(255, 255, 255, 0.04),
-    0 1px 3px 0 rgba(255, 255, 255, 0.1), 0 1px 2px 0 rgba(255, 255, 255, 0.06);
+    0 1px 3px 0 rgba(255, 255, 255, 0.1),
+    0 1px 2px 0 rgba(255, 255, 255, 0.06);
 }
 
 .autocomplete-panel:empty {

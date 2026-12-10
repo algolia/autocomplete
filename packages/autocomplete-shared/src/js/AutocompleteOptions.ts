@@ -16,8 +16,9 @@ import { AutocompleteSource } from './AutocompleteSource';
 import { AutocompleteState } from './AutocompleteState';
 import { AutocompleteTranslations } from './AutocompleteTranslations';
 
-export interface OnStateChangeProps<TItem extends BaseItem>
-  extends AutocompleteScopeApi<TItem> {
+export interface OnStateChangeProps<
+  TItem extends BaseItem,
+> extends AutocompleteScopeApi<TItem> {
   /**
    * The current Autocomplete state.
    */
@@ -33,7 +34,8 @@ export type GetSources<TItem extends BaseItem> = (
 ) => MaybePromise<Array<AutocompleteSource<TItem> | boolean | undefined>>;
 
 export interface AutocompleteOptions<TItem extends BaseItem>
-  extends AutocompleteCoreOptions<TItem>,
+  extends
+    AutocompleteCoreOptions<TItem>,
     Partial<AutocompletePropGetters<TItem>> {
   /**
    * The container for the Autocomplete search box.

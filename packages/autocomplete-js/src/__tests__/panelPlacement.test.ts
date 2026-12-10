@@ -27,10 +27,14 @@ describe('panelPlacement', () => {
   });
 
   beforeAll(() => {
+    // `configurable` has to be stated: a descriptor left to its defaults makes
+    // the property non-configurable, and the `afterAll` of this file -- which
+    // puts the value back -- then throws on the way out.
     Object.defineProperty(document.documentElement, 'clientWidth', {
       get() {
         return 1920;
       },
+      configurable: true,
     });
     Object.defineProperty(document.documentElement, 'clientHeight', {
       writable: true,
@@ -78,9 +82,8 @@ describe('panelPlacement', () => {
           top: '24px', // TOP + HEIGHT + SCROLL
           left: '11px', // LEFT
           right: '1890px', // CLIENT_WIDTH - (LEFT + WIDTH)
-          width: 'unset',
-          'max-width': 'unset',
         });
+        expectPanelWidthUnset(document.querySelector('.aa-Panel'));
       });
     });
 
@@ -106,9 +109,8 @@ describe('panelPlacement', () => {
           top: '124px', // TOP + HEIGHT + SCROLL
           left: '11px', // LEFT
           right: '1890px', // CLIENT_WIDTH - (LEFT + WIDTH)
-          width: 'unset',
-          'max-width': 'unset',
         });
+        expectPanelWidthUnset(document.querySelector('.aa-Panel'));
       });
     });
   });
@@ -234,9 +236,8 @@ describe('panelPlacement', () => {
           top: '24px', // TOP + HEIGHT + SCROLL
           left: 0,
           right: 0,
-          width: 'unset',
-          'max-width': 'unset',
         });
+        expectPanelWidthUnset(document.querySelector('.aa-Panel'));
       });
     });
 
@@ -262,9 +263,8 @@ describe('panelPlacement', () => {
           top: '124px', // TOP + HEIGHT + SCROLL
           left: 0,
           right: 0,
-          width: 'unset',
-          'max-width': 'unset',
         });
+        expectPanelWidthUnset(document.querySelector('.aa-Panel'));
       });
     });
   });
@@ -288,25 +288,19 @@ describe('panelPlacement', () => {
         top: '24px', // TOP + HEIGHT + SCROLL
         left: '11px', // LEFT
         right: '1890px', // CLIENT_WIDTH - (LEFT + WIDTH)
-        width: 'unset',
-        'max-width': 'unset',
       });
+      expectPanelWidthUnset(document.querySelector('.aa-Panel'));
     });
   });
 
-  // eslint-disable-next-line jest/no-done-callback
-  test('throws an error if an invalid value is used', async (done) => {
-    window.addEventListener(
-      'error',
-      (error) => {
-        error.preventDefault();
-        expect(error.message).toEqual(
-          '[Autocomplete] The `panelPlacement` value "invalid" is not valid.'
-        );
-        done();
-      },
-      { once: true }
-    );
+  test('throws an error if an invalid value is used', async () => {
+    // Jest 30 rejects a test that both takes `done` and returns a promise, and the
+    // callback was only ever a signal that the listener ran: the assertions below
+    // say that themselves now.
+    const onError = jest.fn((error: ErrorEvent) => {
+      error.preventDefault();
+    });
+    window.addEventListener('error', onError, { once: true });
 
     autocomplete({
       container,
@@ -318,8 +312,26 @@ describe('panelPlacement', () => {
     });
 
     await waitFor(() => {
-      expect(document.querySelector('.aa-Panel')).toHaveStyle({});
+      expect(document.querySelector('.aa-Panel')).toBeInTheDocument();
     });
+
+    // The placement runs in a frame, so the error arrives asynchronously: the
+    // `done` callback used to be what kept the test alive until it did, and the
+    // wait has to be said out loud now.
+    await waitFor(() => {
+      expect(onError).toHaveBeenCalledTimes(1);
+    });
+
+    expect(onError.mock.calls[0][0].message).toEqual(
+      '[Autocomplete] The `panelPlacement` value "invalid" is not valid.'
+    );
+
+    // The panel is left without a position, which is the point of this test, but
+    // jest-dom 8 fails a `toHaveStyle` call that has nothing to compare, so the
+    // empty declaration is checked directly.
+    expect(
+      (document.querySelector('.aa-Panel') as HTMLElement).style.cssText
+    ).toBe('');
   });
 
   test('default value keeps the panel positioned after scrolling', async () => {
@@ -343,9 +355,16 @@ describe('panelPlacement', () => {
         top: '124px', // TOP + HEIGHT + SCROLL
         left: '11px', // LEFT
         right: '1890px', // CLIENT_WIDTH - (LEFT + WIDTH)
-        width: 'unset',
-        'max-width': 'unset',
       });
+      expectPanelWidthUnset(document.querySelector('.aa-Panel'));
     });
   });
 });
+
+// jsdom's `getComputedStyle` resolves a declared `unset` to nothing, and jest-dom 8
+// compares computed values only, so the two keywords the panel placement writes are
+// read off the style declaration instead of through `toHaveStyle`.
+function expectPanelWidthUnset(panel: Element | null) {
+  expect((panel as HTMLElement).style.width).toBe('unset');
+  expect((panel as HTMLElement).style.maxWidth).toBe('unset');
+}

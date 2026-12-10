@@ -17,7 +17,7 @@ import {
 } from './types';
 
 export type CreateQuerySuggestionsPluginParams<
-  TItem extends QuerySuggestionsHit
+  TItem extends QuerySuggestionsHit,
 > = {
   /**
    * The initialized Algolia search client.
@@ -79,7 +79,7 @@ export type CreateQuerySuggestionsPluginParams<
 };
 
 export function createQuerySuggestionsPlugin<
-  TItem extends AutocompleteQuerySuggestionsHit
+  TItem extends AutocompleteQuerySuggestionsHit,
 >(
   options: CreateQuerySuggestionsPluginParams<TItem>
 ): AutocompletePlugin<TItem, undefined> {

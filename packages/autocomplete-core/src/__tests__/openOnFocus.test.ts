@@ -132,7 +132,7 @@ describe('openOnFocus', () => {
       })
     );
 
-    userEvent.type(inputElement, 'a{backspace}');
+    await userEvent.type(inputElement, 'a{backspace}');
     await runAllMicroTasks();
 
     expect(onStateChange).toHaveBeenLastCalledWith(

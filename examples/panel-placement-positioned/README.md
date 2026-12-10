@@ -1,8 +1,6 @@
 # Autocomplete panel placement in positioned container example
 
-This example shows how to use Autocomplete's [`panelPlacement` parameter](https://www.algolia.com/doc/ui-libraries/autocomplete/api-reference/autocomplete-js/autocomplete/#param-panelplacement)
-within a positioned container.
-
+This example shows how to use Autocomplete's [`panelPlacement` parameter](https://www.algolia.com/doc/ui-libraries/autocomplete/api-reference/autocomplete-js/autocomplete/#param-panelplacement) within a positioned container.
 
 <p align="center"><img src="capture.jpg?raw=true" alt="A capture of the Autocomplete placement demo" /></p>
 

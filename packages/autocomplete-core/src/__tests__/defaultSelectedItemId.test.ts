@@ -1,9 +1,11 @@
+import { fireEvent } from '@testing-library/dom';
 import userEvent from '@testing-library/user-event';
 
+import { createCollection } from '../../../../test/utils';
 import { createAutocomplete } from '../createAutocomplete';
 
 describe('defaultActiveItemId', () => {
-  test('selects unset defaultActiveItemId on open (onInput)', () => {
+  test('selects unset defaultActiveItemId on open (onInput)', async () => {
     const onStateChange = jest.fn();
     const autocomplete = createAutocomplete({
       openOnFocus: true,
@@ -15,7 +17,7 @@ describe('defaultActiveItemId', () => {
     inputElement.addEventListener('blur', inputProps.onBlur);
     document.body.appendChild(inputElement);
 
-    userEvent.type(inputElement, 'a');
+    await userEvent.type(inputElement, 'a');
 
     expect(onStateChange).toHaveBeenLastCalledWith(
       expect.objectContaining({
@@ -108,15 +110,24 @@ describe('defaultActiveItemId', () => {
       defaultActiveItemId: 0,
       initialState: {
         activeItemId: 1,
+        isOpen: true,
+        collections: [
+          createCollection({ items: [{ label: '1' }, { label: '2' }] }),
+        ],
       },
     });
     const inputElement = document.createElement('input');
     const inputProps = getInputProps({ inputElement });
     inputElement.addEventListener('focus', inputProps.onFocus);
     inputElement.addEventListener('input', inputProps.onChange);
+    // The keystroke only reaches the library through its own handler, and the
+    // reducer can only wrap around items it is given: user-event 12 focused the
+    // field on its way to typing, and the focus -- not the arrow key -- is what
+    // used to move the active item here.
+    inputElement.addEventListener('keydown', inputProps.onKeyDown);
     document.body.appendChild(inputElement);
 
-    userEvent.type(inputElement, '{arrowdown}');
+    fireEvent.keyDown(inputElement, { key: 'ArrowDown' });
 
     expect(onStateChange).toHaveBeenLastCalledWith(
       expect.objectContaining({
@@ -135,15 +146,24 @@ describe('defaultActiveItemId', () => {
       defaultActiveItemId: 0,
       initialState: {
         activeItemId: 1,
+        isOpen: true,
+        collections: [
+          createCollection({ items: [{ label: '1' }, { label: '2' }] }),
+        ],
       },
     });
     const inputElement = document.createElement('input');
     const inputProps = getInputProps({ inputElement });
     inputElement.addEventListener('focus', inputProps.onFocus);
     inputElement.addEventListener('input', inputProps.onChange);
+    // The keystroke only reaches the library through its own handler, and the
+    // reducer can only wrap around items it is given: user-event 12 focused the
+    // field on its way to typing, and the focus -- not the arrow key -- is what
+    // used to move the active item here.
+    inputElement.addEventListener('keydown', inputProps.onKeyDown);
     document.body.appendChild(inputElement);
 
-    userEvent.type(inputElement, '{arrowup}');
+    fireEvent.keyDown(inputElement, { key: 'ArrowUp' });
 
     expect(onStateChange).toHaveBeenLastCalledWith(
       expect.objectContaining({

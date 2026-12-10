@@ -5,9 +5,9 @@
 body {
   background-color: rgb(244, 244, 249);
   color: rgb(65, 65, 65);
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu',
+    'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   margin: 0;
@@ -21,7 +21,8 @@ a {
 
 .header {
   background: rgb(252 252 255 / 92%);
-  box-shadow: 0 0 0 1px rgba(35, 38, 59, 0.05),
+  box-shadow:
+    0 0 0 1px rgba(35, 38, 59, 0.05),
     0 1px 3px 0 rgba(35, 38, 59, 0.15);
   padding: 0.5rem 0;
   position: fixed;

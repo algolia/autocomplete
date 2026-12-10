@@ -23,7 +23,7 @@ type RecentlyViewedRecord = {
 };
 
 type CreateLocalStorageRecentlyViewedItemsParams<
-  TItem extends RecentlyViewedRecord
+  TItem extends RecentlyViewedRecord,
 > = {
   key: string;
   limit?: number;
@@ -42,7 +42,7 @@ type RecentlyViewedItemsPluginData<TItem extends RecentlyViewedRecord> = {
 };
 
 export function createLocalStorageRecentlyViewedItems<
-  TItem extends RecentlyViewedRecord
+  TItem extends RecentlyViewedRecord,
 >(
   params: CreateLocalStorageRecentlyViewedItemsParams<TItem>
 ): AutocompletePlugin<TItem, RecentlyViewedItemsPluginData<TItem>> {

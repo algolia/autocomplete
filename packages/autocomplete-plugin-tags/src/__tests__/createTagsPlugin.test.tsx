@@ -61,7 +61,7 @@ describe('createTagsPlugin', () => {
           .getAllByRole('option')
           .map((option) => option.children)
       ).toMatchInlineSnapshot(`
-        Array [
+        [
           HTMLCollection [
             <div
               class="aa-TagsPlugin-Tag"
@@ -255,7 +255,7 @@ describe('createTagsPlugin', () => {
       ).toBeInTheDocument();
     });
 
-    userEvent.click(
+    await userEvent.click(
       within(panelContainer).getByRole('button', {
         name: 'Suggestion: Samsung Galaxy S',
       })
@@ -269,7 +269,7 @@ describe('createTagsPlugin', () => {
       ).toBeInTheDocument();
     });
 
-    userEvent.click(
+    await userEvent.click(
       within(panelContainer).getByRole('button', { name: 'Clear all' })
     );
 
@@ -444,7 +444,7 @@ describe('createTagsPlugin', () => {
       ).toBeInTheDocument();
     });
 
-    userEvent.click(
+    await userEvent.click(
       within(
         panelContainer.querySelector('[data-autocomplete-source-id="filters"]')
       ).getByRole('option', { name: 'iPhone 12' })
@@ -462,7 +462,7 @@ describe('createTagsPlugin', () => {
       ).toEqual(['Filter: iPhone 12']);
     });
 
-    userEvent.click(
+    await userEvent.click(
       within(
         panelContainer.querySelector(
           '[data-autocomplete-source-id="tagsPlugin"]'
