@@ -109,6 +109,26 @@ describe('createLocalStorageRecentSearchesPlugin', () => {
     ]);
   });
 
+  test('replaces a saved query when its casing differs', () => {
+    const recentSearchesPlugin = createLocalStorageRecentSearchesPlugin({
+      key: 'autocomplete',
+    });
+
+    recentSearchesPlugin.data!.addItem({ id: 'Vscan', label: 'Vscan' });
+    recentSearchesPlugin.data!.addItem({ id: 'vscan', label: 'vscan' });
+
+    expect(
+      JSON.parse(
+        localStorage.getItem('AUTOCOMPLETE_RECENT_SEARCHES:autocomplete')
+      )
+    ).toEqual([
+      {
+        id: 'vscan',
+        label: 'vscan',
+      },
+    ]);
+  });
+
   test('limits the number of recent searches to display by default', async () => {
     expect(recentSearches).toHaveLength(6);
 

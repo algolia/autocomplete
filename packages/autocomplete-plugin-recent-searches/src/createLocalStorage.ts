@@ -15,7 +15,12 @@ export function createLocalStorage<TItem extends HistoryItem>({
 
   return {
     onAdd(item) {
-      storage.setItem([item, ...storage.getItem()]);
+      storage.setItem([
+        item,
+        ...storage
+          .getItem()
+          .filter((x) => x.id.toLowerCase() !== item.id.toLowerCase()),
+      ]);
     },
     onRemove(id) {
       storage.setItem(storage.getItem().filter((x) => x.id !== id));
