@@ -34,19 +34,9 @@ export const LoadingIcon: AutocompleteElement<
   />
 </circle>`;
 
-  const pauseAnimations = () => {
-    // Wait until the element is in the DOM.
-    if (!element.parentElement) {
-      setTimeout(pauseAnimations, 0);
-      return;
-    }
-
-    element.pauseAnimations();
-  };
-
-  if ('pauseAnimations' in element) {
-    pauseAnimations();
-  }
+  // Pause the animation by default to avoid consuming CPU when the icon is not visible.
+  // It will be resumed when the icon is added to the DOM.
+  element.pauseAnimations?.();
 
   return element;
 };
