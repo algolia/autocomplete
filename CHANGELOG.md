@@ -1,3 +1,10 @@
+## [1.19.15](https://github.com/algolia/autocomplete/compare/v1.19.14...v1.19.15) (2026-12-15)
+
+
+### Bug Fixes
+
+* environment used consistently ([#1397](https://github.com/algolia/autocomplete/issues/1397)) ([c9b45f1](https://github.com/algolia/autocomplete/commit/c9b45f1954f57f9eaded546f94a84515dfa5a445))
+* **recent-searches:** replace queries that differ only by case ([#1399](https://github.com/algolia/autocomplete/issues/1399)) ([5bdc350](https://github.com/algolia/autocomplete/commit/5bdc350a5641b0285ea72e8cd257db29a9d1e7c1))
 ## [1.19.14](https://github.com/algolia/autocomplete/compare/v1.19.13...v1.19.14) (2026-12-08)
 
 
