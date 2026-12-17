@@ -271,9 +271,10 @@ export default [
     // These files are loaded by Node itself, which follows `exports` maps. The
     // import plugin's resolver predates them, so it cannot see into a package
     // that ships only an `exports` field -- postcss-preset-env and
-    // @typescript-eslint/eslint-plugin both report as unresolvable here and
+    // @typescript-eslint/eslint-plugin both report as unresolvable here, and so
+    // do vite 8 and the Vite plugins in the examples' Vite configs, which all
     // resolve fine everywhere else.
-    files: ['*.config.js', '*.config.mjs'],
+    files: ['*.config.js', '*.config.mjs', 'examples/*/vite.config.mjs'],
     rules: {
       'import/no-unresolved': OFF,
     },
