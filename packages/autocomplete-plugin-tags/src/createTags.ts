@@ -15,12 +15,12 @@ type OnTagsChangeListener<TTag extends DefaultTagType = DefaultTagType> = (
 
 type CreateTagsParams<
   TItem extends BaseItem,
-  TTag extends DefaultTagType = DefaultTagType
+  TTag extends DefaultTagType = DefaultTagType,
 > = Pick<CreateTagsPluginParams<TItem, TTag>, 'initialTags'>;
 
 export function createTags<
   TItem extends BaseItem,
-  TTag extends DefaultTagType = DefaultTagType
+  TTag extends DefaultTagType = DefaultTagType,
 >({ initialTags = [] }: CreateTagsParams<TItem, TTag>) {
   const tagsRef = createRef(mapToTags(initialTags));
   const onChangeListeners: Array<OnTagsChangeListener<TTag>> = [];

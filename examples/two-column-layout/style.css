@@ -12,9 +12,9 @@ body {
 
   background-color: #f4f4f9;
   color: #000;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu',
+    'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   padding: 1rem;
@@ -65,7 +65,9 @@ body {
 }
 
 .aa-PanelSection--zoomable .aa-Item {
-  transition: opacity 0.2s ease-out, transform 0.2s ease-out;
+  transition:
+    opacity 0.2s ease-out,
+    transform 0.2s ease-out;
 }
 
 .aa-PanelSection--active .aa-Item {
@@ -87,7 +89,9 @@ body {
   object-fit: cover;
   width: 100%;
   height: auto;
-  transition: transform 1.8s ease-out, opacity 0.2s ease-out;
+  transition:
+    transform 1.8s ease-out,
+    opacity 0.2s ease-out;
   transform-origin: center;
   position: relative;
 }

@@ -628,8 +628,8 @@ See: https://www.algolia.com/doc/ui-libraries/autocomplete/api-reference/autocom
       ).toBeInTheDocument();
     });
 
-    userEvent.click(document.querySelector('.aa-Input')!);
-    userEvent.tab();
+    await userEvent.click(document.querySelector('.aa-Input')!);
+    await userEvent.tab();
 
     await waitFor(() => {
       expect(
@@ -680,8 +680,8 @@ See: https://www.algolia.com/doc/ui-libraries/autocomplete/api-reference/autocom
       ).toBeInTheDocument();
     });
 
-    userEvent.click(document.querySelector('.aa-Input')!);
-    userEvent.tab({ shift: true });
+    await userEvent.click(document.querySelector('.aa-Input')!);
+    await userEvent.tab({ shift: true });
 
     await waitFor(() => {
       expect(

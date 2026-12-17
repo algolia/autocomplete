@@ -17,8 +17,9 @@ import {
   AutocompleteRecentSearchesPluginTranslations,
 } from './types';
 
-export interface RecentSearchesPluginData<TItem extends RecentSearchesItem>
-  extends StorageApi<TItem> {
+export interface RecentSearchesPluginData<
+  TItem extends RecentSearchesItem,
+> extends StorageApi<TItem> {
   /**
    * Optimized [Algolia search parameters](https://www.algolia.com/doc/api-reference/search-api-parameters/). This is useful when using the plugin along with the [Query Suggestions](createQuerySuggestionsPlugin) plugin.
    *

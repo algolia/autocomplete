@@ -214,10 +214,11 @@ jobs:
       - name: Unpack build outputs
         run: tar -xf build-outputs.tar && rm build-outputs.tar
 
-      # Node 22.14.0 bundles npm 10.9.2, and trusted publishing needs 11.5.1
-      # or later. Pinned so that an npm release cannot change a publish.
+      # Node 24.23.0 bundles npm 11.21.3, and trusted publishing needs 11.5.1
+      # or later. Pinned explicitly so that an npm release cannot change a
+      # publish.
       - name: Upgrade npm
-        run: npm install --global npm@11.19.1
+        run: npm install --global npm@11.21.3
 
       - name: Configure git identity
         env:

@@ -5,7 +5,7 @@ import { reverseHighlightedParts } from './reverseHighlightedParts';
 import { SnippetedHit } from './SnippetedHit';
 
 export function parseAlgoliaHitReverseSnippet<
-  THit extends SnippetedHit<unknown>
+  THit extends SnippetedHit<unknown>,
 >(props: ParseAlgoliaHitParams<THit>): ParsedAttribute[] {
   return reverseHighlightedParts(parseAlgoliaHitSnippet<THit>(props));
 }

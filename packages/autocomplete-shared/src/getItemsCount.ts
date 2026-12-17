@@ -1,5 +1,5 @@
 export function getItemsCount<
-  TAutocompleteState extends { collections: any[] }
+  TAutocompleteState extends { collections: any[] },
 >(state: TAutocompleteState) {
   if (state.collections.length === 0) {
     return 0;

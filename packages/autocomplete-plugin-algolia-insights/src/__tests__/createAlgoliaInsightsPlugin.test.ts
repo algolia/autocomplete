@@ -15,6 +15,7 @@ import {
   createSource,
   defer,
   runAllMicroTasks,
+  runAllMicroTasksOnFakeClock,
 } from '../../../../test/utils';
 import { createAlgoliaInsightsPlugin } from '../createAlgoliaInsightsPlugin';
 
@@ -167,7 +168,7 @@ describe('createAlgoliaInsightsPlugin', () => {
       },
     });
 
-    userEvent.type(playground.inputElement, 'a');
+    await userEvent.type(playground.inputElement, 'a');
     await runAllMicroTasks();
 
     expect(searchClient.search).toHaveBeenCalledTimes(1);
@@ -245,7 +246,7 @@ describe('createAlgoliaInsightsPlugin', () => {
         },
       });
 
-      userEvent.type(playground.inputElement, 'a');
+      await userEvent.type(playground.inputElement, 'a');
       await runAllMicroTasks();
 
       expect(searchClient.search).toHaveBeenCalledTimes(1);
@@ -293,7 +294,7 @@ describe('createAlgoliaInsightsPlugin', () => {
         },
       });
 
-      userEvent.type(playground.inputElement, 'a');
+      await userEvent.type(playground.inputElement, 'a');
       await runAllMicroTasks();
 
       expect(searchClient.search).toHaveBeenCalledTimes(1);
@@ -476,7 +477,7 @@ describe('createAlgoliaInsightsPlugin', () => {
 
       inputElement.focus();
 
-      await runAllMicroTasks();
+      await runAllMicroTasksOnFakeClock();
       jest.runAllTimers();
 
       expect(insightsClient).toHaveBeenCalledWith('viewedObjectIDs', {
@@ -537,7 +538,7 @@ describe('createAlgoliaInsightsPlugin', () => {
 
       inputElement.focus();
 
-      await runAllMicroTasks();
+      await runAllMicroTasksOnFakeClock();
       jest.runAllTimers();
 
       expect(insightsClient).toHaveBeenCalledTimes(2);
@@ -611,7 +612,7 @@ describe('createAlgoliaInsightsPlugin', () => {
 
       inputElement.focus();
 
-      await runAllMicroTasks();
+      await runAllMicroTasksOnFakeClock();
       jest.runAllTimers();
 
       expect(insightsClient).toHaveBeenCalledTimes(2);
@@ -664,7 +665,7 @@ describe('createAlgoliaInsightsPlugin', () => {
 
       inputElement.focus();
 
-      await runAllMicroTasks();
+      await runAllMicroTasksOnFakeClock();
       jest.runAllTimers();
 
       expect(insightsClient).toHaveBeenCalledWith('viewedObjectIDs', {
@@ -706,7 +707,7 @@ describe('createAlgoliaInsightsPlugin', () => {
 
       inputElement.focus();
 
-      await runAllMicroTasks();
+      await runAllMicroTasksOnFakeClock();
       jest.runAllTimers();
 
       expect(insightsClient).not.toHaveBeenCalledWith(
@@ -718,6 +719,20 @@ describe('createAlgoliaInsightsPlugin', () => {
     test('debounces calls', async () => {
       const insightsClient = jest.fn();
       const insightsPlugin = createAlgoliaInsightsPlugin({ insightsClient });
+      // user-event 14 made every API a promise and waits a `setTimeout` of at least
+      // `delay` (zero here) between the events it dispatches, so with this
+      // `describe`'s clock stopped the `await` on the calls below never settles.
+      // `advanceTimers` is the hook it offers for fake timers, with
+      // `jest.advanceTimersByTime` as its documented example: it moves only the
+      // zero-delay timers the interaction waits on and leaves the 400ms debounce to
+      // `jest.runAllTimers`. The 12.5 version this used dispatched the whole string
+      // without waiting on a timer, so the calls needed neither the option nor the
+      // `await`.
+      const user = userEvent.setup({
+        advanceTimers(ms) {
+          jest.advanceTimersByTime(ms);
+        },
+      });
 
       const { inputElement } = createPlayground(createAutocomplete, {
         plugins: [insightsPlugin],
@@ -752,16 +767,16 @@ describe('createAlgoliaInsightsPlugin', () => {
       });
 
       inputElement.focus();
-      userEvent.type(inputElement, 'h');
-      userEvent.type(inputElement, 'e');
-      userEvent.type(inputElement, 'l');
+      await user.type(inputElement, 'h');
+      await user.type(inputElement, 'e');
+      await user.type(inputElement, 'l');
 
-      await runAllMicroTasks();
+      await runAllMicroTasksOnFakeClock();
       jest.runAllTimers();
 
-      userEvent.type(inputElement, 'p');
+      await user.type(inputElement, 'p');
 
-      await runAllMicroTasks();
+      await runAllMicroTasksOnFakeClock();
       jest.runAllTimers();
 
       // The first calls triggered with "h", "he" and "hel" were debounced,
@@ -802,7 +817,7 @@ describe('createAlgoliaInsightsPlugin', () => {
 
       inputElement.focus();
 
-      await runAllMicroTasks();
+      await runAllMicroTasksOnFakeClock();
       jest.runAllTimers();
 
       expect(insightsClient).not.toHaveBeenCalledWith(
@@ -830,7 +845,7 @@ describe('createAlgoliaInsightsPlugin', () => {
 
       inputElement.focus();
 
-      await runAllMicroTasks();
+      await runAllMicroTasksOnFakeClock();
       jest.runAllTimers();
 
       expect(insightsClient).not.toHaveBeenCalledWith(
@@ -869,7 +884,7 @@ describe('createAlgoliaInsightsPlugin', () => {
 
       await runAllMicroTasks();
 
-      userEvent.type(inputElement, '{enter}');
+      fireEvent.keyDown(inputElement, { key: 'Enter' });
 
       await runAllMicroTasks();
 
@@ -926,7 +941,8 @@ describe('createAlgoliaInsightsPlugin', () => {
       await runAllMicroTasks();
 
       // select second item
-      userEvent.type(inputElement, '{arrowdown}{enter}');
+      fireEvent.keyDown(inputElement, { key: 'ArrowDown' });
+      fireEvent.keyDown(inputElement, { key: 'Enter' });
 
       await runAllMicroTasks();
 
@@ -977,7 +993,7 @@ describe('createAlgoliaInsightsPlugin', () => {
 
       await runAllMicroTasks();
 
-      userEvent.type(inputElement, '{enter}');
+      fireEvent.keyDown(inputElement, { key: 'Enter' });
 
       await runAllMicroTasks();
 
@@ -1033,7 +1049,7 @@ describe('createAlgoliaInsightsPlugin', () => {
 
       await runAllMicroTasks();
 
-      userEvent.type(inputElement, '{enter}');
+      fireEvent.keyDown(inputElement, { key: 'Enter' });
 
       await runAllMicroTasks();
 
@@ -1083,7 +1099,7 @@ describe('createAlgoliaInsightsPlugin', () => {
 
       await runAllMicroTasks();
 
-      userEvent.type(inputElement, '{enter}');
+      fireEvent.keyDown(inputElement, { key: 'Enter' });
 
       await runAllMicroTasks();
 
@@ -1114,7 +1130,7 @@ describe('createAlgoliaInsightsPlugin', () => {
 
       await runAllMicroTasks();
 
-      userEvent.type(inputElement, '{enter}');
+      fireEvent.keyDown(inputElement, { key: 'Enter' });
 
       await runAllMicroTasks();
 

@@ -1,4 +1,4 @@
-import userEvent from '@testing-library/user-event';
+import { fireEvent } from '@testing-library/dom';
 
 import {
   createCollection,
@@ -10,19 +10,23 @@ import { createAutocomplete } from '../createAutocomplete';
 describe('navigator', () => {
   describe('default navigator', () => {
     let focusNewTab;
+    let openOriginal;
 
     beforeEach(() => {
       focusNewTab = jest.fn();
-      Object.defineProperty(global, 'location', {
-        value: { assign: jest.fn() },
-        configurable: true,
-      });
-      Object.defineProperty(global, 'open', {
-        value: jest.fn(() => ({
-          focus: focusNewTab,
-        })),
-        configurable: true,
-      });
+      // The default navigator reads `location` and `open` off the module-level
+      // `window`, not off the `environment` option. jsdom made `location`
+      // unforgeable -- `location.assign` is a non-configurable own property, so
+      // it can neither be assigned nor shadowed -- but `open` stayed an ordinary
+      // writable property, so that one can still be replaced by a spy.
+      openOriginal = window.open;
+      window.open = jest.fn(() => ({
+        focus: focusNewTab,
+      })) as unknown as typeof window.open;
+    });
+
+    afterEach(() => {
+      window.open = openOriginal;
     });
 
     function setupTestWithUrlItems() {
@@ -46,20 +50,22 @@ describe('navigator', () => {
       const { inputElement } = setupTestWithUrlItems();
 
       inputElement.focus();
-      userEvent.type(inputElement, '{enter}');
+      fireEvent.keyDown(inputElement, { key: 'Enter' });
 
-      expect(global.location.assign).toHaveBeenCalledTimes(1);
-      expect(global.location.assign).toHaveBeenCalledWith('#1');
+      // Every fixture URL is a hash, and jsdom resolves a hash navigation, so
+      // the assertion is on the effect of `location.assign` -- the function
+      // itself cannot be replaced (see the `beforeEach` above).
+      expect(window.location.hash).toBe('#1');
     });
 
     test('open location in new tab on Meta+Enter', () => {
       const { inputElement } = setupTestWithUrlItems();
 
       inputElement.focus();
-      userEvent.type(inputElement, '{meta}{enter}');
+      fireEvent.keyDown(inputElement, { key: 'Enter', metaKey: true });
 
-      expect(global.open).toHaveBeenCalledTimes(1);
-      expect(global.open).toHaveBeenCalledWith('#1', '_blank', 'noopener');
+      expect(window.open).toHaveBeenCalledTimes(1);
+      expect(window.open).toHaveBeenCalledWith('#1', '_blank', 'noopener');
       expect(focusNewTab).toHaveBeenCalledTimes(1);
     });
 
@@ -67,10 +73,10 @@ describe('navigator', () => {
       const { inputElement } = setupTestWithUrlItems();
 
       inputElement.focus();
-      userEvent.type(inputElement, '{ctrl}{enter}');
+      fireEvent.keyDown(inputElement, { key: 'Enter', ctrlKey: true });
 
-      expect(global.open).toHaveBeenCalledTimes(1);
-      expect(global.open).toHaveBeenCalledWith('#1', '_blank', 'noopener');
+      expect(window.open).toHaveBeenCalledTimes(1);
+      expect(window.open).toHaveBeenCalledWith('#1', '_blank', 'noopener');
       expect(focusNewTab).toHaveBeenCalledTimes(1);
     });
 
@@ -78,10 +84,10 @@ describe('navigator', () => {
       const { inputElement } = setupTestWithUrlItems();
 
       inputElement.focus();
-      userEvent.type(inputElement, '{shift}{enter}');
+      fireEvent.keyDown(inputElement, { key: 'Enter', shiftKey: true });
 
-      expect(global.open).toHaveBeenCalledTimes(1);
-      expect(global.open).toHaveBeenCalledWith('#1', '_blank', 'noopener');
+      expect(window.open).toHaveBeenCalledTimes(1);
+      expect(window.open).toHaveBeenCalledWith('#1', '_blank', 'noopener');
       expect(focusNewTab).toHaveBeenCalledTimes(0);
     });
   });
@@ -110,7 +116,7 @@ describe('navigator', () => {
         });
 
         inputElement.focus();
-        userEvent.type(inputElement, '{enter}');
+        fireEvent.keyDown(inputElement, { key: 'Enter' });
 
         expect(navigator.navigate).toHaveBeenCalledTimes(0);
       });
@@ -122,7 +128,7 @@ describe('navigator', () => {
         });
 
         inputElement.focus();
-        userEvent.type(inputElement, '{meta}{enter}');
+        fireEvent.keyDown(inputElement, { key: 'Enter', metaKey: true });
 
         expect(navigator.navigateNewTab).toHaveBeenCalledTimes(0);
       });
@@ -134,7 +140,7 @@ describe('navigator', () => {
         });
 
         inputElement.focus();
-        userEvent.type(inputElement, '{ctrl}{enter}');
+        fireEvent.keyDown(inputElement, { key: 'Enter', ctrlKey: true });
 
         expect(navigator.navigateNewTab).toHaveBeenCalledTimes(0);
       });
@@ -146,7 +152,7 @@ describe('navigator', () => {
         });
 
         inputElement.focus();
-        userEvent.type(inputElement, '{shift}{enter}');
+        fireEvent.keyDown(inputElement, { key: 'Enter', shiftKey: true });
 
         expect(navigator.navigateNewWindow).toHaveBeenCalledTimes(0);
       });
@@ -177,7 +183,7 @@ describe('navigator', () => {
       const { inputElement } = setupCustomNavigatorWithUrlTest({ navigator });
 
       inputElement.focus();
-      userEvent.type(inputElement, '{enter}');
+      fireEvent.keyDown(inputElement, { key: 'Enter' });
 
       expect(navigator.navigate).toHaveBeenCalledTimes(1);
       expect(navigator.navigate).toHaveBeenCalledWith({
@@ -205,7 +211,7 @@ describe('navigator', () => {
       const { inputElement } = setupCustomNavigatorWithUrlTest({ navigator });
 
       inputElement.focus();
-      userEvent.type(inputElement, '{meta}{enter}');
+      fireEvent.keyDown(inputElement, { key: 'Enter', metaKey: true });
 
       expect(navigator.navigateNewTab).toHaveBeenCalledTimes(1);
       expect(navigator.navigateNewTab).toHaveBeenCalledWith({
@@ -233,7 +239,7 @@ describe('navigator', () => {
       const { inputElement } = setupCustomNavigatorWithUrlTest({ navigator });
 
       inputElement.focus();
-      userEvent.type(inputElement, '{ctrl}{enter}');
+      fireEvent.keyDown(inputElement, { key: 'Enter', ctrlKey: true });
 
       expect(navigator.navigateNewTab).toHaveBeenCalledTimes(1);
       expect(navigator.navigateNewTab).toHaveBeenCalledWith({
@@ -261,7 +267,7 @@ describe('navigator', () => {
       const { inputElement } = setupCustomNavigatorWithUrlTest({ navigator });
 
       inputElement.focus();
-      userEvent.type(inputElement, '{shift}{enter}');
+      fireEvent.keyDown(inputElement, { key: 'Enter', shiftKey: true });
 
       expect(navigator.navigateNewWindow).toHaveBeenCalledTimes(1);
       expect(navigator.navigateNewWindow).toHaveBeenCalledWith({

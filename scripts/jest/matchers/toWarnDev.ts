@@ -1,6 +1,9 @@
 /* eslint-disable no-console */
 
-import jestDiff from 'jest-diff';
+// jest-diff used to hand back a single callable default export; it is a named
+// module now. `diff` is the same function the old default pointed at, so the
+// report this matcher prints is unchanged.
+import { diff as jestDiff } from 'jest-diff';
 
 export const toWarnDev: jest.CustomMatcher = (
   callback: () => void,

@@ -25,8 +25,9 @@ import {
   getNativeEvent,
 } from './utils';
 
-interface GetPropGettersOptions<TItem extends BaseItem>
-  extends AutocompleteScopeApi<TItem> {
+interface GetPropGettersOptions<
+  TItem extends BaseItem,
+> extends AutocompleteScopeApi<TItem> {
   store: AutocompleteStore<TItem>;
   props: InternalAutocompleteOptions<TItem>;
 }
@@ -35,7 +36,7 @@ export function getPropGetters<
   TItem extends BaseItem,
   TEvent,
   TMouseEvent,
-  TKeyboardEvent
+  TKeyboardEvent,
 >({ props, refresh, store, ...setters }: GetPropGettersOptions<TItem>) {
   const getEnvironmentProps: GetEnvironmentProps = (providedProps) => {
     const { inputElement, formElement, panelElement, ...rest } = providedProps;

@@ -41,7 +41,7 @@ export type TagsApi<TTag extends DefaultTagType = DefaultTagType> =
 
 export type CreateTagsPluginParams<
   TItem extends BaseItem,
-  TTag extends DefaultTagType
+  TTag extends DefaultTagType,
 > = {
   /**
    * A set of initial tags to pass to the plugin.
@@ -77,7 +77,7 @@ export type CreateTagsPluginParams<
 
 export function createTagsPlugin<
   TItem extends BaseItem,
-  TTag extends DefaultTagType = DefaultTagType
+  TTag extends DefaultTagType = DefaultTagType,
 >(
   options: CreateTagsPluginParams<TItem, TTag> = {}
 ): AutocompletePlugin<Tag<TTag>, TagsPluginData<TTag>> {
@@ -168,7 +168,7 @@ export function createTagsPlugin<
 
 function getOptions<
   TItem extends BaseItem,
-  TTag extends DefaultTagType = DefaultTagType
+  TTag extends DefaultTagType = DefaultTagType,
 >(options: CreateTagsPluginParams<TItem, TTag>) {
   return {
     initialTags: [],

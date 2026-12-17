@@ -20,7 +20,6 @@ const searchClient = createSearchClient({
       createMultiSearchResponse({
         hits: [
           {
-            // eslint-disable-next-line @typescript-eslint/camelcase
             nb_words: 1,
             popularity: 1230,
             query: 'cooktop',
@@ -104,17 +103,20 @@ describe('createRecentSearchesPlugin', () => {
     });
   });
 
-  test('saves the query on select', () => {
+  test('saves the query on select', async () => {
     const storage = createInMemoryStorage();
     const recentSearchesPlugin = createRecentSearchesPlugin({ storage });
 
-    const { inputElement } = createPlayground(createAutocomplete, {
+    const { inputElement, formElement } = createPlayground(createAutocomplete, {
       plugins: [recentSearchesPlugin],
     });
 
     inputElement.focus();
-    userEvent.type(inputElement, 'a');
-    userEvent.type(inputElement, '{enter}');
+    await userEvent.type(inputElement, 'a');
+    // Enter with nothing selected is left to the browser, which submits the form,
+    // and the plugin writes the query from its `onSubmit`. jsdom runs that step
+    // through `requestSubmit` only.
+    formElement.requestSubmit();
 
     expect(storage.getAll()).toEqual([
       {
@@ -129,7 +131,7 @@ describe('createRecentSearchesPlugin', () => {
     ]);
   });
 
-  test('saves the query on submit', () => {
+  test('saves the query on submit', async () => {
     const storage = createInMemoryStorage();
     const recentSearchesPlugin = createRecentSearchesPlugin({ storage });
 
@@ -138,8 +140,11 @@ describe('createRecentSearchesPlugin', () => {
     });
 
     inputElement.focus();
-    userEvent.type(inputElement, 'a');
-    formElement.submit();
+    await userEvent.type(inputElement, 'a');
+    // `HTMLFormElement.submit()` never fires a submit event per spec, and jsdom 26
+    // stopped deviating from that; `requestSubmit()` is the API that does, and the
+    // library's own handler prevents its default the way a page's would.
+    formElement.requestSubmit();
 
     expect(storage.getAll()).toEqual([
       {
@@ -163,7 +168,10 @@ describe('createRecentSearchesPlugin', () => {
     });
 
     inputElement.focus();
-    formElement.submit();
+    // `HTMLFormElement.submit()` never fires a submit event per spec, and jsdom 26
+    // stopped deviating from that; `requestSubmit()` is the API that does, and the
+    // library's own handler prevents its default the way a page's would.
+    formElement.requestSubmit();
 
     expect(storage.getAll()).toEqual([]);
   });
@@ -233,7 +241,7 @@ describe('createRecentSearchesPlugin', () => {
           .getAllByRole('option')
           .map((option) => option.children)
       ).toMatchInlineSnapshot(`
-        Array [
+        [
           HTMLCollection [
             <div
               class="aa-ItemWrapper"
@@ -282,7 +290,7 @@ describe('createRecentSearchesPlugin', () => {
                 </button>
                 <button
                   class="aa-ItemActionButton"
-                  title="Fill query with \\"query\\""
+                  title="Fill query with "query""
                   type="button"
                 >
                   <svg
@@ -344,7 +352,7 @@ describe('createRecentSearchesPlugin', () => {
           .getAllByRole('option')
           .map((option) => option.children)
       ).toMatchInlineSnapshot(`
-        Array [
+        [
           HTMLCollection [
             <div
               class="aa-ItemWrapper"
@@ -393,7 +401,7 @@ describe('createRecentSearchesPlugin', () => {
                 </button>
                 <button
                   class="aa-ItemActionButton"
-                  title="TEST FILL QUERY \\"query\\""
+                  title="TEST FILL QUERY "query""
                   type="button"
                 >
                   <svg
@@ -454,7 +462,7 @@ describe('createRecentSearchesPlugin', () => {
           .getAllByRole('option')
           .map((option) => option.children)
       ).toMatchInlineSnapshot(`
-        Array [
+        [
           HTMLCollection [
             <div
               class="aa-ItemWrapper"
@@ -503,7 +511,7 @@ describe('createRecentSearchesPlugin', () => {
                 </button>
                 <button
                   class="aa-ItemActionButton"
-                  title="Fill query with \\"query\\""
+                  title="Fill query with "query""
                   type="button"
                 >
                   <svg
@@ -576,7 +584,7 @@ describe('createRecentSearchesPlugin', () => {
           .getAllByRole('option')
           .map((option) => option.children)
       ).toMatchInlineSnapshot(`
-        Array [
+        [
           HTMLCollection [
             <span>
               query
@@ -622,7 +630,7 @@ describe('createRecentSearchesPlugin', () => {
       ).toBeInTheDocument();
     });
 
-    userEvent.click(
+    await userEvent.click(
       within(panelContainer).getByRole('button', {
         name: 'Remove this search',
       })
@@ -671,7 +679,7 @@ describe('createRecentSearchesPlugin', () => {
       ).toBeInTheDocument();
     });
 
-    userEvent.click(
+    await userEvent.click(
       within(panelContainer).getByRole('button', {
         name: 'Fill query with "query"',
       })
@@ -709,7 +717,7 @@ describe('createRecentSearchesPlugin', () => {
     });
   });
 
-  test('adjusts search parameters based on existing recent searches', () => {
+  test('adjusts search parameters based on existing recent searches', async () => {
     const recentSearchesPlugin = createRecentSearchesPlugin({
       storage: {
         onAdd: noop,
@@ -733,7 +741,7 @@ describe('createRecentSearchesPlugin', () => {
     });
 
     inputElement.focus();
-    userEvent.type(inputElement, 'a');
+    await userEvent.type(inputElement, 'a');
 
     expect(
       recentSearchesPlugin.data.getAlgoliaSearchParams({
@@ -746,7 +754,7 @@ describe('createRecentSearchesPlugin', () => {
     });
   });
 
-  test('displays at least one recent search', () => {
+  test('displays at least one recent search', async () => {
     const recentSearchesPlugin = createRecentSearchesPlugin({
       storage: {
         onAdd: noop,
@@ -770,7 +778,7 @@ describe('createRecentSearchesPlugin', () => {
     });
 
     inputElement.focus();
-    userEvent.type(inputElement, 'a');
+    await userEvent.type(inputElement, 'a');
 
     expect(
       recentSearchesPlugin.data.getAlgoliaSearchParams({
@@ -806,7 +814,7 @@ describe('createRecentSearchesPlugin', () => {
 
       await runAllMicroTasks();
 
-      userEvent.type(inputElement, '{enter}');
+      fireEvent.keyDown(inputElement, { key: 'Enter' });
 
       await runAllMicroTasks();
 
@@ -851,7 +859,7 @@ describe('createRecentSearchesPlugin', () => {
 
       await runAllMicroTasks();
 
-      userEvent.type(inputElement, '{enter}');
+      fireEvent.keyDown(inputElement, { key: 'Enter' });
 
       await runAllMicroTasks();
 

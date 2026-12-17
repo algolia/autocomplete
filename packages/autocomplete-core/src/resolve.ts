@@ -109,7 +109,9 @@ export function resolve<TItem extends BaseItem>(
     | RequestDescriptionPreResolved<TItem>
     | RequestDescriptionPreResolvedCustom<TItem>
   >
-) {
+): Promise<
+  Array<RequestDescriptionPreResolvedCustom<TItem> | ExecuteResponse<TItem>[0]>
+> {
   const packed = items.reduce<
     Array<RequestDescriptionPreResolvedCustom<TItem> | PackedDescription<TItem>>
   >((acc, current) => {
@@ -188,7 +190,25 @@ export function postResolve<TItem extends BaseItem>(
     );
     const results = matches.map(({ items }) => items);
     const transform = matches[0].transformResponse;
-    const items = transform
+    // Named rather than inferred: `transform` and the raw response items are two
+    // different shapes, and left to itself TypeScript widens the pair to `any[]`
+    // in the declaration file. This is the union the code actually produces, and
+    // everything downstream passes it through a cast anyway.
+    //
+    // The array arm lists both things a matched response can hold in `items`: the
+    // Algolia responses a requester description leaves there, and the plain item
+    // arrays a custom source returns. `results` infers as `any[]`, so nothing
+    // here is checked by the compiler — the declaration file is the contract, and
+    // leaving the item arrays out would understate it for every non-requester
+    // source.
+    const items:
+      | ReturnType<TransformResponse<TItem>>
+      | Array<
+          | SearchForFacetValuesResponse
+          | SearchResponse<TItem>
+          | TItem[]
+          | TItem[][]
+        > = transform
       ? transform(
           mapToAlgoliaResponse(
             results as Array<

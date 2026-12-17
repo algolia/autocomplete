@@ -151,7 +151,7 @@ export function Autocomplete(
   const activeToken = getActiveToken(state.query, cursorPosition);
   const { top, height } = getCaretCoordinates(inputRef.current);
   const inputProps = autocomplete.getInputProps({
-    inputElement: (inputRef.current as unknown) as HTMLInputElement,
+    inputElement: inputRef.current as unknown as HTMLInputElement,
   });
 
   useEffect(() => {
@@ -217,7 +217,7 @@ export function Autocomplete(
         <div className="box-compose">
           <form
             {...autocomplete.getFormProps({
-              inputElement: (inputRef.current as unknown) as HTMLInputElement,
+              inputElement: inputRef.current as unknown as HTMLInputElement,
             })}
             className="box-form"
           >

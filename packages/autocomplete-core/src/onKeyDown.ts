@@ -12,8 +12,9 @@ import {
   getAutocompleteElementId,
 } from './utils';
 
-interface OnKeyDownOptions<TItem extends BaseItem>
-  extends AutocompleteScopeApi<TItem> {
+interface OnKeyDownOptions<
+  TItem extends BaseItem,
+> extends AutocompleteScopeApi<TItem> {
   event: KeyboardEvent;
   props: InternalAutocompleteOptions<TItem>;
   store: AutocompleteStore<TItem>;
@@ -27,7 +28,6 @@ export function onKeyDown<TItem extends BaseItem>({
   ...setters
 }: OnKeyDownOptions<TItem>): void {
   if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
-    // eslint-disable-next-line no-inner-declarations
     function triggerScrollIntoView() {
       const highlightedItem = getActiveItem(store.getState());
 
@@ -44,7 +44,6 @@ export function onKeyDown<TItem extends BaseItem>({
       }
     }
 
-    // eslint-disable-next-line no-inner-declarations
     function triggerOnActive() {
       const highlightedItem = getActiveItem(store.getState());
 

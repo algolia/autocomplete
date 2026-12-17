@@ -26,7 +26,7 @@ describe('stallThreshold', () => {
     inputElement.addEventListener('input', inputProps.onChange);
     document.body.appendChild(inputElement);
 
-    userEvent.type(inputElement, 'a');
+    await userEvent.type(inputElement, 'a');
 
     expect(onStateChange).toHaveBeenLastCalledWith(
       expect.objectContaining({
@@ -74,7 +74,7 @@ describe('stallThreshold', () => {
     inputElement.addEventListener('input', inputProps.onChange);
     document.body.appendChild(inputElement);
 
-    userEvent.type(inputElement, 'a');
+    await userEvent.type(inputElement, 'a');
 
     expect(onStateChange).toHaveBeenLastCalledWith(
       expect.objectContaining({

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* eslint-disable no-process-exit, no-console, import/no-commonjs */
+/* eslint-disable no-process-exit, no-console */
 const fs = require('fs');
 const path = require('path');
 
@@ -11,14 +11,16 @@ const path = require('path');
 
 let hasError = false;
 const expectedVersion = require('../../lerna.json').version;
+
 const packages = fs.readdirSync(path.join(__dirname, '../../packages'));
 
-const results = packages.map((package) => {
-  const version = require(path.join(
-    __dirname,
-    `../../packages/${package}/package.json`
-  )).version;
-  return { isValid: version === expectedVersion, package, version };
+// `package` is a reserved word in an ES module, so it cannot name this
+// parameter; the reported object keeps the `package` key.
+const results = packages.map((pkg) => {
+  const version = require(
+    path.join(__dirname, `../../packages/${pkg}/package.json`)
+  ).version;
+  return { isValid: version === expectedVersion, package: pkg, version };
 });
 
 if (results.some(({ isValid }) => !isValid)) {

@@ -1,7 +1,7 @@
 import { AutocompleteScopeApi, BaseItem } from '@algolia/autocomplete-core';
 
 export function createScopeApi<
-  TItem extends BaseItem
+  TItem extends BaseItem,
 >(): AutocompleteScopeApi<TItem> {
   return {
     setActiveItemId: jest.fn(),
