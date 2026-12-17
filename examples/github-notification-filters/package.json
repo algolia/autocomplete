@@ -18,7 +18,7 @@
     "qs": "6.17.1"
   },
   "devDependencies": {
-    "vite": "5.4.21"
+    "vite": "8.4.4"
   },
   "keywords": [
     "algolia",
