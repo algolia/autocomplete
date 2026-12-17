@@ -91,5 +91,18 @@
     "typescript": "5.9.3",
     "watch": "1.0.2"
   },
+  "resolutions": {
+    "axios": "1.22.0",
+    "cross-spawn": "7.1.2",
+    "glob": "14.0.8",
+    "pacote": "22.0.2",
+    "qs": "6.17.2",
+    "serialize-javascript": "7.1.5",
+    "tar": "8.1.9",
+    "terser": "5.51.4",
+    "shipjs/**/brace-expansion": "2.1.8",
+    "lerna/**/minimatch": "11.0.13",
+    "**/test-exclude/minimatch": "11.0.13"
+  },
   "dependencies": {}
 }

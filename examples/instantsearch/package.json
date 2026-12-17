@@ -16,7 +16,7 @@
     "@algolia/autocomplete-theme-classic": "1.19.15",
     "@algolia/client-search": "4.27.0",
     "algoliasearch": "4.27.0",
-    "instantsearch.js": "4.73.1"
+    "instantsearch.js": "4.125.0"
   },
   "devDependencies": {
     "vite": "5.4.21"
