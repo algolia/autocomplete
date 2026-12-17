@@ -23,9 +23,9 @@
     "@types/react": "^19.0.7",
     "@types/react-dom": "^19.0.3",
     "@types/textarea-caret": "3.0.1",
-    "@vitejs/plugin-react": "4.2.1",
+    "@vitejs/plugin-react": "6.3.1",
     "typescript": "^4.4.2",
-    "vite": "5.4.21"
+    "vite": "8.4.4"
   },
   "keywords": [
     "algolia",
