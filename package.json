@@ -80,7 +80,7 @@
     "prettier": "3.10.2",
     "rollup": "4.70.0",
     "rollup-plugin-filesize": "10.0.0",
-    "search-insights": "^2.15.0",
+    "search-insights": "2.15.0",
     "shipjs": "0.28.4",
     "stylelint": "18.2.0",
     "stylelint-config-sass-guidelines": "14.0.0",
