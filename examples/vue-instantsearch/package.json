@@ -16,13 +16,13 @@
     "@algolia/autocomplete-plugin-recent-searches": "1.19.15",
     "@algolia/autocomplete-theme-classic": "1.19.15",
     "algoliasearch": "4.27.0",
-    "vue": "3.2.47",
+    "vue": "3.5.47",
     "vue-instantsearch": "4.18.1"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "6.1.1",
     "@vitejs/plugin-vue-jsx": "5.1.7",
-    "@vue/compiler-sfc": "3.2.47",
+    "@vue/compiler-sfc": "3.5.47",
     "vite": "8.4.4"
   },
   "keywords": [
