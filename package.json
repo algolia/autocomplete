@@ -25,10 +25,10 @@
     "watch": "lerna run watch --parallel --no-private"
   },
   "devDependencies": {
-    "@babel/cli": "7.29.17",
-    "@babel/core": "7.29.17",
-    "@babel/eslint-parser": "7.29.17",
-    "@babel/preset-env": "7.29.17",
+    "@babel/cli": "7.29.20",
+    "@babel/core": "7.29.21",
+    "@babel/eslint-parser": "7.29.20",
+    "@babel/preset-env": "7.29.20",
     "@babel/preset-react": "7.29.17",
     "@babel/preset-typescript": "7.29.17",
     "@csstools/postcss-sass": "5.1.1",
