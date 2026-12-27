@@ -166,6 +166,8 @@ export function getPropGetters<
       onReset: (event) => {
         (event as unknown as Event).preventDefault();
 
+        store.pendingRequests.cancelAll();
+
         props.onReset({
           event,
           refresh,

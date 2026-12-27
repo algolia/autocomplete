@@ -1,7 +1,13 @@
 import { createAlgoliaInsightsPlugin } from '@algolia/autocomplete-plugin-algolia-insights';
 import { createRedirectUrlPlugin } from '@algolia/autocomplete-plugin-redirect-url';
 
-import { createPlayground, runAllMicroTasks } from '../../../../test/utils';
+import userEvent from '@testing-library/user-event';
+
+import {
+  createPlayground,
+  runAllMicroTasks,
+  createSource,
+} from '../../../../test/utils';
 import { createAutocomplete } from '../createAutocomplete';
 
 describe('getFormProps', () => {
@@ -396,6 +402,228 @@ describe('getFormProps', () => {
         expect.objectContaining({
           state: expect.objectContaining({
             query: '',
+          }),
+        })
+      );
+    });
+
+    test('cancels pending requests without openOnFocus', async () => {
+      const onStateChange = jest.fn();
+      const resolvers: Array<() => void> = [];
+
+      const { inputElement, getFormProps } = createPlayground(
+        createAutocomplete,
+        {
+          onStateChange,
+          openOnFocus: false,
+          getSources({ query }) {
+            return new Promise((resolve) => {
+              resolvers.push(() =>
+                resolve([
+                  createSource({
+                    getItems: () => [{ label: query }],
+                  }),
+                ])
+              );
+            });
+          },
+        }
+      );
+
+      userEvent.type(inputElement, 'a');
+
+      await runAllMicroTasks();
+
+      // At this point, the request for 'a' is pending
+      expect(onStateChange).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          state: expect.objectContaining({
+            query: 'a',
+            status: 'loading',
+            isOpen: false,
+          }),
+        })
+      );
+
+      onStateChange.mockClear();
+
+      // Trigger reset
+      const formProps = getFormProps({ inputElement });
+      formProps.onReset(new Event('reset'));
+
+      expect(onStateChange).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          state: expect.objectContaining({
+            query: '',
+            status: 'idle',
+            isOpen: false,
+          }),
+        })
+      );
+
+      onStateChange.mockClear();
+
+      // Resolve the stale pending request
+      resolvers[0]();
+      await runAllMicroTasks();
+
+      // The stale request shouldn't update the state and reopen the panel
+      expect(onStateChange).toHaveBeenCalledTimes(0);
+    });
+
+    test('cancels pending requests with openOnFocus', async () => {
+      const onStateChange = jest.fn();
+      const resolvers: Array<() => void> = [];
+
+      const { inputElement, getFormProps } = createPlayground(
+        createAutocomplete,
+        {
+          onStateChange,
+          openOnFocus: true,
+          getSources({ query }) {
+            const requestIndex = resolvers.length;
+
+            return new Promise((resolve) => {
+              resolvers.push(() =>
+                resolve([
+                  createSource({
+                    getItems: () => [{ label: `${query}-${requestIndex}` }],
+                  }),
+                ])
+              );
+            });
+          },
+        }
+      );
+
+      userEvent.type(inputElement, 'a');
+
+      await runAllMicroTasks();
+
+      expect(onStateChange).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          state: expect.objectContaining({
+            query: 'a',
+            status: 'loading',
+          }),
+        })
+      );
+
+      onStateChange.mockClear();
+
+      inputElement.blur();
+
+      const preResetCount = resolvers.length;
+
+      // Trigger reset
+      const formProps = getFormProps({ inputElement });
+      formProps.onReset(new Event('reset'));
+
+      // The empty query request starts
+      expect(onStateChange).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          state: expect.objectContaining({
+            query: '',
+            status: 'loading',
+          }),
+        })
+      );
+
+      onStateChange.mockClear();
+
+      // Resolve post-reset focus request first, then all stale pre-reset requests
+      // to verify stale requests cannot overwrite the post-reset state.
+      const postResetResolvers = resolvers.slice(preResetCount);
+      const preResetResolvers = resolvers.slice(0, preResetCount);
+      expect(postResetResolvers).toHaveLength(1);
+      postResetResolvers.forEach((resolve) => resolve());
+      preResetResolvers.forEach((resolve) => resolve());
+      await runAllMicroTasks();
+
+      // The state should be updated by the post-reset empty query request, not pre-reset requests
+      expect(onStateChange).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          state: expect.objectContaining({
+            query: '',
+            isOpen: true,
+            status: 'idle',
+            collections: expect.arrayContaining([
+              expect.objectContaining({
+                items: expect.arrayContaining([
+                  expect.objectContaining({ label: `-${preResetCount}` }),
+                ]),
+              }),
+            ]),
+          }),
+        })
+      );
+    });
+
+    test('does not cancel requests started inside onReset', async () => {
+      const onStateChange = jest.fn();
+      const resolvers: Array<() => void> = [];
+
+      const { inputElement, getFormProps } = createPlayground(
+        createAutocomplete,
+        {
+          onStateChange,
+          openOnFocus: false,
+          onReset({ refresh }) {
+            refresh();
+          },
+          getSources({ query }) {
+            const requestIndex = resolvers.length;
+
+            return new Promise((resolve) => {
+              resolvers.push(() =>
+                resolve([
+                  createSource({
+                    getItems: () => [{ label: `${query}-${requestIndex}` }],
+                  }),
+                ])
+              );
+            });
+          },
+        }
+      );
+
+      userEvent.type(inputElement, 'a');
+
+      await runAllMicroTasks();
+
+      expect(onStateChange).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          state: expect.objectContaining({
+            query: 'a',
+            status: 'loading',
+          }),
+        })
+      );
+
+      onStateChange.mockClear();
+
+      const formProps = getFormProps({ inputElement });
+      formProps.onReset(new Event('reset'));
+
+      // Resolve the onReset request ('a-1') first, then the cancelled pre-reset request ('a-0')
+      expect(resolvers).toHaveLength(2);
+      resolvers[1]();
+      resolvers[0]();
+      await runAllMicroTasks();
+
+      // The replacement request started in onReset ('a-1') should resolve,
+      // not be cancelled by the reset handler.
+      expect(onStateChange).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          state: expect.objectContaining({
+            status: 'idle',
+            collections: expect.arrayContaining([
+              expect.objectContaining({
+                items: expect.arrayContaining([
+                  expect.objectContaining({ label: 'a-1' }),
+                ]),
+              }),
+            ]),
           }),
         })
       );
