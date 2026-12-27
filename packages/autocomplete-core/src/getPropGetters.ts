@@ -159,6 +159,8 @@ export function getPropGetters<
       onReset: (event) => {
         (event as unknown as Event).preventDefault();
 
+        store.pendingRequests.cancelAll();
+
         props.onReset({
           event,
           refresh,
@@ -167,7 +169,6 @@ export function getPropGetters<
         });
 
         store.dispatch('reset', null);
-        store.pendingRequests.cancelAll();
         providedProps.inputElement?.focus();
       },
       ...rest,
