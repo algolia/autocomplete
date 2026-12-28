@@ -25,7 +25,7 @@ export function parseAlgoliaHitSnippet<THit extends SnippetedHit<unknown>>({
         '\nSee https://www.algolia.com/doc/api-reference/api-parameters/attributesToSnippet/'
     );
 
-    highlightedValue = getAttributeValueByPath(hit, path) || '';
+    highlightedValue = String(getAttributeValueByPath(hit, path) ?? '');
   }
 
   return parseAttribute({ highlightedValue });

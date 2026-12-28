@@ -226,6 +226,19 @@ describe('parseAlgoliaHitHighlight', () => {
     ]);
   });
 
+  test.each([
+    ['a number', 42, '42'],
+    ['zero', 0, '0'],
+    ['an array', ['Phones', 'Tablets'], 'Phones,Tablets'],
+  ])(
+    'returns the attribute as text if it is %s and cannot be highlighted',
+    (_, value, expected) => {
+      expect(
+        parseAlgoliaHitHighlight({ attribute: 'value', hit: { objectID: '1', value } })
+      ).toEqual([{ value: expected, isHighlighted: false }]);
+    }
+  );
+
   test('returns empty parts if the attribute does not exist', () => {
     expect(
       parseAlgoliaHitHighlight({
