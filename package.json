@@ -101,8 +101,8 @@
     "tar": "8.1.9",
     "terser": "5.51.4",
     "shipjs/**/brace-expansion": "2.1.8",
-    "lerna/**/minimatch": "11.0.13",
-    "**/test-exclude/minimatch": "11.0.13"
+    "lerna/**/minimatch": "11.0.25",
+    "**/test-exclude/minimatch": "11.0.25"
   },
   "dependencies": {}
 }
