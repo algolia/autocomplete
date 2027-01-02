@@ -94,7 +94,7 @@
   "resolutions": {
     "axios": "1.22.0",
     "cross-spawn": "7.1.2",
-    "glob": "14.0.8",
+    "glob": "14.0.9",
     "pacote": "22.0.2",
     "qs": "6.17.2",
     "serialize-javascript": "7.1.5",
